@@ -1,6 +1,6 @@
 # Cubean
 
-**Cubean** is a speedcubing timer, progress tracker, and the social network for speedcubers.
+**Cubean** is the speedcubing timer, progress tracker, and the social network for speedcubers.
 
 It has:
 
@@ -16,19 +16,19 @@ This project uses [Bun](https://bun.com) as a package manager and environment, s
 
 1. Clone the repository:
    ```bash
-   $ git clone https://github.com/zorreth/cubean
-   $ cd cubean
+   git clone https://github.com/zorreth/cubean
+   cd cubean
    ```
 2. Prepare the environment variables:
    ```bash
-   $ cp .env.example .env
+   cp .env.example .env
    ```
    and configure the `.env` file
 3. Install dependencies, build and run:
    ```bash
-   $ bun install
-   $ bun run build
-   $ bun run start
+   bun install
+   bun run build
+   bun run start
    ```
 
 ## Stack
@@ -44,16 +44,16 @@ Cubean is build using these technologies:
 
 1. Clone the repository:
    ```bash
-   $ git clone https://github.com/zorreth/cubean
-   $ cd cubean
+   git clone https://github.com/zorreth/cubean
+   cd cubean
    ```
 2. Prepare the environment variables:
    ```bash
-   $ cp .env.example .env
+   cp .env.example .env
    ```
    and configure the `.env` file
 3. Install dependencies and run the development server:
    ```bash
-   $ bun install
-   $ bun run dev
+   bun install
+   bun run dev
    ```
