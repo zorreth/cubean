@@ -4,6 +4,7 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
+import { SidebarTrigger } from '@/components/layout/sidebar-trigger';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -23,6 +24,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           <AppSidebar />
 
           <main>{children}</main>
+
+          <SidebarTrigger />
         </SidebarProvider>
       </body>
     </html>
