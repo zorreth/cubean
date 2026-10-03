@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cubean
 
-## Getting Started
+**Cubean** is a speedcubing timer, progress tracker, and the social network for speedcubers.
 
-First, run the development server:
+It has:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. **The full-featured speedcubing timer**, with an automatic scramble generation and result saves
+2. **The progress charts & analytics**, showing solve speed progress over time
+3. **The social network**, where everybody can share their results, the favorite puzzles, and more
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run On Your Server
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Launch Cubean on your own server using the next steps:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project uses [Bun](https://bun.com) as a package manager and environment, so you probably want to install it if you haven't done it yet.
 
-## Learn More
+1. Clone the repository:
+   ```bash
+   $ git clone https://github.com/zorreth/cubean
+   $ cd cubean
+   ```
+2. Prepare the environment variables:
+   ```bash
+   $ cp .env.example .env
+   ```
+   and configure the `.env` file
+3. Install dependencies, build and run:
+   ```bash
+   $ bun install
+   $ bun run build
+   $ bun run start
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Cubean is build using these technologies:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Next.js** as the full-stack framework
+2. **Drizzle ORM** for the database management
+3. **shadcn-ui** for the UI components
+4. **Better Auth** for the user authentication
 
-## Deploy on Vercel
+## Run For Development
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Clone the repository:
+   ```bash
+   $ git clone https://github.com/zorreth/cubean
+   $ cd cubean
+   ```
+2. Prepare the environment variables:
+   ```bash
+   $ cp .env.example .env
+   ```
+   and configure the `.env` file
+3. Install dependencies and run the development server:
+   ```bash
+   $ bun install
+   $ bun run dev
+   ```
