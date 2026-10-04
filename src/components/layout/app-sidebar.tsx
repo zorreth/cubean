@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { NavButtons } from './nav-buttons';
 import { User } from '../auth/user';
 import { PuzzleSelect } from '../puzzles/puzzle-select';
+import { PuzzleDialog } from '../puzzles/puzzle-dialog';
 import { db } from '@/db';
 import { puzzle } from '@/db/schema';
 import { eq, isNull, or } from 'drizzle-orm';
@@ -55,8 +56,9 @@ export async function AppSidebar() {
             PUZZLE
           </SidebarGroupLabel>
 
-          <SidebarGroupContent>
+          <SidebarGroupContent className="flex flex-col gap-2">
             <PuzzleSelect puzzles={puzzles} />
+            <PuzzleDialog />
           </SidebarGroupContent>
         </SidebarGroup>
 

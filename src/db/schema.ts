@@ -83,8 +83,7 @@ export const verification = pgTable(
 export const puzzle = pgTable('puzzle', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   name: text('name').notNull(),
-  slug: text('slug').notNull(),
-  color: text('color'),
+  color: text('color').notNull(),
   isFavorite: boolean('is_favorite').default(false).notNull(),
   userId: text('user_id').references(() => user.id),
   createdAt: timestamp('created_at').defaultNow().notNull(),

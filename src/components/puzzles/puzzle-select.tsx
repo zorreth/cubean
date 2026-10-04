@@ -21,7 +21,7 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
 
   const items = puzzles.map((p) => ({
     label: p.name,
-    value: p.slug,
+    value: p.id,
   }));
 
   const defaultValue = items.at(0)?.value;
@@ -36,7 +36,7 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
         <SelectGroup>
           <SelectLabel>Global</SelectLabel>
           {globalPuzzles.map((p) => (
-            <SelectItem key={p.id} value={p.slug}>
+            <SelectItem key={p.id} value={p.id}>
               {p.name}
             </SelectItem>
           ))}
@@ -46,7 +46,7 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
           <SelectGroup>
             <SelectLabel>Custom</SelectLabel>
             {customPuzzles.map((p) => (
-              <SelectItem key={p.id} value={p.slug}>
+              <SelectItem key={p.id} value={p.id}>
                 {p.name}
               </SelectItem>
             ))}
