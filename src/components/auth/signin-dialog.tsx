@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Dialog,
   DialogTrigger,
@@ -7,6 +9,7 @@ import {
   DialogDescription,
 } from '../ui/dialog';
 import { Button } from '../ui/button';
+import { authClient } from '@/lib/auth-client';
 
 export function SignInDialog() {
   return (
@@ -29,6 +32,7 @@ export function SignInDialog() {
           <Button
             size="lg"
             className="h-12 gap-3 bg-[#5865F2] text-base text-white hover:bg-[#5865F2]"
+            onClick={() => authClient.signIn.social({ provider: 'discord' })}
           >
             <DiscordIcon />
             Continue with Discord
@@ -37,6 +41,7 @@ export function SignInDialog() {
           <Button
             size="lg"
             className="h-12 gap-3 bg-white text-base text-gray-800 hover:bg-white"
+            onClick={() => authClient.signIn.social({ provider: 'google' })}
           >
             <GoogleIcon />
             Continue with Google
@@ -44,7 +49,7 @@ export function SignInDialog() {
         </div>
 
         <span className="text-center text-xs text-muted-foreground">
-          We only read your profile name and avatar.
+          We only read your profile name, avatar and email.
         </span>
       </DialogContent>
     </Dialog>
