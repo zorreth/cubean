@@ -18,7 +18,7 @@ import {
   SelectValue,
 } from '../ui/select';
 import { NavButtons } from './nav-buttons';
-import { SignInDialog } from '../auth/signin-dialog';
+import { User } from '../auth/user';
 
 const puzzles = [
   { label: 'Cube 3x3', value: 'cube3x3' },
@@ -71,7 +71,7 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter>
-        <SignInDialog />
+        <User />
       </SidebarFooter>
     </Sidebar>
   );

@@ -30,11 +30,11 @@ export function NavButtons() {
         <SidebarMenuItem>
           <SidebarMenuButton
             size="lg"
-            render={<Link href="/stats" />}
-            isActive={pathname === '/stats'}
+            render={<Link href="/progress" />}
+            isActive={pathname === '/progress'}
           >
             <ChartNoAxesColumn />
-            <span>Statistics</span>
+            <span>Progress</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
 
