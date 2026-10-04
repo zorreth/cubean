@@ -21,7 +21,8 @@ export function PuzzleDialog() {
         <DialogHeader>
           <DialogTitle>Add puzzle</DialogTitle>
           <DialogDescription>
-            Add custom puzzle to your list. It will only be visible to you.
+            Add custom puzzle to the puzzle list. Only you will be able to use
+            it, but others will see it on your public profile.
           </DialogDescription>
         </DialogHeader>
 

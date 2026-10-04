@@ -84,6 +84,7 @@ export const puzzle = pgTable('puzzle', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   name: text('name').notNull(),
   color: text('color').notNull(),
+  scrambleType: text('scramble_type'),
   isFavorite: boolean('is_favorite').default(false).notNull(),
   userId: text('user_id').references(() => user.id),
   createdAt: timestamp('created_at').defaultNow().notNull(),
