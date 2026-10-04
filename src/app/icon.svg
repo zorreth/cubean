@@ -1,14 +1,14 @@
 <svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="220" height="220" rx="110" fill="#191919"/>
+<rect width="220" height="220" fill="#191919"/>
 <g clip-path="url(#clip0_19_29)">
-<path d="M40 73C40 54.7746 54.7746 40 73 40V40C91.2254 40 106 54.7746 106 73V106H73C54.7746 106 40 91.2254 40 73V73Z" fill="#F2F2F2"/>
-<path d="M114 73C114 54.7746 128.775 40 147 40V40C165.225 40 180 54.7746 180 73V73C180 91.2254 165.225 106 147 106H114V73Z" fill="#F2F2F2"/>
-<path d="M40 147C40 128.775 54.7746 114 73 114H106V147C106 165.225 91.2254 180 73 180V180C54.7746 180 40 165.225 40 147V147Z" fill="#F2F2F2"/>
-<path d="M114 114H147C165.225 114 180 128.775 180 147V147C180 165.225 165.225 180 147 180V180C128.775 180 114 165.225 114 147V114Z" fill="#F2F2F2"/>
+<path d="M32 32H106V42C106 77.3462 77.3462 106 42 106H32V32Z" fill="#F2F2F2"/>
+<path d="M114 32H188V106H178C142.654 106 114 77.3462 114 42V32Z" fill="#F2F2F2"/>
+<path d="M32 114H42C77.3462 114 106 142.654 106 178V188H32V114Z" fill="#F2F2F2"/>
+<path d="M114 178C114 142.654 142.654 114 178 114H188V188H114V178Z" fill="#F2F2F2"/>
 </g>
 <defs>
 <clipPath id="clip0_19_29">
-<rect width="140" height="140" fill="white" transform="translate(40 40)"/>
+<rect width="156" height="156" fill="white" transform="translate(32 32)"/>
 </clipPath>
 </defs>
 </svg>

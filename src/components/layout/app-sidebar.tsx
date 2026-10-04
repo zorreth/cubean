@@ -9,7 +9,6 @@ import {
   SidebarHeader,
 } from '../ui/sidebar';
 import Link from 'next/link';
-import { Button } from '../ui/button';
 import {
   Select,
   SelectContent,
@@ -31,7 +30,7 @@ export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader className="p-0">
-        <Link href="/" className="flex justify-center p-2 hover:bg-accent">
+        <Link href="/" className="flex justify-center p-3 hover:bg-accent">
           <Image
             src="/logo.svg"
             alt="Logo"
