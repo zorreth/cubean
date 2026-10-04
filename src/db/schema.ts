@@ -85,9 +85,8 @@ export const puzzle = pgTable('puzzle', {
   name: text('name').notNull(),
   slug: text('slug').notNull(),
   color: text('color'),
-  userId: text('user_id')
-    .notNull()
-    .references(() => user.id),
+  isFavorite: boolean('is_favorite').default(false).notNull(),
+  userId: text('user_id').references(() => user.id),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at')
     .defaultNow()
@@ -98,6 +97,8 @@ export const puzzle = pgTable('puzzle', {
 export const solve = pgTable('solve', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   time: integer('time').notNull(),
+  isPenalty: boolean('is_penalty').default(false).notNull(),
+  isDnf: boolean('is_dnf').default(false).notNull(),
   userId: text('user_id')
     .notNull()
     .references(() => user.id),

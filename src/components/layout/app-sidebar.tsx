@@ -9,24 +9,31 @@ import {
   SidebarHeader,
 } from '../ui/sidebar';
 import Link from 'next/link';
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../ui/select';
 import { NavButtons } from './nav-buttons';
 import { User } from '../auth/user';
+import { PuzzleSelect } from '../puzzles/puzzle-select';
+import { db } from '@/db';
+import { puzzle } from '@/db/schema';
+import { eq, isNull, or } from 'drizzle-orm';
+import { auth } from '@/lib/auth';
+import { headers } from 'next/headers';
 
-const puzzles = [
-  { label: 'Cube 3x3', value: 'cube3x3' },
-  { label: 'Cube 2x2', value: 'cube2x2' },
-  { label: 'Pyraminx', value: 'pyraminx' },
-];
+export async function AppSidebar() {
+  const session = await auth.api.getSession({ headers: await headers() });
 
-export function AppSidebar() {
+  // Takes all the puzzles that are available to user.
+  // If user is NOT authorized, take the global puzzles (where puzzle.userId === null).
+  // If user IS authorized, take both the global puzzles and the custom puzzles that belong to the current user.
+  const puzzles = await db
+    .select()
+    .from(puzzle)
+    .where(
+      or(
+        isNull(puzzle.userId),
+        session ? eq(puzzle.userId, session.user.id) : undefined,
+      ),
+    );
+
   return (
     <Sidebar>
       <SidebarHeader className="p-0">
@@ -49,21 +56,7 @@ export function AppSidebar() {
           </SidebarGroupLabel>
 
           <SidebarGroupContent>
-            <Select items={puzzles}>
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder="Puzzle" />
-              </SelectTrigger>
-
-              <SelectContent>
-                <SelectGroup>
-                  {puzzles.map((p) => (
-                    <SelectItem key={p.value} value={p.value}>
-                      {p.label}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
+            <PuzzleSelect puzzles={puzzles} />
           </SidebarGroupContent>
         </SidebarGroup>
 
