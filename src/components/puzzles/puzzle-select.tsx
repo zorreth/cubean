@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../ui/select';
+import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 
 interface PuzzleSelectProps {
   puzzles: (typeof puzzle.$inferSelect)[];
@@ -19,15 +20,19 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
   const globalPuzzles = puzzles.filter((p) => p.userId === null);
   const customPuzzles = puzzles.filter((p) => p.userId !== null);
 
+  const { selectedPuzzle, selectPuzzle } = useSelectedPuzzleStore();
+
   const items = puzzles.map((p) => ({
     label: p.name,
-    value: p.id,
+    value: `puzzle-${p.id}`,
   }));
 
-  const defaultValue = items.at(0)?.value;
-
   return (
-    <Select defaultValue={defaultValue} items={items}>
+    <Select
+      value={selectedPuzzle}
+      onValueChange={(v) => selectPuzzle(v)}
+      items={items}
+    >
       <SelectTrigger className="w-full">
         <SelectValue placeholder="Puzzle" />
       </SelectTrigger>
@@ -36,7 +41,7 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
         <SelectGroup>
           <SelectLabel>Global</SelectLabel>
           {globalPuzzles.map((p) => (
-            <SelectItem key={p.id} value={p.id}>
+            <SelectItem key={p.id} value={`puzzle-${p.id}`}>
               {p.name}
             </SelectItem>
           ))}
