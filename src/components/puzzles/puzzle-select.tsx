@@ -22,6 +22,8 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
 
   const { selectedPuzzleId, selectPuzzle } = useSelectedPuzzleStore();
 
+  const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
+
   const items = puzzles.map((p) => ({
     label: p.name,
     value: p.id,
@@ -29,7 +31,7 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
 
   return (
     <Select
-      value={selectedPuzzleId}
+      value={selectedPuzzle?.id ?? null}
       onValueChange={(v) => selectPuzzle(Number(v))}
       items={items}
     >

@@ -23,7 +23,7 @@ import { useTransition } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { puzzleSchema, PuzzleInputs } from '@/lib/schemas';
 import { useRouter } from 'next/navigation';
-import { scrambleTypes } from '@/lib/scramble';
+import { scrambleGenerators } from '@/lib/scramble';
 
 interface PuzzleFormProps {
   onSuccess?: () => void;
@@ -82,7 +82,7 @@ export function PuzzleForm({ onSuccess }: PuzzleFormProps) {
               <Field>
                 <FieldLabel>Scramble Type</FieldLabel>
                 <Select
-                  items={scrambleTypes}
+                  items={scrambleGenerators}
                   value={field.value}
                   onValueChange={field.onChange}
                 >
@@ -91,7 +91,7 @@ export function PuzzleForm({ onSuccess }: PuzzleFormProps) {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      {scrambleTypes.map((g) => (
+                      {scrambleGenerators.map((g) => (
                         <SelectItem key={g.value} value={g.value}>
                           {g.label}
                         </SelectItem>
