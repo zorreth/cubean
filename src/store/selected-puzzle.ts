@@ -2,14 +2,14 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 type Store = {
-  selectedPuzzleId: number;
+  selectedPuzzleId: number | null;
   selectPuzzle: (puzzleId: number) => void;
 };
 
 export const useSelectedPuzzleStore = create<Store>()(
   persist(
     (set) => ({
-      selectedPuzzleId: 1,
+      selectedPuzzleId: null,
       selectPuzzle: (puzzleId) => set({ selectedPuzzleId: puzzleId }),
     }),
     { name: 'selected-puzzle' },
