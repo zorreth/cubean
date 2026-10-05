@@ -19,6 +19,10 @@ import { Input } from '../ui/input';
 import { Button } from '../ui/button';
 import { Controller, useForm } from 'react-hook-form';
 import { createPuzzle } from '@/actions/puzzles';
+import { useTransition } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { puzzleSchema, PuzzleInputs } from '@/lib/schemas';
+import { useRouter } from 'next/navigation';
 
 const scrambleTypes = [
   { label: 'None', value: 'none' },
@@ -26,31 +30,38 @@ const scrambleTypes = [
   { label: 'Cube 2x2', value: 'cube-2x2' },
 ];
 
-interface Inputs {
-  name: string;
-  scrambleType: string;
-  color: string;
+interface PuzzleFormProps {
+  onSuccess?: () => void;
 }
 
-export function PuzzleForm() {
+export function PuzzleForm({ onSuccess }: PuzzleFormProps) {
   const {
     register,
     control,
     handleSubmit,
     formState: { errors },
-  } = useForm<Inputs>({
+  } = useForm<PuzzleInputs>({
+    resolver: zodResolver(puzzleSchema),
     defaultValues: {
       name: '',
       scrambleType: 'none',
-      color: '#fff',
+      color: '#ffffff',
     },
   });
 
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+
   const onSubmit = handleSubmit(async (data) => {
-    await createPuzzle({
-      name: data.name,
-      scrambleType: data.scrambleType !== 'none' ? data.scrambleType : null,
-      color: data.color,
+    startTransition(async () => {
+      await createPuzzle({
+        name: data.name,
+        scrambleType: data.scrambleType !== 'none' ? data.scrambleType : null,
+        color: data.color,
+      });
+
+      router.refresh();
+      onSuccess?.();
     });
   });
 
@@ -105,7 +116,9 @@ export function PuzzleForm() {
           </Field>
 
           <Field>
-            <Button type="submit">Submit</Button>
+            <Button type="submit" disabled={isPending}>
+              {isPending ? 'Creating...' : 'Submit'}
+            </Button>
           </Field>
         </FieldGroup>
       </FieldSet>

@@ -1,3 +1,5 @@
+'use client';
+
 import { Plus } from 'lucide-react';
 import {
   Dialog,
@@ -9,10 +11,13 @@ import {
 } from '../ui/dialog';
 import { Button } from '../ui/button';
 import { PuzzleForm } from './puzzle-form';
+import { useState } from 'react';
 
 export function PuzzleDialog() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button />}>
         <Plus /> Add Puzzle
       </DialogTrigger>
@@ -26,7 +31,7 @@ export function PuzzleDialog() {
           </DialogDescription>
         </DialogHeader>
 
-        <PuzzleForm />
+        <PuzzleForm onSuccess={() => setOpen(false)} />
       </DialogContent>
     </Dialog>
   );

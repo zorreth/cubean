@@ -3,22 +3,20 @@
 import { db } from '@/db';
 import { puzzle } from '@/db/schema';
 import { auth } from '@/lib/auth';
+import { puzzleSchema } from '@/lib/schemas';
 import { headers } from 'next/headers';
 
-interface Puzzle {
-  name: string;
-  scrambleType: string | null;
-  color: string;
-}
-
-export async function createPuzzle({ name, scrambleType, color }: Puzzle) {
+export async function createPuzzle(data: unknown) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) return;
+
+  if (!session) {
+    throw new Error('Unauthorized');
+  }
+
+  const inputs = puzzleSchema.parse(data);
 
   await db.insert(puzzle).values({
-    name,
-    scrambleType,
-    color,
+    ...inputs,
     userId: session.user.id,
   });
 }
