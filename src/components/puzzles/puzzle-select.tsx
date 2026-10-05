@@ -20,17 +20,17 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
   const globalPuzzles = puzzles.filter((p) => p.userId === null);
   const customPuzzles = puzzles.filter((p) => p.userId !== null);
 
-  const { selectedPuzzle, selectPuzzle } = useSelectedPuzzleStore();
+  const { selectedPuzzleId, selectPuzzle } = useSelectedPuzzleStore();
 
   const items = puzzles.map((p) => ({
     label: p.name,
-    value: `puzzle-${p.id}`,
+    value: p.id,
   }));
 
   return (
     <Select
-      value={selectedPuzzle}
-      onValueChange={(v) => selectPuzzle(v)}
+      value={selectedPuzzleId}
+      onValueChange={(v) => selectPuzzle(Number(v))}
       items={items}
     >
       <SelectTrigger className="w-full">
@@ -41,7 +41,7 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
         <SelectGroup>
           <SelectLabel>Global</SelectLabel>
           {globalPuzzles.map((p) => (
-            <SelectItem key={p.id} value={`puzzle-${p.id}`}>
+            <SelectItem key={p.id} value={p.id}>
               {p.name}
             </SelectItem>
           ))}
