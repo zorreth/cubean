@@ -6,6 +6,7 @@ import {
   text,
   boolean,
   index,
+  primaryKey,
 } from 'drizzle-orm/pg-core';
 
 export const user = pgTable('user', {
@@ -85,7 +86,6 @@ export const puzzle = pgTable('puzzle', {
   name: text('name').notNull(),
   color: text('color').notNull(),
   scrambleType: text('scramble_type'),
-  isFavorite: boolean('is_favorite').default(false).notNull(),
   userId: text('user_id').references(() => user.id),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at')
@@ -112,14 +112,33 @@ export const solve = pgTable('solve', {
     .notNull(),
 });
 
+export const favoritePuzzle = pgTable(
+  'favorite_puzzle',
+  {
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    puzzleId: integer('puzzle_id')
+      .notNull()
+      .references(() => puzzle.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.puzzleId] })],
+);
+
 export const relations = defineRelations(
-  { user, session, account, puzzle, solve },
+  { user, session, account, puzzle, solve, favoritePuzzle },
   (r) => ({
     user: {
       sessions: r.many.session(),
       accounts: r.many.account(),
       solves: r.many.solve(),
-      puzzles: r.many.puzzle(),
+      puzzles: r.many.puzzle({ alias: 'creator' }),
+      favoritePuzzles: r.many.puzzle({
+        alias: 'favorites',
+        from: r.user.id.through(r.favoritePuzzle.userId),
+        to: r.puzzle.id.through(r.favoritePuzzle.puzzleId),
+      }),
     },
     session: {
       user: r.one.user({
@@ -135,9 +154,11 @@ export const relations = defineRelations(
     },
     puzzle: {
       user: r.one.user({
+        alias: 'creator',
         from: r.puzzle.userId,
         to: r.user.id,
       }),
+      favoredUsers: r.many.user({ alias: 'favorites' }),
       solves: r.many.solve(),
     },
     solve: {
