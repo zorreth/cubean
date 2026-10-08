@@ -3,16 +3,16 @@
 import { Box } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '../ui/sheet';
-import { SolvesContent } from './solves-content';
+import { PuzzleSidebarContent } from './puzzle-sidebar-content';
 import { useSelectedPuzzle } from '@/store/selected-puzzle';
 import { puzzle } from '@/db/schema';
 import { Skeleton } from '../ui/skeleton';
 
-interface SolvesProps {
+interface PuzzleSidebarProps {
   puzzles: (typeof puzzle.$inferSelect)[];
 }
 
-export function Solves({ puzzles }: SolvesProps) {
+export function PuzzleSidebar({ puzzles }: PuzzleSidebarProps) {
   const { selectedPuzzleId } = useSelectedPuzzle();
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
@@ -28,7 +28,7 @@ export function Solves({ puzzles }: SolvesProps) {
           )}
         </div>
 
-        <SolvesContent />
+        <PuzzleSidebarContent />
       </div>
 
       <div className="block lg:hidden">
@@ -51,7 +51,7 @@ export function Solves({ puzzles }: SolvesProps) {
               <strong>{selectedPuzzle?.name}</strong>
             </SheetHeader>
 
-            <SolvesContent />
+            <PuzzleSidebarContent />
           </SheetContent>
         </Sheet>
       </div>

@@ -1,5 +1,5 @@
 import { getAvailablePuzzles } from '@/actions/puzzles';
-import { Solves } from '@/components/solves/solves';
+import { PuzzleSidebar } from '@/components/puzzles/puzzle-sidebar';
 
 export default async function Page() {
   const puzzles = await getAvailablePuzzles();
@@ -8,7 +8,7 @@ export default async function Page() {
     <div className="flex h-full">
       <div className="flex-1"></div>
 
-      <Solves puzzles={puzzles} />
+      <PuzzleSidebar puzzles={puzzles} />
     </div>
   );
 }

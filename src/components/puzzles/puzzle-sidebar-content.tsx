@@ -2,7 +2,7 @@ import { Pencil, Trash } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Separator } from '../ui/separator';
 
-export function SolvesContent() {
+export function PuzzleSidebarContent() {
   const stats = [
     { label: 'BEST', value: '0.91' },
     { label: 'MEAN', value: '0.91' },
