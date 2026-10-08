@@ -28,7 +28,7 @@ export function PuzzleSidebar({ puzzles }: PuzzleSidebarProps) {
           )}
         </div>
 
-        <PuzzleSidebarContent />
+        {selectedPuzzle && <PuzzleSidebarContent puzzle={selectedPuzzle} />}
       </div>
 
       <div className="block lg:hidden">
@@ -51,7 +51,7 @@ export function PuzzleSidebar({ puzzles }: PuzzleSidebarProps) {
               <strong>{selectedPuzzle?.name}</strong>
             </SheetHeader>
 
-            <PuzzleSidebarContent />
+            {selectedPuzzle && <PuzzleSidebarContent puzzle={selectedPuzzle} />}
           </SheetContent>
         </Sheet>
       </div>

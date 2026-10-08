@@ -1,8 +1,28 @@
-import { Pencil, Trash } from 'lucide-react';
+'use client';
+
+import { Pencil, Star, Trash } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Separator } from '../ui/separator';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose,
+} from '../ui/dialog';
+import { deletePuzzle } from '@/actions/puzzles';
+import { puzzle } from '@/db/schema';
+import { useRouter } from 'next/navigation';
 
-export function PuzzleSidebarContent() {
+interface PuzzleSidebarContentProps {
+  puzzle: typeof puzzle.$inferSelect;
+}
+
+export function PuzzleSidebarContent({ puzzle }: PuzzleSidebarContentProps) {
+  const router = useRouter();
+
   const stats = [
     { label: 'BEST', value: '0.91' },
     { label: 'MEAN', value: '0.91' },
@@ -34,13 +54,54 @@ export function PuzzleSidebarContent() {
         <span className="text-xs text-muted-foreground">0 solves</span>
 
         <div className="flex gap-2">
-          <Button variant="outline" size="icon">
-            <Pencil />
+          <Button variant="outline" size="icon-sm">
+            <Star />
           </Button>
 
-          <Button variant="destructive" size="icon">
-            <Trash />
-          </Button>
+          {puzzle.userId && (
+            <>
+              <Button variant="outline" size="icon-sm">
+                <Pencil />
+              </Button>
+
+              <Dialog>
+                <DialogTrigger
+                  render={<Button variant="destructive" size="icon-sm" />}
+                >
+                  <Trash />
+                </DialogTrigger>
+
+                <DialogContent>
+                  <DialogTitle>
+                    Delete <b>{puzzle.name}</b>?
+                  </DialogTitle>
+                  <DialogDescription>
+                    The <b>{puzzle.name}</b> puzzle and all your results on it
+                    will be permanently removed. You cannot revert this action.
+                  </DialogDescription>
+
+                  <DialogFooter>
+                    <DialogClose render={<Button variant="outline" />}>
+                      Cancel
+                    </DialogClose>
+                    <DialogClose
+                      render={
+                        <Button
+                          variant="destructive"
+                          onClick={async () => {
+                            await deletePuzzle(puzzle.id);
+                            router.refresh();
+                          }}
+                        />
+                      }
+                    >
+                      Delete {puzzle.name}
+                    </DialogClose>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
+            </>
+          )}
         </div>
       </div>
     </div>
