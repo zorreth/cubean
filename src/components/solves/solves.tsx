@@ -19,7 +19,7 @@ export function Solves({ puzzles }: SolvesProps) {
 
   return (
     <>
-      <div className="hidden lg:block bg-sidebar h-full w-80 border-l">
+      <div className="hidden lg:flex flex-col bg-sidebar h-full w-80 border-l">
         <div className="px-4 pt-4">
           {selectedPuzzle ? (
             <strong>{selectedPuzzle.name}</strong>
@@ -39,6 +39,7 @@ export function Solves({ puzzles }: SolvesProps) {
                 variant="outline"
                 size="icon-lg"
                 className="fixed bottom-4 right-4"
+                aria-label="Open solves bar"
               />
             }
           >

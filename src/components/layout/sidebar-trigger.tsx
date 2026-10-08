@@ -13,6 +13,7 @@ export function SidebarTrigger() {
       variant="outline"
       size="icon-lg"
       className="fixed bottom-4 left-4 md:hidden"
+      aria-label="Open sidebar"
     >
       <PanelRight />
     </Button>

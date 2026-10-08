@@ -1,3 +1,5 @@
+import { Pencil, Trash } from 'lucide-react';
+import { Button } from '../ui/button';
 import { Separator } from '../ui/separator';
 
 export function SolvesContent() {
@@ -9,7 +11,7 @@ export function SolvesContent() {
   ];
 
   return (
-    <div>
+    <div className="flex flex-1 flex-col">
       <div className="grid grid-cols-2 gap-2 p-4">
         {stats.map((s) => (
           <div
@@ -25,6 +27,22 @@ export function SolvesContent() {
       </div>
 
       <Separator />
+
+      <div className="flex-1"></div>
+
+      <div className="flex items-center justify-between border-t px-4 py-2">
+        <span className="text-xs text-muted-foreground">0 solves</span>
+
+        <div className="flex gap-2">
+          <Button variant="outline" size="icon">
+            <Pencil />
+          </Button>
+
+          <Button variant="destructive" size="icon">
+            <Trash />
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }
