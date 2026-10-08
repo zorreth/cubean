@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../ui/select';
-import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
+import { useSelectedPuzzle } from '@/store/selected-puzzle';
 import { useEffect, useState } from 'react';
 
 interface PuzzleSelectProps {
@@ -24,7 +24,7 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
     setMounted(true);
   }, []);
 
-  const { selectedPuzzleId, selectPuzzle } = useSelectedPuzzleStore();
+  const { selectedPuzzleId, selectPuzzle } = useSelectedPuzzle();
 
   const activePuzzle =
     puzzles.find((p) => p.id === selectedPuzzleId) ?? puzzles[0];

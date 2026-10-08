@@ -5,6 +5,26 @@ import { puzzle } from '@/db/schema';
 import { auth } from '@/lib/auth';
 import { puzzleSchema } from '@/lib/schemas';
 import { headers } from 'next/headers';
+import { or, eq, isNull } from 'drizzle-orm';
+
+/*
+ * Takes all the puzzles that are available to user.
+ * If user is NOT authorized, takes the global puzzles (where puzzle.userId === null).
+ * If user IS authorized, takes both the global puzzles and the custom puzzles that belong to the current user.
+ */
+export async function getAvailablePuzzles() {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  return db
+    .select()
+    .from(puzzle)
+    .where(
+      or(
+        isNull(puzzle.userId),
+        session ? eq(puzzle.userId, session.user.id) : undefined,
+      ),
+    );
+}
 
 export async function createPuzzle(data: unknown) {
   const session = await auth.api.getSession({ headers: await headers() });

@@ -6,7 +6,7 @@ type Store = {
   selectPuzzle: (puzzleId: number) => void;
 };
 
-export const useSelectedPuzzleStore = create<Store>()(
+export const useSelectedPuzzle = create<Store>()(
   persist(
     (set) => ({
       selectedPuzzleId: null,

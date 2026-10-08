@@ -1,0 +1,59 @@
+'use client';
+
+import { Box } from 'lucide-react';
+import { Button } from '../ui/button';
+import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '../ui/sheet';
+import { SolvesContent } from './solves-content';
+import { useSelectedPuzzle } from '@/store/selected-puzzle';
+import { puzzle } from '@/db/schema';
+import { Skeleton } from '../ui/skeleton';
+
+interface SolvesProps {
+  puzzles: (typeof puzzle.$inferSelect)[];
+}
+
+export function Solves({ puzzles }: SolvesProps) {
+  const { selectedPuzzleId } = useSelectedPuzzle();
+
+  const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
+
+  return (
+    <>
+      <div className="hidden lg:block bg-sidebar h-full w-80 border-l">
+        <div className="px-4 pt-4">
+          {selectedPuzzle ? (
+            <strong>{selectedPuzzle.name}</strong>
+          ) : (
+            <Skeleton className="h-5 w-20" />
+          )}
+        </div>
+
+        <SolvesContent />
+      </div>
+
+      <div className="block lg:hidden">
+        <Sheet>
+          <SheetTrigger
+            render={
+              <Button
+                variant="outline"
+                size="icon-lg"
+                className="fixed bottom-4 right-4"
+              />
+            }
+          >
+            <Box />
+          </SheetTrigger>
+
+          <SheetContent>
+            <SheetHeader className="pb-2">
+              <strong>{selectedPuzzle?.name}</strong>
+            </SheetHeader>
+
+            <SolvesContent />
+          </SheetContent>
+        </Sheet>
+      </div>
+    </>
+  );
+}
