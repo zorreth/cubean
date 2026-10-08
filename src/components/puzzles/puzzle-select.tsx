@@ -18,22 +18,18 @@ interface PuzzleSelectProps {
 }
 
 export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
+  const { selectedPuzzleId, selectPuzzle } = useSelectedPuzzle();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const { selectedPuzzleId, selectPuzzle } = useSelectedPuzzle();
-
-  const activePuzzle =
-    puzzles.find((p) => p.id === selectedPuzzleId) ?? puzzles[0];
-
   useEffect(() => {
-    if (mounted && activePuzzle?.id !== selectedPuzzleId) {
-      selectPuzzle(activePuzzle?.id);
+    if (mounted && selectedPuzzleId === null && puzzles.length > 0) {
+      selectPuzzle(puzzles[0].id);
     }
-  }, [mounted, activePuzzle?.id, selectedPuzzleId, selectPuzzle]);
+  }, [mounted, selectedPuzzleId, puzzles, selectPuzzle]);
 
   const items = puzzles.map((p) => ({
     label: p.name,
@@ -45,7 +41,7 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
 
   return (
     <Select
-      value={activePuzzle ? String(activePuzzle.id) : ''}
+      value={selectedPuzzleId ? String(selectedPuzzleId) : ''}
       onValueChange={(v) => selectPuzzle(Number(v))}
       items={items}
     >

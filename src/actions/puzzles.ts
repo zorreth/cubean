@@ -38,7 +38,9 @@ export async function deletePuzzle(puzzleId: number) {
     .where(and(eq(puzzle.id, puzzleId), eq(puzzle.userId, session.user.id)));
 }
 
-export async function createPuzzle(data: unknown) {
+export async function createPuzzle(
+  data: unknown,
+): Promise<typeof puzzle.$inferSelect> {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session) {
@@ -47,8 +49,13 @@ export async function createPuzzle(data: unknown) {
 
   const inputs = puzzleSchema.parse(data);
 
-  await db.insert(puzzle).values({
-    ...inputs,
-    userId: session.user.id,
-  });
+  const [newPuzzle] = await db
+    .insert(puzzle)
+    .values({
+      ...inputs,
+      userId: session.user.id,
+    })
+    .returning();
+
+  return newPuzzle;
 }

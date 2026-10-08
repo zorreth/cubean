@@ -15,6 +15,7 @@ import {
 import { deletePuzzle } from '@/actions/puzzles';
 import { puzzle } from '@/db/schema';
 import { useRouter } from 'next/navigation';
+import { useSelectedPuzzle } from '@/store/selected-puzzle';
 
 interface PuzzleSidebarContentProps {
   puzzle: typeof puzzle.$inferSelect;
@@ -22,6 +23,8 @@ interface PuzzleSidebarContentProps {
 
 export function PuzzleSidebarContent({ puzzle }: PuzzleSidebarContentProps) {
   const router = useRouter();
+
+  const selectPuzzle = useSelectedPuzzle((s) => s.selectPuzzle);
 
   const stats = [
     { label: 'BEST', value: '0.91' },
@@ -91,6 +94,7 @@ export function PuzzleSidebarContent({ puzzle }: PuzzleSidebarContentProps) {
                           onClick={async () => {
                             await deletePuzzle(puzzle.id);
                             router.refresh();
+                            selectPuzzle(null);
                           }}
                         />
                       }

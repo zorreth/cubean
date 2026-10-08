@@ -24,6 +24,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { puzzleSchema, PuzzleInputs } from '@/lib/schemas';
 import { useRouter } from 'next/navigation';
 import { scrambleGenerators } from '@/lib/scramble';
+import { useSelectedPuzzle } from '@/store/selected-puzzle';
 
 interface PuzzleFormProps {
   onSuccess?: () => void;
@@ -47,15 +48,19 @@ export function PuzzleForm({ onSuccess }: PuzzleFormProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
+  const { selectPuzzle } = useSelectedPuzzle();
+
   const onSubmit = handleSubmit(async (data) => {
     startTransition(async () => {
-      await createPuzzle({
+      const newPuzzle = await createPuzzle({
         name: data.name,
         scrambleType: data.scrambleType !== 'none' ? data.scrambleType : null,
         color: data.color,
       });
 
+      selectPuzzle(newPuzzle.id);
       router.refresh();
+
       onSuccess?.();
     });
   });
