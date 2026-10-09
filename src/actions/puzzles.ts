@@ -53,9 +53,7 @@ export async function deletePuzzle(puzzleId: number) {
     .where(and(eq(puzzle.id, puzzleId), eq(puzzle.userId, session.user.id)));
 }
 
-export async function createPuzzle(
-  data: unknown,
-): Promise<typeof puzzle.$inferSelect> {
+export async function createPuzzle(data: unknown) {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session) {
@@ -73,6 +71,24 @@ export async function createPuzzle(
     .returning();
 
   return newPuzzle;
+}
+
+export async function updatePuzzle(puzzleId: number, data: unknown) {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session) {
+    throw new Error('Unauthorized');
+  }
+
+  const inputs = puzzleSchema.parse(data);
+
+  const [updatedPuzzle] = await db
+    .update(puzzle)
+    .set(inputs)
+    .where(and(eq(puzzle.userId, session.user.id), eq(puzzle.id, puzzleId)))
+    .returning();
+
+  return updatedPuzzle;
 }
 
 export async function toggleFavoritePuzzle(puzzleId: number) {
