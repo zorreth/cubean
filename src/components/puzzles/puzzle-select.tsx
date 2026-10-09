@@ -12,6 +12,7 @@ import {
 } from '../ui/select';
 import { useSelectedPuzzle } from '@/store/selected-puzzle';
 import { useEffect, useState } from 'react';
+import { PuzzleItem } from './puzzle-item';
 
 interface PuzzleSelectProps {
   puzzles: (typeof puzzle.$inferSelect)[];
@@ -35,15 +36,17 @@ export function PuzzleSelect({
     }
   }, [mounted, selectedPuzzleId, puzzles, selectPuzzle]);
 
-  const favoritePuzzleList = puzzles.filter((p) => favoritePuzzleIds.has(p.id));
+  const favoritePuzzles = puzzles.filter((p) => favoritePuzzleIds.has(p.id));
+
+  const globalPuzzles = puzzles.filter((p) => p.userId === null);
+  const customPuzzles = puzzles.filter((p) => p.userId !== null);
+
+  const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
   const items = puzzles.map((p) => ({
     label: p.name,
     value: String(p.id),
   }));
-
-  const globalPuzzles = puzzles.filter((p) => p.userId === null);
-  const customPuzzles = puzzles.filter((p) => p.userId !== null);
 
   return (
     <Select
@@ -51,17 +54,21 @@ export function PuzzleSelect({
       onValueChange={(v) => selectPuzzle(Number(v))}
       items={items}
     >
-      <SelectTrigger className="w-full">
+      <SelectTrigger className="w-full gap-2">
+        <div
+          className="size-2 rounded-xs"
+          style={{ backgroundColor: selectedPuzzle?.color }}
+        ></div>
         <SelectValue placeholder="Puzzle" />
       </SelectTrigger>
 
       <SelectContent alignItemWithTrigger={false}>
-        {favoritePuzzleList.length > 0 && (
+        {favoritePuzzles.length > 0 && (
           <SelectGroup>
             <SelectLabel>Favorites</SelectLabel>
-            {favoritePuzzleList.map((p) => (
+            {favoritePuzzles.map((p) => (
               <SelectItem key={p.id} value={String(p.id)}>
-                {p.name}
+                <PuzzleItem color={p.color} name={p.name} />
               </SelectItem>
             ))}
           </SelectGroup>
@@ -71,7 +78,7 @@ export function PuzzleSelect({
           <SelectLabel>Global</SelectLabel>
           {globalPuzzles.map((p) => (
             <SelectItem key={p.id} value={String(p.id)}>
-              {p.name}
+              <PuzzleItem color={p.color} name={p.name} />
             </SelectItem>
           ))}
         </SelectGroup>
@@ -81,7 +88,7 @@ export function PuzzleSelect({
             <SelectLabel>Custom</SelectLabel>
             {customPuzzles.map((p) => (
               <SelectItem key={p.id} value={String(p.id)}>
-                {p.name}
+                <PuzzleItem color={p.color} name={p.name} />
               </SelectItem>
             ))}
           </SelectGroup>
