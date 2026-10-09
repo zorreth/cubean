@@ -5,17 +5,25 @@ import { Button } from '../ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '../ui/sheet';
 import { PuzzleSidebarContent } from './puzzle-sidebar-content';
 import { useSelectedPuzzle } from '@/store/selected-puzzle';
-import { puzzle } from '@/db/schema';
+import { favoritePuzzle, puzzle } from '@/db/schema';
 import { Skeleton } from '../ui/skeleton';
 
 interface PuzzleSidebarProps {
   puzzles: (typeof puzzle.$inferSelect)[];
+  favoritePuzzles: (typeof favoritePuzzle.$inferSelect)[];
 }
 
-export function PuzzleSidebar({ puzzles }: PuzzleSidebarProps) {
+export function PuzzleSidebar({
+  puzzles,
+  favoritePuzzles,
+}: PuzzleSidebarProps) {
   const { selectedPuzzleId } = useSelectedPuzzle();
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
+
+  const isFavorite = Boolean(
+    favoritePuzzles.find((fp) => fp.puzzleId === selectedPuzzleId),
+  );
 
   return (
     <>
@@ -28,7 +36,12 @@ export function PuzzleSidebar({ puzzles }: PuzzleSidebarProps) {
           )}
         </div>
 
-        {selectedPuzzle && <PuzzleSidebarContent puzzle={selectedPuzzle} />}
+        {selectedPuzzle && (
+          <PuzzleSidebarContent
+            puzzle={selectedPuzzle}
+            isFavorite={isFavorite}
+          />
+        )}
       </div>
 
       <div className="block lg:hidden">
@@ -51,7 +64,12 @@ export function PuzzleSidebar({ puzzles }: PuzzleSidebarProps) {
               <strong>{selectedPuzzle?.name}</strong>
             </SheetHeader>
 
-            {selectedPuzzle && <PuzzleSidebarContent puzzle={selectedPuzzle} />}
+            {selectedPuzzle && (
+              <PuzzleSidebarContent
+                puzzle={selectedPuzzle}
+                isFavorite={isFavorite}
+              />
+            )}
           </SheetContent>
         </Sheet>
       </div>

@@ -13,10 +13,11 @@ import { NavButtons } from './nav-buttons';
 import { User } from '../auth/user';
 import { PuzzleSelect } from '../puzzles/puzzle-select';
 import { PuzzleDialog } from '../puzzles/puzzle-dialog';
-import { getAvailablePuzzles } from '@/actions/puzzles';
+import { getAvailablePuzzles, getFavoritePuzzles } from '@/actions/puzzles';
 
 export async function AppSidebar() {
   const puzzles = await getAvailablePuzzles();
+  const favoritePuzzles = await getFavoritePuzzles();
 
   return (
     <Sidebar>
@@ -40,7 +41,7 @@ export async function AppSidebar() {
           </SidebarGroupLabel>
 
           <SidebarGroupContent className="flex flex-col gap-2">
-            <PuzzleSelect puzzles={puzzles} />
+            <PuzzleSelect puzzles={puzzles} favoritePuzzles={favoritePuzzles} />
             <PuzzleDialog />
           </SidebarGroupContent>
         </SidebarGroup>

@@ -1,6 +1,6 @@
 'use client';
 
-import { puzzle } from '@/db/schema';
+import { favoritePuzzle, puzzle } from '@/db/schema';
 import {
   Select,
   SelectContent,
@@ -15,9 +15,10 @@ import { useEffect, useState } from 'react';
 
 interface PuzzleSelectProps {
   puzzles: (typeof puzzle.$inferSelect)[];
+  favoritePuzzles: (typeof favoritePuzzle.$inferSelect)[];
 }
 
-export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
+export function PuzzleSelect({ puzzles, favoritePuzzles }: PuzzleSelectProps) {
   const { selectedPuzzleId, selectPuzzle } = useSelectedPuzzle();
   const [mounted, setMounted] = useState(false);
 
@@ -30,6 +31,9 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
       selectPuzzle(puzzles[0].id);
     }
   }, [mounted, selectedPuzzleId, puzzles, selectPuzzle]);
+
+  const favoritePuzzleIds = new Set(favoritePuzzles.map((fp) => fp.puzzleId));
+  const favoritePuzzleList = puzzles.filter((p) => favoritePuzzleIds.has(p.id));
 
   const items = puzzles.map((p) => ({
     label: p.name,
@@ -50,6 +54,17 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
       </SelectTrigger>
 
       <SelectContent alignItemWithTrigger={false}>
+        {favoritePuzzleList.length > 0 && (
+          <SelectGroup>
+            <SelectLabel>Favorites</SelectLabel>
+            {favoritePuzzleList.map((p) => (
+              <SelectItem key={p.id} value={String(p.id)}>
+                {p.name}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        )}
+
         <SelectGroup>
           <SelectLabel>Global</SelectLabel>
           {globalPuzzles.map((p) => (

@@ -1,7 +1,7 @@
 'use server';
 
 import { db } from '@/db';
-import { puzzle } from '@/db/schema';
+import { favoritePuzzle, puzzle } from '@/db/schema';
 import { auth } from '@/lib/auth';
 import { puzzleSchema } from '@/lib/schemas';
 import { headers } from 'next/headers';
@@ -24,6 +24,19 @@ export async function getAvailablePuzzles() {
         session ? eq(puzzle.userId, session.user.id) : undefined,
       ),
     );
+}
+
+export async function getFavoritePuzzles() {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session) {
+    throw new Error('Unauthorized');
+  }
+
+  return db
+    .select()
+    .from(favoritePuzzle)
+    .where(eq(favoritePuzzle.userId, session.user.id));
 }
 
 export async function deletePuzzle(puzzleId: number) {
@@ -58,4 +71,38 @@ export async function createPuzzle(
     .returning();
 
   return newPuzzle;
+}
+
+export async function toggleFavoritePuzzle(puzzleId: number) {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session) {
+    throw new Error('Unauthorized');
+  }
+
+  const [favPuzzle] = await db
+    .select()
+    .from(favoritePuzzle)
+    .where(
+      and(
+        eq(favoritePuzzle.userId, session.user.id),
+        eq(favoritePuzzle.puzzleId, puzzleId),
+      ),
+    );
+
+  if (favPuzzle) {
+    await db
+      .delete(favoritePuzzle)
+      .where(
+        and(
+          eq(favoritePuzzle.userId, session.user.id),
+          eq(favoritePuzzle.puzzleId, puzzleId),
+        ),
+      );
+  } else {
+    await db.insert(favoritePuzzle).values({
+      userId: session.user.id,
+      puzzleId,
+    });
+  }
 }

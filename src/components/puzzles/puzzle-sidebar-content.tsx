@@ -12,16 +12,20 @@ import {
   DialogTrigger,
   DialogClose,
 } from '../ui/dialog';
-import { deletePuzzle } from '@/actions/puzzles';
+import { deletePuzzle, toggleFavoritePuzzle } from '@/actions/puzzles';
 import { puzzle } from '@/db/schema';
 import { useRouter } from 'next/navigation';
 import { useSelectedPuzzle } from '@/store/selected-puzzle';
 
 interface PuzzleSidebarContentProps {
   puzzle: typeof puzzle.$inferSelect;
+  isFavorite: boolean;
 }
 
-export function PuzzleSidebarContent({ puzzle }: PuzzleSidebarContentProps) {
+export function PuzzleSidebarContent({
+  puzzle,
+  isFavorite,
+}: PuzzleSidebarContentProps) {
   const router = useRouter();
 
   const selectPuzzle = useSelectedPuzzle((s) => s.selectPuzzle);
@@ -57,8 +61,15 @@ export function PuzzleSidebarContent({ puzzle }: PuzzleSidebarContentProps) {
         <span className="text-xs text-muted-foreground">0 solves</span>
 
         <div className="flex gap-2">
-          <Button variant="outline" size="icon-sm">
-            <Star />
+          <Button
+            variant="outline"
+            size="icon-sm"
+            onClick={async () => {
+              await toggleFavoritePuzzle(puzzle.id);
+              router.refresh();
+            }}
+          >
+            <Star fill={isFavorite ? 'currentColor' : 'none'} />
           </Button>
 
           {puzzle.userId && (
