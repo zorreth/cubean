@@ -18,19 +18,21 @@ import {
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
 import { Controller, useForm } from 'react-hook-form';
-import { createPuzzle } from '@/actions/puzzles';
+import { createPuzzle, updatePuzzle } from '@/actions/puzzles';
 import { useTransition } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { puzzleSchema, PuzzleInputs } from '@/lib/schemas';
 import { useRouter } from 'next/navigation';
 import { scrambleGenerators } from '@/lib/scramble';
 import { useSelectedPuzzle } from '@/store/selected-puzzle';
+import { puzzle } from '@/db/schema';
 
 interface PuzzleFormProps {
+  puzzle?: typeof puzzle.$inferSelect;
   onSuccess?: () => void;
 }
 
-export function PuzzleForm({ onSuccess }: PuzzleFormProps) {
+export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
   const {
     register,
     control,
@@ -39,9 +41,9 @@ export function PuzzleForm({ onSuccess }: PuzzleFormProps) {
   } = useForm<PuzzleInputs>({
     resolver: zodResolver(puzzleSchema),
     defaultValues: {
-      name: '',
-      scrambleType: 'none',
-      color: '#ffffff',
+      name: puzzle?.name ?? '',
+      scrambleType: puzzle?.scrambleType ?? 'none',
+      color: puzzle?.color ?? '#ffffff',
     },
   });
 
@@ -52,15 +54,23 @@ export function PuzzleForm({ onSuccess }: PuzzleFormProps) {
 
   const onSubmit = handleSubmit(async (data) => {
     startTransition(async () => {
-      const newPuzzle = await createPuzzle({
-        name: data.name,
-        scrambleType: data.scrambleType !== 'none' ? data.scrambleType : null,
-        color: data.color,
-      });
+      if (puzzle) {
+        await updatePuzzle(puzzle.id, {
+          name: data.name,
+          scrambleType: data.scrambleType !== 'none' ? data.scrambleType : null,
+          color: data.color,
+        });
+      } else {
+        const newPuzzle = await createPuzzle({
+          name: data.name,
+          scrambleType: data.scrambleType !== 'none' ? data.scrambleType : null,
+          color: data.color,
+        });
 
-      selectPuzzle(newPuzzle.id);
+        selectPuzzle(newPuzzle.id);
+      }
+
       router.refresh();
-
       onSuccess?.();
     });
   });

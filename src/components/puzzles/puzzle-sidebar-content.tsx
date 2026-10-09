@@ -1,22 +1,14 @@
 'use client';
 
-import { Pencil, Star, Trash } from 'lucide-react';
+import { Pencil, Star } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Separator } from '../ui/separator';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogTitle,
-  DialogTrigger,
-  DialogClose,
-} from '../ui/dialog';
-import { deletePuzzle, toggleFavoritePuzzle } from '@/actions/puzzles';
+import { toggleFavoritePuzzle } from '@/actions/puzzles';
 import { puzzle } from '@/db/schema';
 import { useRouter } from 'next/navigation';
-import { useSelectedPuzzle } from '@/store/selected-puzzle';
 import { authClient } from '@/lib/auth-client';
+import { PuzzleDeleteButton } from './puzzle-delete-button';
+import { PuzzleEditButton } from './puzzle-edit-button';
 
 interface PuzzleSidebarContentProps {
   puzzle: typeof puzzle.$inferSelect;
@@ -30,8 +22,6 @@ export function PuzzleSidebarContent({
   const router = useRouter();
 
   const { data: session } = authClient.useSession();
-
-  const selectPuzzle = useSelectedPuzzle((s) => s.selectPuzzle);
 
   const stats = [
     { label: 'BEST', value: '0.91' },
@@ -82,53 +72,8 @@ export function PuzzleSidebarContent({
 
           {puzzle.userId && (
             <>
-              <Button variant="outline" size="icon-sm" aria-label="Edit puzzle">
-                <Pencil />
-              </Button>
-
-              <Dialog>
-                <DialogTrigger
-                  render={
-                    <Button
-                      variant="destructive"
-                      size="icon-sm"
-                      aria-label="Delete puzzle"
-                    />
-                  }
-                >
-                  <Trash />
-                </DialogTrigger>
-
-                <DialogContent>
-                  <DialogTitle>
-                    Delete <b>{puzzle.name}</b>?
-                  </DialogTitle>
-                  <DialogDescription>
-                    The <b>{puzzle.name}</b> puzzle and all your results on it
-                    will be permanently removed. You cannot revert this action.
-                  </DialogDescription>
-
-                  <DialogFooter>
-                    <DialogClose render={<Button variant="outline" />}>
-                      Cancel
-                    </DialogClose>
-                    <DialogClose
-                      render={
-                        <Button
-                          variant="destructive"
-                          onClick={async () => {
-                            await deletePuzzle(puzzle.id);
-                            router.refresh();
-                            selectPuzzle(null);
-                          }}
-                        />
-                      }
-                    >
-                      Delete {puzzle.name}
-                    </DialogClose>
-                  </DialogFooter>
-                </DialogContent>
-              </Dialog>
+              <PuzzleEditButton puzzle={puzzle} />
+              <PuzzleDeleteButton puzzle={puzzle} />
             </>
           )}
         </div>
