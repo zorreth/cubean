@@ -5,25 +5,24 @@ import { Button } from '../ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '../ui/sheet';
 import { PuzzleSidebarContent } from './puzzle-sidebar-content';
 import { useSelectedPuzzle } from '@/store/selected-puzzle';
-import { favoritePuzzle, puzzle } from '@/db/schema';
+import { puzzle } from '@/db/schema';
 import { Skeleton } from '../ui/skeleton';
 
 interface PuzzleSidebarProps {
   puzzles: (typeof puzzle.$inferSelect)[];
-  favoritePuzzles: (typeof favoritePuzzle.$inferSelect)[];
+  favoritePuzzleIds: Set<number>;
 }
 
 export function PuzzleSidebar({
   puzzles,
-  favoritePuzzles,
+  favoritePuzzleIds,
 }: PuzzleSidebarProps) {
   const { selectedPuzzleId } = useSelectedPuzzle();
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
-  const isFavorite = Boolean(
-    favoritePuzzles.find((fp) => fp.puzzleId === selectedPuzzleId),
-  );
+  const isFavorite =
+    selectedPuzzleId !== null ? favoritePuzzleIds.has(selectedPuzzleId) : false;
 
   return (
     <>

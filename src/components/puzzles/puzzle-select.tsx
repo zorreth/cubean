@@ -1,6 +1,6 @@
 'use client';
 
-import { favoritePuzzle, puzzle } from '@/db/schema';
+import { puzzle } from '@/db/schema';
 import {
   Select,
   SelectContent,
@@ -15,10 +15,13 @@ import { useEffect, useState } from 'react';
 
 interface PuzzleSelectProps {
   puzzles: (typeof puzzle.$inferSelect)[];
-  favoritePuzzles: (typeof favoritePuzzle.$inferSelect)[];
+  favoritePuzzleIds: Set<number>;
 }
 
-export function PuzzleSelect({ puzzles, favoritePuzzles }: PuzzleSelectProps) {
+export function PuzzleSelect({
+  puzzles,
+  favoritePuzzleIds,
+}: PuzzleSelectProps) {
   const { selectedPuzzleId, selectPuzzle } = useSelectedPuzzle();
   const [mounted, setMounted] = useState(false);
 
@@ -32,7 +35,6 @@ export function PuzzleSelect({ puzzles, favoritePuzzles }: PuzzleSelectProps) {
     }
   }, [mounted, selectedPuzzleId, puzzles, selectPuzzle]);
 
-  const favoritePuzzleIds = new Set(favoritePuzzles.map((fp) => fp.puzzleId));
   const favoritePuzzleList = puzzles.filter((p) => favoritePuzzleIds.has(p.id));
 
   const items = puzzles.map((p) => ({

@@ -16,6 +16,7 @@ import { deletePuzzle, toggleFavoritePuzzle } from '@/actions/puzzles';
 import { puzzle } from '@/db/schema';
 import { useRouter } from 'next/navigation';
 import { useSelectedPuzzle } from '@/store/selected-puzzle';
+import { authClient } from '@/lib/auth-client';
 
 interface PuzzleSidebarContentProps {
   puzzle: typeof puzzle.$inferSelect;
@@ -27,6 +28,8 @@ export function PuzzleSidebarContent({
   isFavorite,
 }: PuzzleSidebarContentProps) {
   const router = useRouter();
+
+  const { data: session } = authClient.useSession();
 
   const selectPuzzle = useSelectedPuzzle((s) => s.selectPuzzle);
 
@@ -57,20 +60,22 @@ export function PuzzleSidebarContent({
 
       <div className="flex-1"></div>
 
-      <div className="flex items-center justify-between border-t px-4 py-2">
+      <div className="flex items-center justify-between border-t px-4 h-12">
         <span className="text-xs text-muted-foreground">0 solves</span>
 
         <div className="flex gap-2">
-          <Button
-            variant="outline"
-            size="icon-sm"
-            onClick={async () => {
-              await toggleFavoritePuzzle(puzzle.id);
-              router.refresh();
-            }}
-          >
-            <Star fill={isFavorite ? 'currentColor' : 'none'} />
-          </Button>
+          {session && (
+            <Button
+              variant="outline"
+              size="icon-sm"
+              onClick={async () => {
+                await toggleFavoritePuzzle(puzzle.id);
+                router.refresh();
+              }}
+            >
+              <Star fill={isFavorite ? 'currentColor' : 'none'} />
+            </Button>
+          )}
 
           {puzzle.userId && (
             <>

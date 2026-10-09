@@ -26,17 +26,19 @@ export async function getAvailablePuzzles() {
     );
 }
 
-export async function getFavoritePuzzles() {
+export async function getFavoritePuzzleIds(): Promise<Set<number>> {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session) {
-    throw new Error('Unauthorized');
+    return new Set();
   }
 
-  return db
-    .select()
+  const favoritePuzzles = await db
+    .select({ puzzleId: favoritePuzzle.puzzleId })
     .from(favoritePuzzle)
     .where(eq(favoritePuzzle.userId, session.user.id));
+
+  return new Set(favoritePuzzles.map((fp) => fp.puzzleId));
 }
 
 export async function deletePuzzle(puzzleId: number) {
