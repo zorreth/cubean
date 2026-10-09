@@ -72,6 +72,9 @@ export function PuzzleSidebarContent({
                 await toggleFavoritePuzzle(puzzle.id);
                 router.refresh();
               }}
+              aria-label={
+                isFavorite ? 'Remove from favorites' : 'Mark puzzle as favorite'
+              }
             >
               <Star fill={isFavorite ? 'currentColor' : 'none'} />
             </Button>
@@ -79,13 +82,19 @@ export function PuzzleSidebarContent({
 
           {puzzle.userId && (
             <>
-              <Button variant="outline" size="icon-sm">
+              <Button variant="outline" size="icon-sm" aria-label="Edit puzzle">
                 <Pencil />
               </Button>
 
               <Dialog>
                 <DialogTrigger
-                  render={<Button variant="destructive" size="icon-sm" />}
+                  render={
+                    <Button
+                      variant="destructive"
+                      size="icon-sm"
+                      aria-label="Delete puzzle"
+                    />
+                  }
                 >
                   <Trash />
                 </DialogTrigger>
