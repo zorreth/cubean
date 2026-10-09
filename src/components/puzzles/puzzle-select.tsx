@@ -35,15 +35,15 @@ export function PuzzleSelect({
     }
   }, [mounted, selectedPuzzleId, puzzles, selectPuzzle]);
 
-  const favoritePuzzleList = puzzles.filter((p) => favoritePuzzleIds.has(p.id));
+  const favoritePuzzles = puzzles.filter((p) => favoritePuzzleIds.has(p.id));
+
+  const globalPuzzles = puzzles.filter((p) => p.userId === null);
+  const customPuzzles = puzzles.filter((p) => p.userId !== null);
 
   const items = puzzles.map((p) => ({
     label: p.name,
     value: String(p.id),
   }));
-
-  const globalPuzzles = puzzles.filter((p) => p.userId === null);
-  const customPuzzles = puzzles.filter((p) => p.userId !== null);
 
   return (
     <Select
@@ -56,10 +56,10 @@ export function PuzzleSelect({
       </SelectTrigger>
 
       <SelectContent alignItemWithTrigger={false}>
-        {favoritePuzzleList.length > 0 && (
+        {favoritePuzzles.length > 0 && (
           <SelectGroup>
             <SelectLabel>Favorites</SelectLabel>
-            {favoritePuzzleList.map((p) => (
+            {favoritePuzzles.map((p) => (
               <SelectItem key={p.id} value={String(p.id)}>
                 {p.name}
               </SelectItem>
