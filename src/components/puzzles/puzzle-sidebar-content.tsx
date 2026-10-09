@@ -12,17 +12,24 @@ import {
   DialogTrigger,
   DialogClose,
 } from '../ui/dialog';
-import { deletePuzzle } from '@/actions/puzzles';
+import { deletePuzzle, toggleFavoritePuzzle } from '@/actions/puzzles';
 import { puzzle } from '@/db/schema';
 import { useRouter } from 'next/navigation';
 import { useSelectedPuzzle } from '@/store/selected-puzzle';
+import { authClient } from '@/lib/auth-client';
 
 interface PuzzleSidebarContentProps {
   puzzle: typeof puzzle.$inferSelect;
+  isFavorite: boolean;
 }
 
-export function PuzzleSidebarContent({ puzzle }: PuzzleSidebarContentProps) {
+export function PuzzleSidebarContent({
+  puzzle,
+  isFavorite,
+}: PuzzleSidebarContentProps) {
   const router = useRouter();
+
+  const { data: session } = authClient.useSession();
 
   const selectPuzzle = useSelectedPuzzle((s) => s.selectPuzzle);
 
@@ -53,23 +60,41 @@ export function PuzzleSidebarContent({ puzzle }: PuzzleSidebarContentProps) {
 
       <div className="flex-1"></div>
 
-      <div className="flex items-center justify-between border-t px-4 py-2">
+      <div className="flex items-center justify-between border-t px-4 h-12">
         <span className="text-xs text-muted-foreground">0 solves</span>
 
         <div className="flex gap-2">
-          <Button variant="outline" size="icon-sm">
-            <Star />
-          </Button>
+          {session && (
+            <Button
+              variant="outline"
+              size="icon-sm"
+              onClick={async () => {
+                await toggleFavoritePuzzle(puzzle.id);
+                router.refresh();
+              }}
+              aria-label={
+                isFavorite ? 'Remove from favorites' : 'Mark puzzle as favorite'
+              }
+            >
+              <Star fill={isFavorite ? 'currentColor' : 'none'} />
+            </Button>
+          )}
 
           {puzzle.userId && (
             <>
-              <Button variant="outline" size="icon-sm">
+              <Button variant="outline" size="icon-sm" aria-label="Edit puzzle">
                 <Pencil />
               </Button>
 
               <Dialog>
                 <DialogTrigger
-                  render={<Button variant="destructive" size="icon-sm" />}
+                  render={
+                    <Button
+                      variant="destructive"
+                      size="icon-sm"
+                      aria-label="Delete puzzle"
+                    />
+                  }
                 >
                   <Trash />
                 </DialogTrigger>

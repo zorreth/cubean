@@ -10,12 +10,19 @@ import { Skeleton } from '../ui/skeleton';
 
 interface PuzzleSidebarProps {
   puzzles: (typeof puzzle.$inferSelect)[];
+  favoritePuzzleIds: Set<number>;
 }
 
-export function PuzzleSidebar({ puzzles }: PuzzleSidebarProps) {
+export function PuzzleSidebar({
+  puzzles,
+  favoritePuzzleIds,
+}: PuzzleSidebarProps) {
   const { selectedPuzzleId } = useSelectedPuzzle();
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
+
+  const isFavorite =
+    selectedPuzzleId !== null ? favoritePuzzleIds.has(selectedPuzzleId) : false;
 
   return (
     <>
@@ -28,7 +35,12 @@ export function PuzzleSidebar({ puzzles }: PuzzleSidebarProps) {
           )}
         </div>
 
-        {selectedPuzzle && <PuzzleSidebarContent puzzle={selectedPuzzle} />}
+        {selectedPuzzle && (
+          <PuzzleSidebarContent
+            puzzle={selectedPuzzle}
+            isFavorite={isFavorite}
+          />
+        )}
       </div>
 
       <div className="block lg:hidden">
@@ -51,7 +63,12 @@ export function PuzzleSidebar({ puzzles }: PuzzleSidebarProps) {
               <strong>{selectedPuzzle?.name}</strong>
             </SheetHeader>
 
-            {selectedPuzzle && <PuzzleSidebarContent puzzle={selectedPuzzle} />}
+            {selectedPuzzle && (
+              <PuzzleSidebarContent
+                puzzle={selectedPuzzle}
+                isFavorite={isFavorite}
+              />
+            )}
           </SheetContent>
         </Sheet>
       </div>

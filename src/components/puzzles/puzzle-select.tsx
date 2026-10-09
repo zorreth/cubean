@@ -15,9 +15,13 @@ import { useEffect, useState } from 'react';
 
 interface PuzzleSelectProps {
   puzzles: (typeof puzzle.$inferSelect)[];
+  favoritePuzzleIds: Set<number>;
 }
 
-export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
+export function PuzzleSelect({
+  puzzles,
+  favoritePuzzleIds,
+}: PuzzleSelectProps) {
   const { selectedPuzzleId, selectPuzzle } = useSelectedPuzzle();
   const [mounted, setMounted] = useState(false);
 
@@ -30,6 +34,8 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
       selectPuzzle(puzzles[0].id);
     }
   }, [mounted, selectedPuzzleId, puzzles, selectPuzzle]);
+
+  const favoritePuzzleList = puzzles.filter((p) => favoritePuzzleIds.has(p.id));
 
   const items = puzzles.map((p) => ({
     label: p.name,
@@ -50,6 +56,17 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
       </SelectTrigger>
 
       <SelectContent alignItemWithTrigger={false}>
+        {favoritePuzzleList.length > 0 && (
+          <SelectGroup>
+            <SelectLabel>Favorites</SelectLabel>
+            {favoritePuzzleList.map((p) => (
+              <SelectItem key={p.id} value={String(p.id)}>
+                {p.name}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        )}
+
         <SelectGroup>
           <SelectLabel>Global</SelectLabel>
           {globalPuzzles.map((p) => (
