@@ -68,7 +68,9 @@ export function PuzzleSidebarContent({
                 isFavorite ? 'Remove from favorites' : 'Mark puzzle as favorite'
               }
             >
-              <Star fill={isFavorite ? 'currentColor' : 'none'} />
+              <Star
+                className={isFavorite ? 'text-yellow-400 fill-yellow-400' : ''}
+              />
             </Button>
           )}
 
