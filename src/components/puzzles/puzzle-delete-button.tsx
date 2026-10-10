@@ -18,12 +18,25 @@ import { deletePuzzle } from '@/actions/puzzles';
 
 interface PuzzleDeleteButtonProps {
   puzzle: typeof puzzle.$inferSelect;
+  onClose?: () => void;
 }
 
-export function PuzzleDeleteButton({ puzzle }: PuzzleDeleteButtonProps) {
+export function PuzzleDeleteButton({
+  puzzle,
+  onClose,
+}: PuzzleDeleteButtonProps) {
   const router = useRouter();
 
   const selectPuzzle = useSelectedPuzzle((s) => s.selectPuzzle);
+
+  const onDelete = async () => {
+    await deletePuzzle(puzzle.id);
+
+    router.refresh();
+    selectPuzzle(null);
+
+    onClose?.();
+  };
 
   return (
     <Dialog>
@@ -53,16 +66,7 @@ export function PuzzleDeleteButton({ puzzle }: PuzzleDeleteButtonProps) {
             Cancel
           </DialogClose>
           <DialogClose
-            render={
-              <Button
-                variant="destructive"
-                onClick={async () => {
-                  await deletePuzzle(puzzle.id);
-                  router.refresh();
-                  selectPuzzle(null);
-                }}
-              />
-            }
+            render={<Button variant="destructive" onClick={onDelete} />}
           >
             Delete {puzzle.name}
           </DialogClose>

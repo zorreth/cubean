@@ -7,6 +7,7 @@ import { PuzzleSidebarContent } from './puzzle-sidebar-content';
 import { useSelectedPuzzle } from '@/store/selected-puzzle';
 import { puzzle } from '@/db/schema';
 import { Skeleton } from '../ui/skeleton';
+import { useState } from 'react';
 
 interface PuzzleSidebarProps {
   puzzles: (typeof puzzle.$inferSelect)[];
@@ -17,6 +18,8 @@ export function PuzzleSidebar({
   puzzles,
   favoritePuzzleIds,
 }: PuzzleSidebarProps) {
+  const [open, setOpen] = useState(false);
+
   const { selectedPuzzleId } = useSelectedPuzzle();
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
@@ -39,12 +42,13 @@ export function PuzzleSidebar({
           <PuzzleSidebarContent
             puzzle={selectedPuzzle}
             isFavorite={isFavorite}
+            onClose={() => setOpen(false)}
           />
         )}
       </div>
 
       <div className="block lg:hidden">
-        <Sheet>
+        <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger
             render={
               <Button
@@ -67,6 +71,7 @@ export function PuzzleSidebar({
               <PuzzleSidebarContent
                 puzzle={selectedPuzzle}
                 isFavorite={isFavorite}
+                onClose={() => setOpen(false)}
               />
             )}
           </SheetContent>
