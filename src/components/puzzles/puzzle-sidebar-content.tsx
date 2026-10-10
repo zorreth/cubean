@@ -1,6 +1,6 @@
 'use client';
 
-import { Pencil, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Separator } from '../ui/separator';
 import { toggleFavoritePuzzle } from '@/actions/puzzles';
@@ -13,11 +13,13 @@ import { PuzzleEditButton } from './puzzle-edit-button';
 interface PuzzleSidebarContentProps {
   puzzle: typeof puzzle.$inferSelect;
   isFavorite: boolean;
+  onClose?: () => void;
 }
 
 export function PuzzleSidebarContent({
   puzzle,
   isFavorite,
+  onClose,
 }: PuzzleSidebarContentProps) {
   const router = useRouter();
 
@@ -73,7 +75,7 @@ export function PuzzleSidebarContent({
           {puzzle.userId && (
             <>
               <PuzzleEditButton puzzle={puzzle} />
-              <PuzzleDeleteButton puzzle={puzzle} />
+              <PuzzleDeleteButton puzzle={puzzle} onClose={onClose} />
             </>
           )}
         </div>
