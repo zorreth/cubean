@@ -121,8 +121,24 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
 
           <Field>
             <FieldLabel htmlFor="color">Color</FieldLabel>
-            <Input id="color" type="color" {...register('color')} />
-            {errors.color && <FieldError errors={[errors.color]} />}
+            <Controller
+              control={control}
+              name="color"
+              render={({ field, fieldState }) => (
+                <>
+                  <Input
+                    id="color"
+                    type="color"
+                    name={field.name}
+                    value={field.value}
+                    onChange={field.onChange}
+                  />
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </>
+              )}
+            />
           </Field>
 
           <Field>
