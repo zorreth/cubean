@@ -4,7 +4,7 @@ import { Box } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '../ui/sheet';
 import { PuzzleSidebarContent } from './puzzle-sidebar-content';
-import { useSelectedPuzzle } from '@/store/selected-puzzle';
+import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { puzzle } from '@/db/schema';
 import { Skeleton } from '../ui/skeleton';
 import { useState } from 'react';
@@ -20,7 +20,7 @@ export function PuzzleSidebar({
 }: PuzzleSidebarProps) {
   const [open, setOpen] = useState(false);
 
-  const { selectedPuzzleId } = useSelectedPuzzle();
+  const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 

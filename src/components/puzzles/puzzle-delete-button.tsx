@@ -13,8 +13,8 @@ import { Button } from '../ui/button';
 import { Trash } from 'lucide-react';
 import { puzzle } from '@/db/schema';
 import { useRouter } from 'next/navigation';
-import { useSelectedPuzzle } from '@/store/selected-puzzle';
 import { deletePuzzle } from '@/actions/puzzles';
+import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 
 interface PuzzleDeleteButtonProps {
   puzzle: typeof puzzle.$inferSelect;
@@ -27,7 +27,7 @@ export function PuzzleDeleteButton({
 }: PuzzleDeleteButtonProps) {
   const router = useRouter();
 
-  const selectPuzzle = useSelectedPuzzle((s) => s.selectPuzzle);
+  const selectPuzzle = useSelectedPuzzleStore((s) => s.selectPuzzle);
 
   const onDelete = async () => {
     await deletePuzzle(puzzle.id);

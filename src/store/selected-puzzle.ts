@@ -1,12 +1,12 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-type Store = {
+interface SelectedPuzzleStore {
   selectedPuzzleId: number | null;
   selectPuzzle: (puzzleId: number | null) => void;
-};
+}
 
-export const useSelectedPuzzle = create<Store>()(
+export const useSelectedPuzzleStore = create<SelectedPuzzleStore>()(
   persist(
     (set) => ({
       selectedPuzzleId: null,

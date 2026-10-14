@@ -23,8 +23,8 @@ import { useTransition } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { puzzleSchema, PuzzleInputs } from '@/lib/schemas';
 import { useRouter } from 'next/navigation';
-import { scrambleGenerators } from '@/lib/scramble';
-import { useSelectedPuzzle } from '@/store/selected-puzzle';
+import { scrambleGenerators, ScrambleType } from '@/lib/scramble';
+import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { puzzle } from '@/db/schema';
 
 interface PuzzleFormProps {
@@ -42,7 +42,7 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
     resolver: zodResolver(puzzleSchema),
     defaultValues: {
       name: puzzle?.name ?? '',
-      scrambleType: puzzle?.scrambleType ?? 'none',
+      scrambleType: (puzzle?.scrambleType ?? 'none') as ScrambleType,
       color: puzzle?.color ?? '#ffffff',
     },
   });
@@ -50,7 +50,7 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
-  const { selectPuzzle } = useSelectedPuzzle();
+  const selectPuzzle = useSelectedPuzzleStore((s) => s.selectPuzzle);
 
   const onSubmit = handleSubmit(async (data) => {
     startTransition(async () => {
@@ -121,8 +121,24 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
 
           <Field>
             <FieldLabel htmlFor="color">Color</FieldLabel>
-            <Input id="color" type="color" {...register('color')} />
-            {errors.color && <FieldError errors={[errors.color]} />}
+            <Controller
+              control={control}
+              name="color"
+              render={({ field, fieldState }) => (
+                <>
+                  <Input
+                    id="color"
+                    type="color"
+                    name={field.name}
+                    value={field.value}
+                    onChange={field.onChange}
+                  />
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </>
+              )}
+            />
           </Field>
 
           <Field>
