@@ -11,7 +11,7 @@ export default async function Page() {
     <div className="flex h-full">
       <div className="flex-1 flex flex-col py-8 justify-between items-center">
         <ScrambleGenerator puzzles={puzzles} />
-        <ScramblePreview />
+        <ScramblePreview puzzles={puzzles} />
       </div>
 
       <PuzzleSidebar puzzles={puzzles} favoritePuzzleIds={favoritePuzzleIds} />
