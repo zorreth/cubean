@@ -1,0 +1,2 @@
+CREATE TYPE "scramble_type" AS ENUM('333', '222', '444', '555', '666', '777', '333bf', '333oh', 'clock', 'minx', 'pyram', 'skewb', 'sq1');--> statement-breakpoint
+ALTER TABLE "puzzle" ALTER COLUMN "scramble_type" SET DATA TYPE "scramble_type" USING "scramble_type"::"scramble_type";
