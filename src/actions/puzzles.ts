@@ -66,6 +66,7 @@ export async function createPuzzle(data: unknown) {
     .insert(puzzle)
     .values({
       ...inputs,
+      scrambleType: inputs.scrambleType !== 'none' ? inputs.scrambleType : null,
       userId: session.user.id,
     })
     .returning();
@@ -84,7 +85,10 @@ export async function updatePuzzle(puzzleId: number, data: unknown) {
 
   const [updatedPuzzle] = await db
     .update(puzzle)
-    .set(inputs)
+    .set({
+      ...inputs,
+      scrambleType: inputs.scrambleType !== 'none' ? inputs.scrambleType : null,
+    })
     .where(and(eq(puzzle.userId, session.user.id), eq(puzzle.id, puzzleId)))
     .returning();
 

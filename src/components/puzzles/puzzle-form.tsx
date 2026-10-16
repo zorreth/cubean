@@ -23,7 +23,7 @@ import { useTransition } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { puzzleSchema, PuzzleInputs } from '@/lib/schemas';
 import { useRouter } from 'next/navigation';
-import { scrambleGenerators, ScrambleType } from '@/lib/scramble';
+import { ScrambleType, mapScramblerName, scrambleTypes } from '@/lib/scramble';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { puzzle } from '@/db/schema';
 
@@ -54,18 +54,16 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
 
   const onSubmit = handleSubmit(async (data) => {
     startTransition(async () => {
+      const puzzleData = {
+        name: data.name,
+        scrambleType: data.scrambleType !== 'none' ? data.scrambleType : null,
+        color: data.color,
+      };
+
       if (puzzle) {
-        await updatePuzzle(puzzle.id, {
-          name: data.name,
-          scrambleType: data.scrambleType !== 'none' ? data.scrambleType : null,
-          color: data.color,
-        });
+        await updatePuzzle(puzzle.id, puzzleData);
       } else {
-        const newPuzzle = await createPuzzle({
-          name: data.name,
-          scrambleType: data.scrambleType !== 'none' ? data.scrambleType : null,
-          color: data.color,
-        });
+        const newPuzzle = await createPuzzle(puzzleData);
 
         selectPuzzle(newPuzzle.id);
       }
@@ -74,6 +72,11 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
       onSuccess?.();
     });
   });
+
+  const scrambleGenerators = [
+    { label: 'None', value: 'none' },
+    ...scrambleTypes.map((t) => ({ label: mapScramblerName[t], value: t })),
+  ];
 
   return (
     <form onSubmit={onSubmit}>

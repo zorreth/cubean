@@ -1,3 +1,4 @@
+import { scrambleTypes } from '@/lib/scramble';
 import { defineRelations } from 'drizzle-orm';
 import {
   integer,
@@ -7,6 +8,7 @@ import {
   boolean,
   index,
   primaryKey,
+  pgEnum,
 } from 'drizzle-orm/pg-core';
 
 export const user = pgTable('user', {
@@ -81,11 +83,13 @@ export const verification = pgTable(
   (table) => [index('verification_identifier_idx').on(table.identifier)],
 );
 
+export const scrambleTypeEnum = pgEnum('scramble_type', scrambleTypes);
+
 export const puzzle = pgTable('puzzle', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   name: text('name').notNull(),
   color: text('color').notNull(),
-  scrambleType: text('scramble_type'),
+  scrambleType: scrambleTypeEnum('scramble_type'),
   userId: text('user_id').references(() => user.id),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at')
@@ -104,7 +108,7 @@ export const solve = pgTable('solve', {
     .references(() => user.id),
   puzzleId: integer('puzzle_id')
     .notNull()
-    .references(() => puzzle.id),
+    .references(() => puzzle.id, { onDelete: 'cascade' }),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at')
     .defaultNow()

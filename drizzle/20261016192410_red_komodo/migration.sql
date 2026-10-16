@@ -1,0 +1,1 @@
+ALTER TABLE "solve" DROP CONSTRAINT "solve_puzzle_id_puzzle_id_fkey", ADD CONSTRAINT "solve_puzzle_id_puzzle_id_fkey" FOREIGN KEY ("puzzle_id") REFERENCES "puzzle"("id") ON DELETE CASCADE;
