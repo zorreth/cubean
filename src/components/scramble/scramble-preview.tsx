@@ -21,8 +21,12 @@ export function ScramblePreview({ puzzles }: ScramblePreviewProps) {
   const scramblePreview = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!scramble || !selectedPuzzle?.scrambleType || !scramblePreview.current)
+    if (!scramble || !scramblePreview.current) return;
+
+    if (!selectedPuzzle?.scrambleType) {
+      scramblePreview.current.innerHTML = '';
       return;
+    }
 
     const player = new TwistyPlayer({
       puzzle: mapPuzzleID[selectedPuzzle.scrambleType],
@@ -39,5 +43,5 @@ export function ScramblePreview({ puzzles }: ScramblePreviewProps) {
     scramblePreview.current.appendChild(player);
   }, [scramble, selectedPuzzle, scramblePreview]);
 
-  return <div ref={scramblePreview}></div>;
+  return <div className="mt-auto" ref={scramblePreview}></div>;
 }

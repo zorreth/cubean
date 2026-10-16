@@ -9,7 +9,7 @@ export default async function Page() {
 
   return (
     <div className="flex h-full">
-      <div className="flex-1 flex flex-col py-8 justify-between items-center">
+      <div className="flex-1 flex flex-col py-8 items-center">
         <ScrambleGenerator puzzles={puzzles} />
         <ScramblePreview puzzles={puzzles} />
       </div>
