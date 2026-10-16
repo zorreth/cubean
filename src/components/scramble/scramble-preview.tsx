@@ -1,6 +1,5 @@
 'use client';
 
-import 'cubing/twisty';
 import { useScrambleStore } from '@/store/scramble';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { TwistyPlayer } from 'cubing/twisty';
@@ -43,5 +42,5 @@ export function ScramblePreview({ puzzles }: ScramblePreviewProps) {
     scramblePreview.current.appendChild(player);
   }, [scramble, selectedPuzzle, scramblePreview]);
 
-  return <div className="mt-auto" ref={scramblePreview}></div>;
+  return <div ref={scramblePreview}></div>;
 }
