@@ -19,7 +19,9 @@ export function Timer() {
 
   useEffect(() => {
     const onKeydown = (e: KeyboardEvent) => {
-      if (e.repeat) return;
+      if (e.repeat || e.altKey || e.metaKey || e.ctrlKey) return;
+
+      e.preventDefault();
 
       if (timerState === 'running' && timerInterval.current) {
         clearInterval(timerInterval.current);
