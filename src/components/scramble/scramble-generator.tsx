@@ -54,7 +54,9 @@ export function ScrambleGenerator({ puzzles }: ScrambleGeneratorProps) {
       {isPending ? (
         <Skeleton className="w-40 h-7" />
       ) : (
-        <span className="font-mono font-semibold text-xl">{scramble}</span>
+        <span className="font-mono font-semibold text-xl text-center px-4">
+          {scramble}
+        </span>
       )}
 
       <Button
