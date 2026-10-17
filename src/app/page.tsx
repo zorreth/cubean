@@ -15,7 +15,7 @@ export default async function Page() {
         <ScrambleGenerator puzzles={puzzles} />
         <Timer />
 
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col items-center gap-2">
           <ScramblePreview puzzles={puzzles} />
           <TimerState />
         </div>
