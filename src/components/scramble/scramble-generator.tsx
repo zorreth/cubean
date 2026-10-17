@@ -8,6 +8,8 @@ import { Skeleton } from '../ui/skeleton';
 import { puzzle } from '@/db/schema';
 import { generateScramble } from '@/actions/scramble';
 import { useScrambleStore } from '@/store/scramble';
+import { useTimerStateStore } from '@/store/timer-state';
+import { cn } from '@/lib/utils';
 
 interface ScrambleGeneratorProps {
   puzzles: (typeof puzzle.$inferSelect)[];
@@ -17,6 +19,7 @@ export function ScrambleGenerator({ puzzles }: ScrambleGeneratorProps) {
   const [isPending, startTransition] = useTransition();
 
   const { scramble, setScramble } = useScrambleStore();
+  const timerState = useTimerStateStore((s) => s.timerState);
 
   const updateScramble = useCallback((event: string | null) => {
     if (!event) {
@@ -42,7 +45,12 @@ export function ScrambleGenerator({ puzzles }: ScrambleGeneratorProps) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div
+      className={cn(
+        'flex flex-col items-center gap-4',
+        timerState === 'running' && 'hidden',
+      )}
+    >
       {isPending ? (
         <Skeleton className="w-40 h-7" />
       ) : (
