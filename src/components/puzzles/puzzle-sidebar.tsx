@@ -37,7 +37,7 @@ export function PuzzleSidebar({
     } else {
       clearSolves();
     }
-  }, [selectedPuzzleId, session, loadSolves]);
+  }, [selectedPuzzleId, session, loadSolves, clearSolves]);
 
   const isFavorite =
     selectedPuzzleId !== null ? favoritePuzzleIds.has(selectedPuzzleId) : false;

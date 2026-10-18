@@ -5,7 +5,7 @@ import { ScramblePreview } from '../scramble/scramble-preview';
 import { TimerState } from './timer-state';
 import { Timer } from './timer';
 import { puzzle } from '@/db/schema';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { useTimerStateStore } from '@/store/timer-state';
 import { createSolve } from '@/actions/solves';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
@@ -36,16 +36,16 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
   const loadSolves = useSolvesStore((s) => s.loadSolves);
 
-  const prepareTimer = () => {
+  const prepareTimer = useCallback(() => {
     pressedAt.current = new Date();
     setTimerState('preparing');
 
     pressTimeout.current = setTimeout(() => {
       setTimerState('ready');
     }, READY_TIME);
-  };
+  }, [setTimerState]);
 
-  const startTimer = () => {
+  const startTimer = useCallback(() => {
     if (!pressedAt.current) return;
 
     if (
@@ -69,9 +69,9 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
         }
       }, 10);
     }
-  };
+  }, [setDisabled, setTimerState, timerState]);
 
-  const stopTimer = async () => {
+  const stopTimer = useCallback(async () => {
     if (!timerInterval.current || !startedAt.current) return;
 
     const time = Date.now() - startedAt.current.getTime();
@@ -111,7 +111,16 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
       setIsLoading(false);
     }
-  };
+  }, [
+    loadSolves,
+    scramble,
+    selectedPuzzle,
+    selectedPuzzleId,
+    setDisabled,
+    setIsLoading,
+    setScramble,
+    setTimerState,
+  ]);
 
   useEffect(() => {
     const onKeydown = (e: KeyboardEvent) => {
@@ -151,7 +160,15 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
       window.removeEventListener('keydown', onKeydown);
       window.removeEventListener('keyup', onKeyup);
     };
-  }, [timerState, pressedAt, startedAt, pressTimeout]);
+  }, [
+    timerState,
+    pressedAt,
+    startedAt,
+    pressTimeout,
+    prepareTimer,
+    startTimer,
+    stopTimer,
+  ]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);

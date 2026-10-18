@@ -20,23 +20,26 @@ export function ScrambleGenerator({ puzzles }: ScrambleGeneratorProps) {
 
   const timerState = useTimerStateStore((s) => s.timerState);
 
-  const updateScramble = useCallback(async (event: string | null) => {
-    if (!event) {
-      setScramble(null);
-      return;
-    }
+  const updateScramble = useCallback(
+    async (event: string | null) => {
+      if (!event) {
+        setScramble(null);
+        return;
+      }
 
-    setIsLoading(true);
+      setIsLoading(true);
 
-    try {
-      const nextScramble = await generateScramble(event);
-      setScramble(nextScramble);
-    } catch (error) {
-      console.error(error);
-    }
+      try {
+        const nextScramble = await generateScramble(event);
+        setScramble(nextScramble);
+      } catch (error) {
+        console.error(error);
+      }
 
-    setIsLoading(false);
-  }, []);
+      setIsLoading(false);
+    },
+    [setIsLoading, setScramble],
+  );
 
   const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);

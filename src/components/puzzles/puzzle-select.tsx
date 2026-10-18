@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from '../ui/select';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
-import { useEffect, useState } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { PuzzleItem } from './puzzle-item';
 
 interface PuzzleSelectProps {
@@ -24,17 +24,19 @@ export function PuzzleSelect({
   favoritePuzzleIds,
 }: PuzzleSelectProps) {
   const { selectedPuzzleId, selectPuzzle, disabled } = useSelectedPuzzleStore();
-  const [mounted, setMounted] = useState(false);
+
+  const hasHydrated = useSyncExternalStore(
+    (onStoreChange) =>
+      useSelectedPuzzleStore.persist.onFinishHydration(onStoreChange),
+    () => useSelectedPuzzleStore.persist.hasHydrated(),
+    () => false,
+  );
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (mounted && selectedPuzzleId === null && puzzles.length > 0) {
+    if (hasHydrated && selectedPuzzleId === null && puzzles.length > 0) {
       selectPuzzle(puzzles[0].id);
     }
-  }, [mounted, selectedPuzzleId, puzzles, selectPuzzle]);
+  }, [hasHydrated, selectedPuzzleId, puzzles, selectPuzzle]);
 
   const favoritePuzzles = puzzles.filter((p) => favoritePuzzleIds.has(p.id));
 
