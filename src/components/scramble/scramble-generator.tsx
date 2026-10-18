@@ -54,7 +54,7 @@ export function ScrambleGenerator({ puzzles }: ScrambleGeneratorProps) {
       {isPending ? (
         <Skeleton className="w-40 h-7" />
       ) : (
-        <span className="font-mono font-semibold text-xl text-center px-4">
+        <span className="font-mono font-semibold text-xl text-center px-4 select-none">
           {scramble}
         </span>
       )}
@@ -62,6 +62,7 @@ export function ScrambleGenerator({ puzzles }: ScrambleGeneratorProps) {
       <Button
         variant="ghost"
         onClick={() => updateScramble(selectedPuzzle.scrambleType)}
+        onPointerDown={(e) => e.stopPropagation()}
       >
         <Shuffle /> New scramble
       </Button>

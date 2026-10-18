@@ -9,7 +9,7 @@ export function TimerState() {
   return (
     <span
       className={cn(
-        'font-mono text-xs text-muted-foreground',
+        'font-mono text-xs text-muted-foreground select-none',
         timerState === 'running' && 'hidden',
       )}
     >

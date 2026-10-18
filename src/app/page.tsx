@@ -1,9 +1,6 @@
 import { getAvailablePuzzles, getFavoritePuzzleIds } from '@/actions/puzzles';
 import { PuzzleSidebar } from '@/components/puzzles/puzzle-sidebar';
-import { ScrambleGenerator } from '@/components/scramble/scramble-generator';
-import { ScramblePreview } from '@/components/scramble/scramble-preview';
-import { Timer } from '@/components/timer/timer';
-import { TimerState } from '@/components/timer/timer-state';
+import { TimerArea } from '@/components/timer/timer-area';
 
 export default async function Page() {
   const puzzles = await getAvailablePuzzles();
@@ -11,15 +8,7 @@ export default async function Page() {
 
   return (
     <div className="flex h-full">
-      <div className="flex-1 flex flex-col py-8 justify-between items-center">
-        <ScrambleGenerator puzzles={puzzles} />
-        <Timer />
-
-        <div className="flex flex-col items-center gap-2">
-          <ScramblePreview puzzles={puzzles} />
-          <TimerState />
-        </div>
-      </div>
+      <TimerArea puzzles={puzzles} />
 
       <PuzzleSidebar puzzles={puzzles} favoritePuzzleIds={favoritePuzzleIds} />
     </div>
