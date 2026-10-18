@@ -15,7 +15,7 @@ export function SolvesList({ solves }: SolvesListProps) {
       {solves.map((s, idx) => (
         <li
           key={s.id}
-          className="flex items-center py-2 px-3 rounded-xl transition-colors hover:bg-accent group"
+          className="flex items-center py-2 px-3 rounded-xl hover:bg-accent group"
         >
           <span className="text-xs text-muted-foreground font-mono mr-6">
             {solves.length - idx}
@@ -23,7 +23,7 @@ export function SolvesList({ solves }: SolvesListProps) {
 
           <span className="font-mono">{formatSolveTime(s.time)}</span>
 
-          <div className="flex gap-1.5 items-center ml-auto transition-opacity opacity-0 group-hover:opacity-100">
+          <div className="flex gap-1.5 items-center ml-auto opacity-0 group-hover:opacity-100">
             <Button
               variant="ghost"
               size="icon-sm"

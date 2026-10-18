@@ -4,29 +4,30 @@ import { Star } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Separator } from '../ui/separator';
 import { toggleFavoritePuzzle } from '@/actions/puzzles';
-import { puzzle, solve } from '@/db/schema';
+import { puzzle } from '@/db/schema';
 import { useRouter } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
 import { PuzzleDeleteButton } from './puzzle-delete-button';
 import { PuzzleEditButton } from './puzzle-edit-button';
 import { SolvesList } from '../solves/solves-list';
+import { useSolvesStore } from '@/store/solves';
 
 interface PuzzleSidebarContentProps {
   puzzle: typeof puzzle.$inferSelect;
-  solves: (typeof solve.$inferSelect)[];
   isFavorite: boolean;
   onClose?: () => void;
 }
 
 export function PuzzleSidebarContent({
   puzzle,
-  solves,
   isFavorite,
   onClose,
 }: PuzzleSidebarContentProps) {
   const router = useRouter();
 
   const { data: session } = authClient.useSession();
+
+  const solves = useSolvesStore((s) => s.solves);
 
   const stats = [
     { label: 'BEST', value: '0.91' },
