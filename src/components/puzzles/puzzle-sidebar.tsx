@@ -5,9 +5,11 @@ import { Button } from '../ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '../ui/sheet';
 import { PuzzleSidebarContent } from './puzzle-sidebar-content';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
-import { puzzle } from '@/db/schema';
+import { puzzle, solve } from '@/db/schema';
 import { Skeleton } from '../ui/skeleton';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { getSolves } from '@/actions/solves';
+import { authClient } from '@/lib/auth-client';
 
 interface PuzzleSidebarProps {
   puzzles: (typeof puzzle.$inferSelect)[];
@@ -21,15 +23,39 @@ export function PuzzleSidebar({
   const [open, setOpen] = useState(false);
 
   const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
-
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
+
+  const [solves, setSolves] = useState<(typeof solve.$inferSelect)[]>([]);
+
+  const { data: session } = authClient.useSession();
+
+  useEffect(() => {
+    let active = true;
+
+    if (selectedPuzzleId === null || !session) {
+      setSolves([]);
+    } else {
+      getSolves(selectedPuzzleId)
+        .then((rows) => {
+          if (active) setSolves(rows);
+        })
+        .catch((error) => {
+          console.error('Could not load solves', error);
+          if (active) setSolves([]);
+        });
+    }
+
+    return () => {
+      active = false;
+    };
+  }, [selectedPuzzleId, session]);
 
   const isFavorite =
     selectedPuzzleId !== null ? favoritePuzzleIds.has(selectedPuzzleId) : false;
 
   return (
     <>
-      <div className="hidden lg:flex flex-col bg-sidebar h-full w-80 border-l">
+      <div className="hidden lg:flex flex-col bg-sidebar h-full min-h-0 w-80 border-l">
         <div className="px-4 pt-4">
           {selectedPuzzle ? (
             <strong>{selectedPuzzle.name}</strong>
@@ -41,6 +67,7 @@ export function PuzzleSidebar({
         {selectedPuzzle && (
           <PuzzleSidebarContent
             puzzle={selectedPuzzle}
+            solves={solves}
             isFavorite={isFavorite}
             onClose={() => setOpen(false)}
           />
@@ -70,6 +97,7 @@ export function PuzzleSidebar({
             {selectedPuzzle && (
               <PuzzleSidebarContent
                 puzzle={selectedPuzzle}
+                solves={solves}
                 isFavorite={isFavorite}
                 onClose={() => setOpen(false)}
               />

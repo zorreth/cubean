@@ -1,5 +1,6 @@
 'use client';
 
+import { formatSolveTime } from '@/lib/solve';
 import { cn } from '@/lib/utils';
 import { useTimerStateStore } from '@/store/timer-state';
 
@@ -10,12 +11,6 @@ interface TimerProps {
 export function Timer({ elapsedMs }: TimerProps) {
   const timerState = useTimerStateStore((s) => s.timerState);
 
-  const roundedMs = Math.ceil(elapsedMs / 10) * 10;
-
-  const minutes = Math.floor(roundedMs / 60_000);
-  const seconds = Math.floor((roundedMs % 60_000) / 1_000);
-  const milliseconds = Math.floor((roundedMs % 1_000) / 10);
-
   return (
     <span
       className={cn(
@@ -24,8 +19,7 @@ export function Timer({ elapsedMs }: TimerProps) {
         timerState === 'ready' && 'text-green-400',
       )}
     >
-      {minutes > 0 ? `${minutes}:${String(seconds).padStart(2, '0')}` : seconds}
-      .{String(milliseconds).padStart(2, '0')}
+      {formatSolveTime(elapsedMs)}
     </span>
   );
 }

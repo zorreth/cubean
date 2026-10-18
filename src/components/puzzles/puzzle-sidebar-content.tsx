@@ -4,20 +4,23 @@ import { Star } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Separator } from '../ui/separator';
 import { toggleFavoritePuzzle } from '@/actions/puzzles';
-import { puzzle } from '@/db/schema';
+import { puzzle, solve } from '@/db/schema';
 import { useRouter } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
 import { PuzzleDeleteButton } from './puzzle-delete-button';
 import { PuzzleEditButton } from './puzzle-edit-button';
+import { SolvesList } from '../solves/solves-list';
 
 interface PuzzleSidebarContentProps {
   puzzle: typeof puzzle.$inferSelect;
+  solves: (typeof solve.$inferSelect)[];
   isFavorite: boolean;
   onClose?: () => void;
 }
 
 export function PuzzleSidebarContent({
   puzzle,
+  solves,
   isFavorite,
   onClose,
 }: PuzzleSidebarContentProps) {
@@ -33,7 +36,7 @@ export function PuzzleSidebarContent({
   ];
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col min-h-0">
       <div className="grid grid-cols-2 gap-2 p-4">
         {stats.map((s) => (
           <div
@@ -50,10 +53,13 @@ export function PuzzleSidebarContent({
 
       <Separator />
 
-      <div className="flex-1"></div>
+      <SolvesList solves={solves} />
 
       <div className="flex items-center justify-between border-t px-4 h-12">
-        <span className="text-xs text-muted-foreground">0 solves</span>
+        <span className="text-xs text-muted-foreground">
+          {solves.length} solve
+          {solves.length === 0 || (solves.length > 1 && 's')}
+        </span>
 
         <div className="flex gap-2">
           {session && (

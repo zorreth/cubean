@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { SignOutButton } from './signout-button';
 import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
-import { getEnabledProviders } from '@/lib/utils';
+import { getEnabledProviders } from '@/lib/auth';
 
 export async function User() {
   const session = await auth.api.getSession({ headers: await headers() });

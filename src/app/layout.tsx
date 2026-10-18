@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
-import { Geist, Hanken_Grotesk, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import { cn } from '@/lib/utils';
+import type { Metadata } from 'next';
+import { Hanken_Grotesk, JetBrains_Mono } from 'next/font/google';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { SidebarTrigger } from '@/components/layout/sidebar-trigger';
+import { cn } from '@/lib/utils';
 
 const hankenGrotesk = Hanken_Grotesk({
   subsets: ['latin'],

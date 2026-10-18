@@ -7,7 +7,7 @@ export default async function Page() {
   const favoritePuzzleIds = await getFavoritePuzzleIds();
 
   return (
-    <div className="flex h-full">
+    <div className="flex h-screen">
       <TimerArea puzzles={puzzles} />
 
       <PuzzleSidebar puzzles={puzzles} favoritePuzzleIds={favoritePuzzleIds} />
