@@ -34,7 +34,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
-  const { loadSolves, clearSolves } = useSolvesStore();
+  const loadSolves = useSolvesStore((s) => s.loadSolves);
 
   const prepareTimer = () => {
     pressedAt.current = new Date();
@@ -193,7 +193,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
       <ScrambleGenerator puzzles={puzzles} />
       <Timer elapsedMs={elapsedMs} />
 
-      <div className="flex flex-col items-center gap-2">
+      <div className="flex flex-col items-center gap-2 mt-auto">
         <ScramblePreview puzzles={puzzles} />
         <TimerState />
       </div>
