@@ -7,14 +7,15 @@ import { auth } from '@/lib/auth';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 
-const createSolveSchema = z
-  .object({
-    time: z.number().int().positive(),
-    puzzleId: z.number().int().positive(),
-  })
-  .strict();
+const createSolveSchema = z.object({
+  time: z.number().int().positive(),
+  scramble: z.string().nullable(),
+  puzzleId: z.number().int().positive(),
+});
 
-export async function createSolve(data: unknown) {
+type CreateSolveInputs = z.infer<typeof createSolveSchema>;
+
+export async function createSolve(data: CreateSolveInputs) {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session) {

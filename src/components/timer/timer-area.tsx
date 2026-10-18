@@ -9,6 +9,8 @@ import { useState, useRef, useEffect } from 'react';
 import { useTimerStateStore } from '@/store/timer-state';
 import { createSolve } from '@/actions/solves';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
+import { useScrambleStore } from '@/store/scramble';
+import { generateScramble } from '@/actions/scramble';
 
 // Time (in ms) the user has to hold the spacebar before the timer starts
 const READY_TIME = 600;
@@ -27,6 +29,9 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
   const { timerState, setTimerState } = useTimerStateStore();
   const { selectedPuzzleId, setDisabled } = useSelectedPuzzleStore();
+  const { scramble, setScramble, setIsLoading } = useScrambleStore();
+
+  const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
   const prepareTimer = () => {
     pressedAt.current = new Date();
@@ -72,9 +77,31 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
     setDisabled(false);
 
     clearInterval(timerInterval.current);
+
+    if (selectedPuzzle?.scrambleType) {
+      setIsLoading(true);
+    }
+
     setTimerState('idle');
 
-    await createSolve({ time, puzzleId: selectedPuzzleId });
+    if (selectedPuzzleId) {
+      try {
+        await createSolve({ time, scramble, puzzleId: selectedPuzzleId });
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    if (selectedPuzzle?.scrambleType) {
+      try {
+        const newScramble = await generateScramble(selectedPuzzle.scrambleType);
+        setScramble(newScramble);
+      } catch (error) {
+        console.error(error);
+      }
+
+      setIsLoading(false);
+    }
   };
 
   useEffect(() => {

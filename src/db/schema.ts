@@ -101,6 +101,7 @@ export const puzzle = pgTable('puzzle', {
 export const solve = pgTable('solve', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   time: integer('time').notNull(),
+  scramble: text('scramble'),
   isPenalty: boolean('is_penalty').default(false).notNull(),
   isDnf: boolean('is_dnf').default(false).notNull(),
   userId: text('user_id')

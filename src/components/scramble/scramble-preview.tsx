@@ -13,7 +13,7 @@ interface ScramblePreviewProps {
 }
 
 export function ScramblePreview({ puzzles }: ScramblePreviewProps) {
-  const scramble = useScrambleStore((s) => s.scramble);
+  const { scramble, isLoading } = useScrambleStore();
   const timerState = useTimerStateStore((s) => s.timerState);
 
   const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
@@ -47,7 +47,7 @@ export function ScramblePreview({ puzzles }: ScramblePreviewProps) {
   return (
     <div
       ref={scramblePreview}
-      className={timerState === 'running' ? 'hidden' : undefined}
+      className={timerState === 'running' || isLoading ? 'hidden' : undefined}
     ></div>
   );
 }

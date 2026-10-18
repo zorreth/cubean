@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useTransition } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Shuffle } from 'lucide-react';
 import { Button } from '../ui/button';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
@@ -16,21 +16,26 @@ interface ScrambleGeneratorProps {
 }
 
 export function ScrambleGenerator({ puzzles }: ScrambleGeneratorProps) {
-  const [isPending, startTransition] = useTransition();
+  const { scramble, setScramble, isLoading, setIsLoading } = useScrambleStore();
 
-  const { scramble, setScramble } = useScrambleStore();
   const timerState = useTimerStateStore((s) => s.timerState);
 
-  const updateScramble = useCallback((event: string | null) => {
+  const updateScramble = useCallback(async (event: string | null) => {
     if (!event) {
       setScramble(null);
       return;
     }
 
-    startTransition(async () => {
+    setIsLoading(true);
+
+    try {
       const nextScramble = await generateScramble(event);
       setScramble(nextScramble);
-    });
+    } catch (error) {
+      console.error(error);
+    }
+
+    setIsLoading(false);
   }, []);
 
   const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
@@ -51,7 +56,7 @@ export function ScrambleGenerator({ puzzles }: ScrambleGeneratorProps) {
         timerState === 'running' && 'hidden',
       )}
     >
-      {isPending ? (
+      {isLoading ? (
         <Skeleton className="w-40 h-7" />
       ) : (
         <span className="font-mono font-semibold text-xl text-center px-4 select-none">
