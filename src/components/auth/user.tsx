@@ -1,25 +1,17 @@
-'use client';
-
 import { SignInDialog } from './signin-dialog';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { SignOutButton } from './signout-button';
-import { authClient } from '@/lib/auth-client';
-import { Skeleton } from '../ui/skeleton';
+import { auth } from '@/lib/auth';
+import { headers } from 'next/headers';
+import { getEnabledProviders } from '@/lib/utils';
 
-export function User() {
-  const { data: session, isPending } = authClient.useSession();
+export async function User() {
+  const session = await auth.api.getSession({ headers: await headers() });
 
-  if (isPending) {
-    return (
-      <div className="flex gap-3 items-center p-2">
-        <Skeleton className="size-8 rounded-full" />
-        <Skeleton className="flex-1 h-4" />
-      </div>
-    );
-  }
+  const enabledProviders = getEnabledProviders();
 
   if (!session) {
-    return <SignInDialog />;
+    return <SignInDialog enabledProviders={enabledProviders} />;
   }
 
   return (

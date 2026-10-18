@@ -11,7 +11,11 @@ import {
 import { Button } from '../ui/button';
 import { authClient } from '@/lib/auth-client';
 
-export function SignInDialog() {
+interface SignInDialogProps {
+  enabledProviders: Record<string, boolean>;
+}
+
+export function SignInDialog({ enabledProviders }: SignInDialogProps) {
   return (
     <Dialog>
       <DialogTrigger render={<Button size="lg" />}>Sign In</DialogTrigger>
@@ -29,23 +33,27 @@ export function SignInDialog() {
         </DialogHeader>
 
         <div className="flex flex-col gap-2 mb-2">
-          <Button
-            size="lg"
-            className="h-12 gap-3 bg-[#5865F2] text-base text-white hover:bg-[#5865F2]"
-            onClick={() => authClient.signIn.social({ provider: 'discord' })}
-          >
-            <DiscordIcon />
-            Continue with Discord
-          </Button>
+          {enabledProviders.discord && (
+            <Button
+              size="lg"
+              className="h-12 gap-3 bg-[#5865F2] text-base text-white hover:bg-[#5865F2]"
+              onClick={() => authClient.signIn.social({ provider: 'discord' })}
+            >
+              <DiscordIcon />
+              Sign In with Discord
+            </Button>
+          )}
 
-          <Button
-            size="lg"
-            className="h-12 gap-3 bg-white text-base text-gray-800 hover:bg-white"
-            onClick={() => authClient.signIn.social({ provider: 'google' })}
-          >
-            <GoogleIcon />
-            Continue with Google
-          </Button>
+          {enabledProviders.google && (
+            <Button
+              size="lg"
+              className="h-12 gap-3 bg-white text-base text-gray-800 hover:bg-white"
+              onClick={() => authClient.signIn.social({ provider: 'google' })}
+            >
+              <GoogleIcon />
+              Sign In with Google
+            </Button>
+          )}
         </div>
 
         <span className="text-center text-xs text-muted-foreground">
