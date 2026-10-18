@@ -1,59 +1,59 @@
 # Cubean
 
-**Cubean** is the speedcubing timer, progress tracker, and the social network for speedcubers.
+**Cubean** is a speedcubing timer, progress tracker, and social network for speedcubers.
 
-It has:
+Features include:
 
-1. **The full-featured speedcubing timer**, with an automatic scramble generation and result saves
-2. **The progress charts & analytics**, showing solve speed progress over time
-3. **The social network**, where everybody can share their results, the favorite puzzles, and more
+- A speedcubing timer with automatic scramble generation and solve recording
+- Progress charts and analytics to track solve times
+- Social features for sharing results and favorite puzzles
 
-## Run On Your Server
+## Requirements
 
-Launch Cubean on your own server using the next steps:
+- [Bun](https://bun.com) 1.4.2 or later
+- PostgreSQL
 
-This project uses [Bun](https://bun.com) as a package manager and environment, so you probably want to install it if you haven't done it yet.
+## Configure the environment
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/zorreth/cubean
-   cd cubean
-   ```
-2. Prepare the environment variables:
-   ```bash
-   cp .env.example .env
-   ```
-   and configure the `.env` file
-3. Install dependencies, build and run:
-   ```bash
-   bun install
-   bun run build
-   bun run start
-   ```
+Clone the repository and create your local environment file:
 
-## Stack
+```bash
+git clone https://github.com/zorreth/cubean
+cd cubean
+cp .env.example .env
+```
 
-Cubean is build using these technologies:
+Set `DATABASE_URL` to the connection URL for your PostgreSQL database. Set `BETTER_AUTH_SECRET` to a secure, randomly generated secret and `BETTER_AUTH_URL` to the URL where Cubean will run (use `http://localhost:3000` for local development).
 
-1. **Next.js** as the full-stack framework
-2. **Drizzle ORM** for the database management
-3. **shadcn-ui** for the UI components
-4. **Better Auth** for the user authentication
+Discord and Google sign-in credentials are optional. Add the corresponding client ID and secret to `.env` if you want to enable either provider.
 
-## Run For Development
+## Run in development
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/zorreth/cubean
-   cd cubean
-   ```
-2. Prepare the environment variables:
-   ```bash
-   cp .env.example .env
-   ```
-   and configure the `.env` file
-3. Install dependencies and run the development server:
-   ```bash
-   bun install
-   bun run dev
-   ```
+Install dependencies, apply the database migrations, and start the development server:
+
+```bash
+bun install
+bunx drizzle-kit migrate
+bun run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Run in production
+
+Configure `.env` for your production database and public app URL. Install dependencies, apply the migrations, build the app, and start the server:
+
+```bash
+bun install
+bunx drizzle-kit migrate
+bun run build
+bun run start
+```
+
+## Technology stack
+
+- **Next.js** for the full-stack application
+- **Drizzle ORM** for database access and migrations
+- **shadcn/ui** for UI components
+- **Better Auth** for authentication
+- **cubing.js** for scramble generation and preview
