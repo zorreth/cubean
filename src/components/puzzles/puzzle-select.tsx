@@ -23,7 +23,7 @@ export function PuzzleSelect({
   puzzles,
   favoritePuzzleIds,
 }: PuzzleSelectProps) {
-  const { selectedPuzzleId, selectPuzzle } = useSelectedPuzzleStore();
+  const { selectedPuzzleId, selectPuzzle, disabled } = useSelectedPuzzleStore();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -53,6 +53,7 @@ export function PuzzleSelect({
       value={selectedPuzzleId ? String(selectedPuzzleId) : ''}
       onValueChange={(v) => selectPuzzle(Number(v))}
       items={items}
+      disabled={disabled}
     >
       <SelectTrigger className="w-full gap-2">
         <div

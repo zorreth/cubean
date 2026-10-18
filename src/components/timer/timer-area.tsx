@@ -7,6 +7,8 @@ import { Timer } from './timer';
 import { puzzle } from '@/db/schema';
 import { useState, useRef, useEffect } from 'react';
 import { useTimerStateStore } from '@/store/timer-state';
+import { createSolve } from '@/actions/solves';
+import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 
 // Time (in ms) the user has to hold the spacebar before the timer starts
 const READY_TIME = 600;
@@ -24,6 +26,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
   const timerInterval = useRef<NodeJS.Timeout | null>(null);
 
   const { timerState, setTimerState } = useTimerStateStore();
+  const { selectedPuzzleId, setDisabled } = useSelectedPuzzleStore();
 
   const prepareTimer = () => {
     pressedAt.current = new Date();
@@ -50,20 +53,28 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
       startedAt.current = new Date();
       setTimerState('running');
 
+      setDisabled(true);
+
       timerInterval.current = setInterval(() => {
         if (startedAt.current) {
-          setElapsedMs(Date.now() - startedAt.current?.getTime());
+          setElapsedMs(Date.now() - startedAt.current.getTime());
         }
       }, 10);
     }
   };
 
-  const stopTimer = () => {
-    if (!timerInterval.current) return;
+  const stopTimer = async () => {
+    if (!timerInterval.current || !startedAt.current) return;
+
+    const time = Date.now() - startedAt.current.getTime();
+
+    setElapsedMs(time);
+    setDisabled(false);
 
     clearInterval(timerInterval.current);
     setTimerState('idle');
-    return;
+
+    await createSolve({ time, puzzleId: selectedPuzzleId });
   };
 
   useEffect(() => {
