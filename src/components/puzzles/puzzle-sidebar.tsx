@@ -7,7 +7,9 @@ import { PuzzleSidebarContent } from './puzzle-sidebar-content';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { puzzle } from '@/db/schema';
 import { Skeleton } from '../ui/skeleton';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { authClient } from '@/lib/auth-client';
+import { useSolvesStore } from '@/store/solves';
 
 interface PuzzleSidebarProps {
   puzzles: (typeof puzzle.$inferSelect)[];
@@ -21,15 +23,28 @@ export function PuzzleSidebar({
   const [open, setOpen] = useState(false);
 
   const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
-
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
+
+  const { loadSolves, clearSolves } = useSolvesStore();
+
+  const { data: session } = authClient.useSession();
+
+  useEffect(() => {
+    if (selectedPuzzleId !== null && session) {
+      loadSolves(selectedPuzzleId).catch((error) => {
+        console.log('Failed to load solves', error);
+      });
+    } else {
+      clearSolves();
+    }
+  }, [selectedPuzzleId, session, loadSolves]);
 
   const isFavorite =
     selectedPuzzleId !== null ? favoritePuzzleIds.has(selectedPuzzleId) : false;
 
   return (
     <>
-      <div className="hidden lg:flex flex-col bg-sidebar h-full w-80 border-l">
+      <div className="hidden lg:flex flex-col bg-sidebar h-full min-h-0 w-80 border-l">
         <div className="px-4 pt-4">
           {selectedPuzzle ? (
             <strong>{selectedPuzzle.name}</strong>

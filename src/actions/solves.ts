@@ -4,7 +4,7 @@ import { db } from '@/db';
 import { solve } from '@/db/schema';
 import { headers } from 'next/headers';
 import { auth } from '@/lib/auth';
-import { eq } from 'drizzle-orm';
+import { and, desc, eq } from 'drizzle-orm';
 import { z } from 'zod';
 
 const createSolveSchema = z.object({
@@ -30,12 +30,18 @@ export async function createSolve(data: CreateSolveInputs) {
   });
 }
 
-export async function getSolves(): Promise<(typeof solve.$inferSelect)[]> {
+export async function getSolves(
+  puzzleId: number,
+): Promise<(typeof solve.$inferSelect)[]> {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session) {
     throw new Error('Unauthorized');
   }
 
-  return db.select().from(solve).where(eq(solve.userId, session.user.id));
+  return db
+    .select()
+    .from(solve)
+    .where(and(eq(solve.userId, session.user.id), eq(solve.puzzleId, puzzleId)))
+    .orderBy(desc(solve.createdAt));
 }

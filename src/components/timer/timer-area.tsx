@@ -11,6 +11,7 @@ import { createSolve } from '@/actions/solves';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { useScrambleStore } from '@/store/scramble';
 import { generateScramble } from '@/actions/scramble';
+import { useSolvesStore } from '@/store/solves';
 
 // Time (in ms) the user has to hold the spacebar before the timer starts
 const READY_TIME = 600;
@@ -32,6 +33,8 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
   const { scramble, setScramble, setIsLoading } = useScrambleStore();
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
+
+  const { loadSolves, clearSolves } = useSolvesStore();
 
   const prepareTimer = () => {
     pressedAt.current = new Date();
@@ -88,7 +91,13 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
       try {
         await createSolve({ time, scramble, puzzleId: selectedPuzzleId });
       } catch (error) {
-        console.error(error);
+        console.error('Failed to create solve', error);
+      }
+
+      try {
+        await loadSolves(selectedPuzzleId);
+      } catch (error) {
+        console.log('Failed to load solves', error);
       }
     }
 

@@ -9,6 +9,8 @@ import { useRouter } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
 import { PuzzleDeleteButton } from './puzzle-delete-button';
 import { PuzzleEditButton } from './puzzle-edit-button';
+import { SolvesList } from '../solves/solves-list';
+import { useSolvesStore } from '@/store/solves';
 
 interface PuzzleSidebarContentProps {
   puzzle: typeof puzzle.$inferSelect;
@@ -25,6 +27,8 @@ export function PuzzleSidebarContent({
 
   const { data: session } = authClient.useSession();
 
+  const solves = useSolvesStore((s) => s.solves);
+
   const stats = [
     { label: 'BEST', value: '0.91' },
     { label: 'MEAN', value: '0.91' },
@@ -33,7 +37,7 @@ export function PuzzleSidebarContent({
   ];
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col min-h-0">
       <div className="grid grid-cols-2 gap-2 p-4">
         {stats.map((s) => (
           <div
@@ -50,10 +54,13 @@ export function PuzzleSidebarContent({
 
       <Separator />
 
-      <div className="flex-1"></div>
+      <SolvesList solves={solves} />
 
       <div className="flex items-center justify-between border-t px-4 h-12">
-        <span className="text-xs text-muted-foreground">0 solves</span>
+        <span className="text-xs text-muted-foreground">
+          {solves.length} solve
+          {solves.length === 0 || (solves.length > 1 && 's')}
+        </span>
 
         <div className="flex gap-2">
           {session && (
