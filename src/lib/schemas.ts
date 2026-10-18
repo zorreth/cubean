@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import { z } from 'zod';
 import { scrambleTypes } from './scramble';
 
 export const puzzleSchema = z.object({

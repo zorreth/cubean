@@ -22,7 +22,10 @@ export async function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader className="p-0">
-        <Link href="/" className="flex justify-center p-4 hover:bg-accent">
+        <Link
+          href="/"
+          className="flex justify-center p-4 hover:bg-accent focus:bg-accent focus:outline-none"
+        >
           <Image
             src="/logo.svg"
             alt="Logo"

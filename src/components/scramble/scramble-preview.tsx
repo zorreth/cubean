@@ -6,6 +6,7 @@ import { TwistyPlayer } from 'cubing/twisty';
 import { useEffect, useRef } from 'react';
 import { puzzle } from '@/db/schema';
 import { mapPuzzleID } from '@/lib/scramble';
+import { useTimerStateStore } from '@/store/timer-state';
 
 interface ScramblePreviewProps {
   puzzles: (typeof puzzle.$inferSelect)[];
@@ -13,6 +14,7 @@ interface ScramblePreviewProps {
 
 export function ScramblePreview({ puzzles }: ScramblePreviewProps) {
   const scramble = useScrambleStore((s) => s.scramble);
+  const timerState = useTimerStateStore((s) => s.timerState);
 
   const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
@@ -42,5 +44,10 @@ export function ScramblePreview({ puzzles }: ScramblePreviewProps) {
     scramblePreview.current.appendChild(player);
   }, [scramble, selectedPuzzle, scramblePreview]);
 
-  return <div ref={scramblePreview}></div>;
+  return (
+    <div
+      ref={scramblePreview}
+      className={timerState === 'running' ? 'hidden' : undefined}
+    ></div>
+  );
 }
