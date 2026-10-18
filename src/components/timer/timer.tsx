@@ -19,7 +19,7 @@ export function Timer({ elapsedMs }: TimerProps) {
   return (
     <span
       className={cn(
-        'font-semibold font-mono text-[12em] transition-colors duration-200 pointer-events-none absolute top-1/2 -translate-y-1/2',
+        'font-semibold font-mono text-[12em] transition-colors duration-200 select-none absolute top-1/2 -translate-y-1/2',
         timerState === 'preparing' && 'text-orange-400',
         timerState === 'ready' && 'text-green-400',
       )}

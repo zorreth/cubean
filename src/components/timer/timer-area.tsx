@@ -91,13 +91,13 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
       if (e.repeat || e.altKey || e.metaKey || e.ctrlKey) return;
 
-      e.preventDefault();
-
       if (timerState === 'running') {
+        e.preventDefault();
         stopTimer();
       }
 
       if (e.code === 'Space' && timerState === 'idle') {
+        e.preventDefault();
         prepareTimer();
       }
     };
@@ -117,7 +117,9 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
     };
   }, [timerState, pressedAt, startedAt, pressTimeout]);
 
-  const onPointerDown = () => {
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+
     switch (timerState) {
       case 'running':
         stopTimer();
@@ -129,10 +131,27 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
     }
   };
 
+  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+
+    startTimer();
+  };
+
+  const onPointerCancel = () => {
+    if (pressTimeout.current) {
+      clearTimeout(pressTimeout.current);
+    }
+
+    setTimerState('idle');
+  };
+
   return (
     <div
       onPointerDown={onPointerDown}
-      onPointerUp={startTimer}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerCancel}
       className="flex-1 flex flex-col py-8 justify-between items-center"
     >
       <ScrambleGenerator puzzles={puzzles} />
