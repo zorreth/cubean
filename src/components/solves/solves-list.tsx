@@ -3,11 +3,17 @@
 import { cn } from '@/lib/utils';
 import { deleteSolve, updatePenalty } from '@/actions/solves';
 import { Button } from '../ui/button';
+import { Badge } from '../ui/badge';
 import { formatSolveTime, Penalty } from '@/lib/solve';
 import { Trash } from 'lucide-react';
 import { useSolvesStore } from '@/store/solves';
+import { solve } from '@/db/schema';
 
-export function SolvesList() {
+interface SolvesListProps {
+  bestTime: number | null;
+}
+
+export function SolvesList({ bestTime }: SolvesListProps) {
   const { solves, removeSolve, updateSolvePenalty } = useSolvesStore();
 
   const onDelete = async (solveId: number) => {
@@ -34,6 +40,9 @@ export function SolvesList() {
     }
   };
 
+  const addPenaltyTime = (s: typeof solve.$inferSelect) =>
+    s.penalty === 'plus_two' ? s.time + 2000 : s.time;
+
   if (solves.length === 0) {
     return (
       <div className="flex-1 text-muted-foreground text-sm text-center py-8">
@@ -57,12 +66,14 @@ export function SolvesList() {
           {solve.penalty === 'dnf' ? (
             <s className="text-muted-foreground">DNF</s>
           ) : (
-            <span className="font-mono">
-              {formatSolveTime(
-                solve.penalty === 'plus_two' ? solve.time + 2000 : solve.time,
-              )}
-              {solve.penalty === 'plus_two' && '+'}
-            </span>
+            <div className="flex gap-2 items-center">
+              <span className="font-mono">
+                {formatSolveTime(addPenaltyTime(solve))}
+                {solve.penalty === 'plus_two' && '+'}
+              </span>
+
+              {bestTime === addPenaltyTime(solve) && <Badge>PB</Badge>}
+            </div>
           )}
 
           <div className="flex gap-1.5 items-center ml-auto md:opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
