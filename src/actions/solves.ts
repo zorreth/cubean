@@ -1,11 +1,12 @@
 'use server';
 
+import { z } from 'zod';
 import { db } from '@/db';
 import { solve } from '@/db/schema';
 import { headers } from 'next/headers';
+import { redirect } from 'next/navigation';
 import { auth } from '@/lib/auth';
 import { and, desc, eq } from 'drizzle-orm';
-import { z } from 'zod';
 import { Penalty } from '@/lib/solve';
 
 const createSolveSchema = z.object({
@@ -68,7 +69,21 @@ export async function getSolves(
     .select()
     .from(solve)
     .where(and(eq(solve.userId, session.user.id), eq(solve.puzzleId, puzzleId)))
-    .orderBy(desc(solve.createdAt));
+    .orderBy(desc(solve.createdAt), desc(solve.id));
+}
+
+export async function getAllSolves() {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session) {
+    redirect('/');
+  }
+
+  return db
+    .select()
+    .from(solve)
+    .where(eq(solve.userId, session.user.id))
+    .orderBy(desc(solve.createdAt), desc(solve.id));
 }
 
 export async function deleteSolve(solveId: number) {

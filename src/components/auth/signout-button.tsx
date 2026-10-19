@@ -13,8 +13,11 @@ import {
   DialogTrigger,
 } from '../ui/dialog';
 import { LogOut } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export function SignOutButton() {
+  const router = useRouter();
+
   return (
     <Dialog>
       <DialogTrigger
@@ -42,7 +45,10 @@ export function SignOutButton() {
             render={
               <Button
                 variant="destructive"
-                onClick={() => authClient.signOut()}
+                onClick={async () => {
+                  await authClient.signOut();
+                  router.push('/');
+                }}
               />
             }
           >

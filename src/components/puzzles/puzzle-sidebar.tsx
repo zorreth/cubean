@@ -45,9 +45,11 @@ export function PuzzleSidebar({
   return (
     <>
       <div className="hidden lg:flex flex-col bg-sidebar h-full min-h-0 w-80 border-l">
-        <div className="px-4 pt-4">
+        <div className="min-w-0 px-4 pt-4">
           {selectedPuzzle ? (
-            <strong>{selectedPuzzle.name}</strong>
+            <strong className="block truncate" title={selectedPuzzle.name}>
+              {selectedPuzzle.name}
+            </strong>
           ) : (
             <Skeleton className="h-5 w-20" />
           )}

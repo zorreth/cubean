@@ -42,3 +42,20 @@ export function getAverageOf(
   const totalTime = middleTimes.reduce((sum, time) => sum + time, 0);
   return totalTime / middleTimes.length;
 }
+
+export function getBestAverageOf(
+  solves: (typeof solve.$inferSelect)[],
+  count: number,
+): number | null {
+  let best: number | null = null;
+
+  for (let start = 0; start <= solves.length - count; start++) {
+    const average = getAverageOf(solves.slice(start, start + count), count);
+
+    if (average !== null && (best === null || average < best)) {
+      best = average;
+    }
+  }
+
+  return best;
+}

@@ -1,14 +1,18 @@
+'use client';
+
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { SignOutButton } from './signout-button';
 import { SignInButton } from './signin-button';
-import { auth } from '@/lib/auth';
-import { headers } from 'next/headers';
-import { getEnabledProviders } from '@/lib/auth';
+import { authClient } from '@/lib/auth-client';
 
-export async function User() {
-  const session = await auth.api.getSession({ headers: await headers() });
+interface UserProps {
+  enabledProviders: Record<string, boolean>;
+}
 
-  const enabledProviders = getEnabledProviders();
+export function User({ enabledProviders }: UserProps) {
+  const { data: session, isPending } = authClient.useSession();
+
+  if (isPending) return null;
 
   if (!session) {
     return <SignInButton enabledProviders={enabledProviders} />;

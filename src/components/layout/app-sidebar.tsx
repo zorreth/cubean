@@ -14,10 +14,13 @@ import { User } from '../auth/user';
 import { PuzzleSelect } from '../puzzles/puzzle-select';
 import { PuzzleDialog } from '../puzzles/puzzle-dialog';
 import { getAvailablePuzzles, getFavoritePuzzleIds } from '@/actions/puzzles';
+import { getEnabledProviders } from '@/lib/auth';
 
 export async function AppSidebar() {
   const puzzles = await getAvailablePuzzles();
   const favoritePuzzleIds = await getFavoritePuzzleIds();
+
+  const enabledProviders = getEnabledProviders();
 
   return (
     <Sidebar>
@@ -56,7 +59,7 @@ export async function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter>
-        <User />
+        <User enabledProviders={enabledProviders} />
       </SidebarFooter>
     </Sidebar>
   );

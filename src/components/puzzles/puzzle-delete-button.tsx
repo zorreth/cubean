@@ -53,12 +53,18 @@ export function PuzzleDeleteButton({
       </DialogTrigger>
 
       <DialogContent>
-        <DialogTitle>
-          Delete <b>{puzzle.name}</b>?
-        </DialogTitle>
-        <DialogDescription>
-          The <b>{puzzle.name}</b> puzzle and all your results on it will be
-          permanently removed. You cannot revert this action.
+        <DialogTitle>Delete puzzle?</DialogTitle>
+        <DialogDescription className="min-w-0">
+          <b
+            className="block w-full truncate text-foreground mb-2"
+            title={puzzle.name}
+          >
+            {puzzle.name}
+          </b>
+          <span>
+            All results for this puzzle will be permanently removed. You cannot
+            revert this action.
+          </span>
         </DialogDescription>
 
         <DialogFooter>
@@ -68,7 +74,7 @@ export function PuzzleDeleteButton({
           <DialogClose
             render={<Button variant="destructive" onClick={onDelete} />}
           >
-            Delete {puzzle.name}
+            Delete
           </DialogClose>
         </DialogFooter>
       </DialogContent>
