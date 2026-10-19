@@ -124,7 +124,9 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
       if (
         target instanceof HTMLElement &&
         (target.isContentEditable ||
-          target.closest('input, textarea, select, button, [role="textbox"]'))
+          target.closest(
+            'a, input, textarea, select, button, [role="textbox"]',
+          ))
       ) {
         return;
       }
