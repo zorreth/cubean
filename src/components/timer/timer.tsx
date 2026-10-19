@@ -7,15 +7,14 @@ import { useTimerStateStore } from '@/store/timer-state';
 
 interface TimerProps {
   elapsedMs: number;
-  hasCompletedSolve: boolean;
   isSaving: boolean;
 }
 
-export function Timer({ elapsedMs, hasCompletedSolve, isSaving }: TimerProps) {
+export function Timer({ elapsedMs, isSaving }: TimerProps) {
   const timerState = useTimerStateStore((s) => s.timerState);
   const solves = useSolvesStore((s) => s.solves);
 
-  const latestSolve = hasCompletedSolve ? solves[0] : null;
+  const latestSolve = solves[0] ?? null;
 
   return (
     <span
@@ -33,9 +32,8 @@ export function Timer({ elapsedMs, hasCompletedSolve, isSaving }: TimerProps) {
         ) : (
           <>
             {formatSolveTime(
-              latestSolve.penalty === 'plus_two'
-                ? latestSolve.time + 2000
-                : latestSolve.time,
+              latestSolve.time +
+                (latestSolve.penalty === 'plus_two' ? 2000 : 0),
             )}
             {latestSolve.penalty === 'plus_two' && '+'}
           </>

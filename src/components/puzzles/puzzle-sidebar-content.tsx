@@ -11,6 +11,8 @@ import { PuzzleDeleteButton } from './puzzle-delete-button';
 import { PuzzleEditButton } from './puzzle-edit-button';
 import { SolvesList } from '../solves/solves-list';
 import { useSolvesStore } from '@/store/solves';
+import { getAverageOf, getBestTime, getMeanTime, getTimes } from '@/lib/stats';
+import { formatSolveTime } from '@/lib/solve';
 
 interface PuzzleSidebarContentProps {
   puzzle: typeof puzzle.$inferSelect;
@@ -29,11 +31,27 @@ export function PuzzleSidebarContent({
 
   const solves = useSolvesStore((s) => s.solves);
 
+  const times = getTimes(solves);
+
+  const bestTime = getBestTime(times);
+  const meanTime = getMeanTime(times);
+  const ao5Time = getAverageOf(solves, 5);
+  const ao12Time = getAverageOf(solves, 12);
+
   const stats = [
-    { label: 'BEST', value: '0.91' },
-    { label: 'MEAN', value: '0.91' },
-    { label: 'AO5', value: '—' },
-    { label: 'AO12', value: '—' },
+    {
+      label: 'BEST',
+      value: bestTime === null ? '—' : formatSolveTime(bestTime),
+    },
+    {
+      label: 'MEAN',
+      value: meanTime === null ? '—' : formatSolveTime(meanTime),
+    },
+    { label: 'AO5', value: ao5Time === null ? '—' : formatSolveTime(ao5Time) },
+    {
+      label: 'AO12',
+      value: ao12Time === null ? '—' : formatSolveTime(ao12Time),
+    },
   ];
 
   return (
