@@ -1,3 +1,5 @@
+export const penalties = ['plus_two', 'dnf'] as const;
+
 export function formatSolveTime(time: number): string {
   const roundedMs = Math.ceil(time / 10) * 10;
 

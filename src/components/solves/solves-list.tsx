@@ -1,5 +1,6 @@
 'use client';
 
+import { cn } from '@/lib/utils';
 import { deleteSolve } from '@/actions/solves';
 import { Button } from '../ui/button';
 import { formatSolveTime } from '@/lib/solve';
@@ -44,7 +45,11 @@ export function SolvesList() {
             <Button
               variant="ghost"
               size="icon-sm"
-              className="text-muted-foreground hover:bg-sidebar! text-xs"
+              className={cn(
+                'text-muted-foreground hover:bg-sidebar! text-xs',
+                s.penalty === 'plus_two' &&
+                  'text-orange-400 hover:text-orange-400',
+              )}
               aria-label="Mark solve as +2"
             >
               +2
@@ -53,7 +58,10 @@ export function SolvesList() {
             <Button
               variant="ghost"
               size="icon-sm"
-              className="text-muted-foreground hover:bg-sidebar! text-xs"
+              className={cn(
+                'text-muted-foreground hover:bg-sidebar! text-xs',
+                s.penalty === 'dnf' && 'text-red-400 hover:text-red-400',
+              )}
               aria-label="Mark solve as DNF"
             >
               DNF
