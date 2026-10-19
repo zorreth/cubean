@@ -59,7 +59,7 @@ export function PuzzleSidebarContent({
       <div className="flex items-center justify-between border-t px-4 h-12">
         <span className="text-xs text-muted-foreground">
           {solves.length} solve
-          {solves.length === 0 || (solves.length > 1 && 's')}
+          {(solves.length === 0 || solves.length > 1) && 's'}
         </span>
 
         <div className="flex gap-2">

@@ -6,6 +6,7 @@ import { headers } from 'next/headers';
 import { auth } from '@/lib/auth';
 import { and, desc, eq } from 'drizzle-orm';
 import { z } from 'zod';
+import { Penalty } from '@/lib/solve';
 
 const createSolveSchema = z.object({
   time: z.number().int().positive(),
@@ -15,7 +16,9 @@ const createSolveSchema = z.object({
 
 type CreateSolveInputs = z.infer<typeof createSolveSchema>;
 
-export async function createSolve(data: CreateSolveInputs) {
+export async function createSolve(
+  data: CreateSolveInputs,
+): Promise<typeof solve.$inferSelect> {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session) {
@@ -24,10 +27,32 @@ export async function createSolve(data: CreateSolveInputs) {
 
   const inputs = createSolveSchema.parse(data);
 
-  await db.insert(solve).values({
-    ...inputs,
-    userId: session.user.id,
-  });
+  const [createdSolve] = await db
+    .insert(solve)
+    .values({
+      ...inputs,
+      userId: session.user.id,
+    })
+    .returning();
+
+  if (!createdSolve) {
+    throw new Error('Failed to create solve');
+  }
+
+  return createdSolve;
+}
+
+export async function updatePenalty(solveId: number, penalty: Penalty) {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session) {
+    throw new Error('Unauthorized');
+  }
+
+  await db
+    .update(solve)
+    .set({ penalty })
+    .where(and(eq(solve.userId, session.user.id), eq(solve.id, solveId)));
 }
 
 export async function getSolves(

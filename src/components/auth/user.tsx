@@ -1,6 +1,6 @@
-import { SignInDialog } from './signin-dialog';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { SignOutButton } from './signout-button';
+import { SignInButton } from './signin-button';
 import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
 import { getEnabledProviders } from '@/lib/auth';
@@ -11,7 +11,7 @@ export async function User() {
   const enabledProviders = getEnabledProviders();
 
   if (!session) {
-    return <SignInDialog enabledProviders={enabledProviders} />;
+    return <SignInButton enabledProviders={enabledProviders} />;
   }
 
   return (
