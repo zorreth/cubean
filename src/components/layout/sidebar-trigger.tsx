@@ -12,7 +12,7 @@ export function SidebarTrigger() {
       onClick={toggleSidebar}
       variant="outline"
       size="icon-lg"
-      className="fixed bottom-4 left-4 md:hidden"
+      className="fixed bottom-4 left-4 lg:hidden"
       aria-label="Open sidebar"
     >
       <PanelRight />

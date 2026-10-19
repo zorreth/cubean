@@ -1,5 +1,6 @@
 'use client';
 
+import { cn } from '@/lib/utils';
 import { ScrambleGenerator } from '../scramble/scramble-generator';
 import { ScramblePreview } from '../scramble/scramble-preview';
 import { TimerState } from './timer-state';
@@ -26,7 +27,7 @@ interface TimerAreaProps {
 export function TimerArea({ puzzles }: TimerAreaProps) {
   const [elapsedMs, setElapsedMs] = useState(0);
   const [isSaving, setIsSaving] = useState(false);
-  const [isNewBest, setIsNewBest] = useState(false);
+  const [showBestBadge, setShowBestBadge] = useState(false);
 
   const startedAt = useRef<Date | null>(null);
   const pressedAt = useRef<Date | null>(null);
@@ -83,7 +84,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
     setElapsedMs(time);
     setDisabled(false);
-    setIsNewBest(false);
+    setShowBestBadge(false);
 
     clearInterval(timerInterval.current);
     setTimerState('idle');
@@ -111,13 +112,15 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
         addSolve(newSolve);
 
         if (time < previousBest) {
-          setIsNewBest(true);
           confetti({
             particleCount: 100,
             spread: 100,
             startVelocity: 35,
             disableForReducedMotion: true,
           });
+
+          setShowBestBadge(true);
+          setTimeout(() => setShowBestBadge(false), 1000);
         }
       } catch (error) {
         console.error('Failed to create solve', error);
@@ -228,8 +231,15 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
       <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2">
         <Timer elapsedMs={elapsedMs} isSaving={isSaving} />
 
-        {isNewBest && timerState !== 'running' && (
-          <Badge className="absolute top-full left-1/2 -translate-x-1/2 mt-4 text-sm animate-in fade-in slide-in-from-bottom-2 duration-300 ease-out motion-reduce:animate-none">
+        {timerState !== 'running' && (
+          <Badge
+            className={cn(
+              'absolute top-full left-1/2 -translate-x-1/2 mt-4 text-sm transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none',
+              showBestBadge
+                ? 'translate-y-0 opacity-100'
+                : 'pointer-events-none translate-y-2 opacity-0',
+            )}
+          >
             <Trophy /> New best!
           </Badge>
         )}
