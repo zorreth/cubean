@@ -1,10 +1,12 @@
 import { getSolves } from '@/actions/solves';
 import { solve } from '@/db/schema';
+import { Penalty } from '@/lib/solve';
 import { create } from 'zustand';
 
 interface SolvesStore {
   solves: (typeof solve.$inferSelect)[];
   loadSolves: (puzzleId: number) => Promise<void>;
+  updateSolvePenalty: (solveId: number, penalty: Penalty | null) => void;
   clearSolves: () => void;
 }
 
@@ -24,6 +26,12 @@ export const useSolvesStore = create<SolvesStore>()((set) => {
         throw error;
       }
     },
+    updateSolvePenalty: (solveId, penalty) =>
+      set((state) => ({
+        solves: state.solves.map((solve) =>
+          solve.id === solveId ? { ...solve, penalty } : solve,
+        ),
+      })),
     clearSolves: () => {
       latestRequestId++;
       set({ solves: [] });
