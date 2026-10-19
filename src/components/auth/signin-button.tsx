@@ -11,11 +11,11 @@ import {
 import { Button } from '../ui/button';
 import { authClient } from '@/lib/auth-client';
 
-interface SignInDialogProps {
+interface SignInButtonProps {
   enabledProviders: Record<string, boolean>;
 }
 
-export function SignInDialog({ enabledProviders }: SignInDialogProps) {
+export function SignInButton({ enabledProviders }: SignInButtonProps) {
   return (
     <Dialog>
       <DialogTrigger render={<Button size="lg" />}>Sign In</DialogTrigger>
