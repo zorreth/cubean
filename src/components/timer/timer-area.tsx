@@ -21,7 +21,6 @@ interface TimerAreaProps {
 
 export function TimerArea({ puzzles }: TimerAreaProps) {
   const [elapsedMs, setElapsedMs] = useState(0);
-  const [hasCompletedSolve, setHasCompletedSolve] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
   const startedAt = useRef<Date | null>(null);
@@ -100,7 +99,6 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
           puzzleId: selectedPuzzleId,
         });
         addSolve(newSolve);
-        setHasCompletedSolve(true);
       } catch (error) {
         console.error('Failed to create solve', error);
       } finally {
@@ -206,11 +204,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
     >
       <ScrambleGenerator puzzles={puzzles} />
 
-      <Timer
-        elapsedMs={elapsedMs}
-        hasCompletedSolve={hasCompletedSolve}
-        isSaving={isSaving}
-      />
+      <Timer elapsedMs={elapsedMs} isSaving={isSaving} />
 
       <div className="flex flex-col items-center gap-2 mt-auto">
         <ScramblePreview puzzles={puzzles} />
