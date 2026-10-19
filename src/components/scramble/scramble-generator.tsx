@@ -1,12 +1,11 @@
 'use client';
 
-import { useCallback, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Shuffle } from 'lucide-react';
 import { Button } from '../ui/button';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { Skeleton } from '../ui/skeleton';
 import { puzzle } from '@/db/schema';
-import { generateScramble } from '@/actions/scramble';
 import { useScrambleStore } from '@/store/scramble';
 import { useTimerStateStore } from '@/store/timer-state';
 import { cn } from '@/lib/utils';
@@ -16,36 +15,17 @@ interface ScrambleGeneratorProps {
 }
 
 export function ScrambleGenerator({ puzzles }: ScrambleGeneratorProps) {
-  const { scramble, setScramble, isLoading, setIsLoading } = useScrambleStore();
+  const { scramble, updateScramble, isLoading } = useScrambleStore();
 
   const timerState = useTimerStateStore((s) => s.timerState);
-
-  const updateScramble = useCallback(
-    async (event: string | null) => {
-      if (!event) {
-        setScramble(null);
-        return;
-      }
-
-      setIsLoading(true);
-
-      try {
-        const nextScramble = await generateScramble(event);
-        setScramble(nextScramble);
-      } catch (error) {
-        console.error(error);
-      }
-
-      setIsLoading(false);
-    },
-    [setIsLoading, setScramble],
-  );
 
   const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
   useEffect(() => {
-    updateScramble(selectedPuzzle?.scrambleType ?? null);
+    updateScramble(selectedPuzzle?.scrambleType ?? null).catch((error) =>
+      console.log('Failed to generate scramble', error),
+    );
   }, [selectedPuzzle?.scrambleType, updateScramble]);
 
   if (!selectedPuzzle?.scrambleType) {

@@ -10,7 +10,6 @@ import { useTimerStateStore } from '@/store/timer-state';
 import { createSolve } from '@/actions/solves';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { useScrambleStore } from '@/store/scramble';
-import { generateScramble } from '@/actions/scramble';
 import { useSolvesStore } from '@/store/solves';
 
 // Time (in ms) the user has to hold the spacebar before the timer starts
@@ -30,7 +29,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
   const { timerState, setTimerState } = useTimerStateStore();
   const { selectedPuzzleId, setDisabled } = useSelectedPuzzleStore();
-  const { scramble, setScramble, setIsLoading } = useScrambleStore();
+  const { scramble, updateScramble } = useScrambleStore();
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
@@ -80,12 +79,15 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
     setDisabled(false);
 
     clearInterval(timerInterval.current);
+    setTimerState('idle');
 
     if (selectedPuzzle?.scrambleType) {
-      setIsLoading(true);
+      try {
+        await updateScramble(selectedPuzzle?.scrambleType);
+      } catch (error) {
+        console.error('Failed to update scramble', error);
+      }
     }
-
-    setTimerState('idle');
 
     if (selectedPuzzleId) {
       try {
@@ -97,19 +99,8 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
       try {
         await loadSolves(selectedPuzzleId);
       } catch (error) {
-        console.log('Failed to load solves', error);
+        console.error('Failed to load solves', error);
       }
-    }
-
-    if (selectedPuzzle?.scrambleType) {
-      try {
-        const newScramble = await generateScramble(selectedPuzzle.scrambleType);
-        setScramble(newScramble);
-      } catch (error) {
-        console.error(error);
-      }
-
-      setIsLoading(false);
     }
   }, [
     loadSolves,
@@ -117,9 +108,8 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
     selectedPuzzle,
     selectedPuzzleId,
     setDisabled,
-    setIsLoading,
-    setScramble,
     setTimerState,
+    updateScramble,
   ]);
 
   useEffect(() => {

@@ -37,8 +37,8 @@ export function ScramblePreview({ puzzles }: ScramblePreviewProps) {
       visualization: '2D',
     });
 
-    player.style.maxWidth = '14rem';
-    player.style.maxHeight = '14rem';
+    player.style.maxWidth = '16rem';
+    player.style.maxHeight = '16rem';
 
     scramblePreview.current.innerHTML = '';
     scramblePreview.current.appendChild(player);
