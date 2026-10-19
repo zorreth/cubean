@@ -1,15 +1,32 @@
 'use client';
 
-import { Trash } from 'lucide-react';
+import { deleteSolve } from '@/actions/solves';
 import { Button } from '../ui/button';
-import { solve } from '@/db/schema';
 import { formatSolveTime } from '@/lib/solve';
+import { Trash } from 'lucide-react';
+import { useSolvesStore } from '@/store/solves';
+import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 
-interface SolvesListProps {
-  solves: (typeof solve.$inferSelect)[];
-}
+export function SolvesList() {
+  const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
+  const { solves, loadSolves } = useSolvesStore();
 
-export function SolvesList({ solves }: SolvesListProps) {
+  const onDelete = async (solveId: number) => {
+    try {
+      await deleteSolve(solveId);
+    } catch (error) {
+      console.error('Failed to delete solve', error);
+    }
+
+    if (selectedPuzzleId) {
+      try {
+        await loadSolves(selectedPuzzleId);
+      } catch (error) {
+        console.error('Failed to load solves', error);
+      }
+    }
+  };
+
   return (
     <ul className="flex-1 p-2 overflow-y-auto min-h-0">
       {solves.map((s, idx) => (
@@ -23,25 +40,31 @@ export function SolvesList({ solves }: SolvesListProps) {
 
           <span className="font-mono">{formatSolveTime(s.time)}</span>
 
-          <div className="flex gap-1.5 items-center ml-auto opacity-0 group-hover:opacity-100">
+          <div className="flex gap-1.5 items-center ml-auto md:opacity-0 md:group-hover:opacity-100">
             <Button
               variant="ghost"
               size="icon-sm"
               className="text-muted-foreground hover:bg-sidebar! text-xs"
+              aria-label="Mark solve as +2"
             >
               +2
             </Button>
+
             <Button
               variant="ghost"
               size="icon-sm"
               className="text-muted-foreground hover:bg-sidebar! text-xs"
+              aria-label="Mark solve as DNF"
             >
               DNF
             </Button>
+
             <Button
               variant="ghost"
               size="icon-sm"
               className="text-muted-foreground hover:bg-sidebar! text-xs"
+              onClick={() => onDelete(s.id)}
+              aria-label="Delete solve"
             >
               <Trash />
             </Button>
