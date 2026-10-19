@@ -54,7 +54,16 @@ export function SolvesList() {
             {solves.length - idx}
           </span>
 
-          <span className="font-mono">{formatSolveTime(solve.time)}</span>
+          {solve.penalty === 'dnf' ? (
+            <s className="text-muted-foreground">DNF</s>
+          ) : (
+            <span className="font-mono">
+              {formatSolveTime(
+                solve.penalty === 'plus_two' ? solve.time + 2000 : solve.time,
+              )}
+              {solve.penalty === 'plus_two' && '+'}
+            </span>
+          )}
 
           <div className="flex gap-1.5 items-center ml-auto md:opacity-0 md:group-hover:opacity-100">
             <Button

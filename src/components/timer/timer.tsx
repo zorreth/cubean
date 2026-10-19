@@ -2,14 +2,19 @@
 
 import { formatSolveTime } from '@/lib/solve';
 import { cn } from '@/lib/utils';
+import { useSolvesStore } from '@/store/solves';
 import { useTimerStateStore } from '@/store/timer-state';
 
 interface TimerProps {
   elapsedMs: number;
+  hasCompletedSolve: boolean;
 }
 
-export function Timer({ elapsedMs }: TimerProps) {
+export function Timer({ elapsedMs, hasCompletedSolve }: TimerProps) {
   const timerState = useTimerStateStore((s) => s.timerState);
+  const solves = useSolvesStore((s) => s.solves);
+
+  const latestSolve = solves.length > 0 && hasCompletedSolve ? solves[0] : null;
 
   return (
     <span
@@ -19,7 +24,22 @@ export function Timer({ elapsedMs }: TimerProps) {
         timerState === 'ready' && 'text-green-400',
       )}
     >
-      {formatSolveTime(elapsedMs)}
+      {latestSolve ? (
+        latestSolve.penalty === 'dnf' ? (
+          <s className="text-muted-foreground">DNF</s>
+        ) : (
+          <span className="font-mono">
+            {formatSolveTime(
+              latestSolve.penalty === 'plus_two'
+                ? latestSolve.time + 2000
+                : latestSolve.time,
+            )}
+            {latestSolve.penalty === 'plus_two' && '+'}
+          </span>
+        )
+      ) : (
+        formatSolveTime(elapsedMs)
+      )}
     </span>
   );
 }
