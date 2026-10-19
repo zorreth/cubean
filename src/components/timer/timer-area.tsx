@@ -22,6 +22,7 @@ interface TimerAreaProps {
 export function TimerArea({ puzzles }: TimerAreaProps) {
   const [elapsedMs, setElapsedMs] = useState(0);
   const [hasCompletedSolve, setHasCompletedSolve] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
 
   const startedAt = useRef<Date | null>(null);
   const pressedAt = useRef<Date | null>(null);
@@ -34,7 +35,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
-  const loadSolves = useSolvesStore((s) => s.loadSolves);
+  const addSolve = useSolvesStore((s) => s.addSolve);
 
   const prepareTimer = useCallback(() => {
     pressedAt.current = new Date();
@@ -81,6 +82,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
     clearInterval(timerInterval.current);
     setTimerState('idle');
+    setIsSaving(true);
 
     if (selectedPuzzle?.scrambleType) {
       try {
@@ -92,20 +94,21 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
     if (selectedPuzzleId) {
       try {
-        await createSolve({ time, scramble, puzzleId: selectedPuzzleId });
-      } catch (error) {
-        console.error('Failed to create solve', error);
-      }
-
-      try {
-        await loadSolves(selectedPuzzleId);
+        const newSolve = await createSolve({
+          time,
+          scramble,
+          puzzleId: selectedPuzzleId,
+        });
+        addSolve(newSolve);
         setHasCompletedSolve(true);
       } catch (error) {
-        console.error('Failed to load solves', error);
+        console.error('Failed to create solve', error);
+      } finally {
+        setIsSaving(false);
       }
     }
   }, [
-    loadSolves,
+    addSolve,
     scramble,
     selectedPuzzle,
     selectedPuzzleId,
@@ -121,7 +124,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
       if (
         target instanceof HTMLElement &&
         (target.isContentEditable ||
-          target.closest('input, textarea, select, [role="textbox"]'))
+          target.closest('input, textarea, select, button, [role="textbox"]'))
       ) {
         return;
       }
@@ -200,7 +203,12 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
       className="flex-1 flex flex-col py-8 justify-between items-center"
     >
       <ScrambleGenerator puzzles={puzzles} />
-      <Timer elapsedMs={elapsedMs} hasCompletedSolve={hasCompletedSolve} />
+
+      <Timer
+        elapsedMs={elapsedMs}
+        hasCompletedSolve={hasCompletedSolve}
+        isSaving={isSaving}
+      />
 
       <div className="flex flex-col items-center gap-2 mt-auto">
         <ScramblePreview puzzles={puzzles} />

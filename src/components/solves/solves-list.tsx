@@ -48,7 +48,7 @@ export function SolvesList() {
       {solves.map((solve, idx) => (
         <li
           key={solve.id}
-          className="flex items-center py-2 px-3 rounded-xl hover:bg-accent group"
+          className="flex items-center py-2 px-3 rounded-xl hover:bg-accent focus-within:bg-accent group"
         >
           <span className="text-xs text-muted-foreground font-mono mr-6">
             {solves.length - idx}
@@ -65,13 +65,14 @@ export function SolvesList() {
             </span>
           )}
 
-          <div className="flex gap-1.5 items-center ml-auto md:opacity-0 md:group-hover:opacity-100">
+          <div className="flex gap-1.5 items-center ml-auto md:opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
             <Button
               variant="ghost"
               size="icon-sm"
-              onClick={() =>
-                onPenaltyChange('plus_two', solve.penalty, solve.id)
-              }
+              onClick={(e) => {
+                e.currentTarget.blur();
+                onPenaltyChange('plus_two', solve.penalty, solve.id);
+              }}
               className={cn(
                 'text-muted-foreground hover:bg-sidebar! text-xs',
                 solve.penalty === 'plus_two' &&
@@ -89,7 +90,10 @@ export function SolvesList() {
             <Button
               variant="ghost"
               size="icon-sm"
-              onClick={() => onPenaltyChange('dnf', solve.penalty, solve.id)}
+              onClick={(e) => {
+                e.currentTarget.blur();
+                onPenaltyChange('dnf', solve.penalty, solve.id);
+              }}
               className={cn(
                 'text-muted-foreground hover:bg-sidebar! text-xs',
                 solve.penalty === 'dnf' && 'text-red-400 hover:text-red-400',
@@ -107,7 +111,10 @@ export function SolvesList() {
               variant="ghost"
               size="icon-sm"
               className="text-muted-foreground hover:bg-sidebar! text-xs"
-              onClick={() => onDelete(solve.id)}
+              onClick={(e) => {
+                e.currentTarget.blur();
+                onDelete(solve.id);
+              }}
               aria-label="Delete solve"
             >
               <Trash />

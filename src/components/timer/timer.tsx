@@ -8,13 +8,14 @@ import { useTimerStateStore } from '@/store/timer-state';
 interface TimerProps {
   elapsedMs: number;
   hasCompletedSolve: boolean;
+  isSaving: boolean;
 }
 
-export function Timer({ elapsedMs, hasCompletedSolve }: TimerProps) {
+export function Timer({ elapsedMs, hasCompletedSolve, isSaving }: TimerProps) {
   const timerState = useTimerStateStore((s) => s.timerState);
   const solves = useSolvesStore((s) => s.solves);
 
-  const latestSolve = solves.length > 0 && hasCompletedSolve ? solves[0] : null;
+  const latestSolve = hasCompletedSolve ? solves[0] : null;
 
   return (
     <span
@@ -24,21 +25,23 @@ export function Timer({ elapsedMs, hasCompletedSolve }: TimerProps) {
         timerState === 'ready' && 'text-green-400',
       )}
     >
-      {latestSolve ? (
+      {timerState === 'running' || isSaving ? (
+        formatSolveTime(elapsedMs)
+      ) : latestSolve ? (
         latestSolve.penalty === 'dnf' ? (
-          <s className="text-muted-foreground">DNF</s>
+          <s>DNF</s>
         ) : (
-          <span className="font-mono">
+          <>
             {formatSolveTime(
               latestSolve.penalty === 'plus_two'
                 ? latestSolve.time + 2000
                 : latestSolve.time,
             )}
             {latestSolve.penalty === 'plus_two' && '+'}
-          </span>
+          </>
         )
       ) : (
-        formatSolveTime(elapsedMs)
+        '0.00'
       )}
     </span>
   );

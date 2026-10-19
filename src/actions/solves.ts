@@ -16,7 +16,9 @@ const createSolveSchema = z.object({
 
 type CreateSolveInputs = z.infer<typeof createSolveSchema>;
 
-export async function createSolve(data: CreateSolveInputs) {
+export async function createSolve(
+  data: CreateSolveInputs,
+): Promise<typeof solve.$inferSelect> {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session) {
@@ -25,10 +27,19 @@ export async function createSolve(data: CreateSolveInputs) {
 
   const inputs = createSolveSchema.parse(data);
 
-  await db.insert(solve).values({
-    ...inputs,
-    userId: session.user.id,
-  });
+  const [createdSolve] = await db
+    .insert(solve)
+    .values({
+      ...inputs,
+      userId: session.user.id,
+    })
+    .returning();
+
+  if (!createdSolve) {
+    throw new Error('Failed to create solve');
+  }
+
+  return createdSolve;
 }
 
 export async function updatePenalty(solveId: number, penalty: Penalty) {
