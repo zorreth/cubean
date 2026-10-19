@@ -11,6 +11,10 @@ import { createSolve } from '@/actions/solves';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { useScrambleStore } from '@/store/scramble';
 import { useSolvesStore } from '@/store/solves';
+import { getBestTime, getTimes } from '@/lib/stats';
+import { Badge } from '../ui/badge';
+import { Trophy } from 'lucide-react';
+import confetti from 'canvas-confetti';
 
 // Time (in ms) the user has to hold the spacebar before the timer starts
 const READY_TIME = 600;
@@ -22,6 +26,7 @@ interface TimerAreaProps {
 export function TimerArea({ puzzles }: TimerAreaProps) {
   const [elapsedMs, setElapsedMs] = useState(0);
   const [isSaving, setIsSaving] = useState(false);
+  const [isNewBest, setIsNewBest] = useState(false);
 
   const startedAt = useRef<Date | null>(null);
   const pressedAt = useRef<Date | null>(null);
@@ -34,7 +39,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
-  const addSolve = useSolvesStore((s) => s.addSolve);
+  const { solves, addSolve } = useSolvesStore();
 
   const prepareTimer = useCallback(() => {
     pressedAt.current = new Date();
@@ -78,6 +83,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
     setElapsedMs(time);
     setDisabled(false);
+    setIsNewBest(false);
 
     clearInterval(timerInterval.current);
     setTimerState('idle');
@@ -98,7 +104,21 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
           scramble,
           puzzleId: selectedPuzzleId,
         });
+
+        const previousTimes = getTimes(solves);
+        const previousBest = getBestTime(previousTimes) || Infinity;
+
         addSolve(newSolve);
+
+        if (time < previousBest) {
+          setIsNewBest(true);
+          confetti({
+            particleCount: 100,
+            spread: 100,
+            startVelocity: 35,
+            disableForReducedMotion: true,
+          });
+        }
       } catch (error) {
         console.error('Failed to create solve', error);
       } finally {
@@ -106,6 +126,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
       }
     }
   }, [
+    solves,
     addSolve,
     scramble,
     selectedPuzzle,
@@ -200,11 +221,19 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerCancel}
-      className="flex-1 flex flex-col py-8 justify-between items-center"
+      className="flex-1 flex flex-col py-8 justify-between items-center relative"
     >
       <ScrambleGenerator puzzles={puzzles} />
 
-      <Timer elapsedMs={elapsedMs} isSaving={isSaving} />
+      <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2">
+        <Timer elapsedMs={elapsedMs} isSaving={isSaving} />
+
+        {isNewBest && timerState !== 'running' && (
+          <Badge className="absolute top-full left-1/2 -translate-x-1/2 mt-4 text-sm animate-in fade-in slide-in-from-bottom-2 duration-300 ease-out motion-reduce:animate-none">
+            <Trophy /> New best!
+          </Badge>
+        )}
+      </div>
 
       <div className="flex flex-col items-center gap-2 mt-auto">
         <ScramblePreview puzzles={puzzles} />
