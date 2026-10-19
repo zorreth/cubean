@@ -1,8 +1,7 @@
+import { Metadata } from 'next';
 import { getAvailablePuzzles } from '@/actions/puzzles';
 import { getAllSolves } from '@/actions/solves';
-import { Metadata } from 'next';
-import { PuzzleSelect } from './puzzle-select';
-import { Separator } from '@/components/ui/separator';
+import { ProgressDashboard } from './progress-dashboard';
 
 export const metadata: Metadata = {
   title: 'Progress – Cubean',
@@ -19,13 +18,11 @@ export default async function Page() {
       <h1 className="font-bold text-2xl mb-2">Progress</h1>
 
       <p className="text-muted-foreground text-sm mb-6">
-        {solves.length} {solves.length === 1 ? 'solve' : 'solves'} tracked
-        &bull; improving over time
+        Track your puzzle-solving progress with charts that show how your solve
+        times change over time.
       </p>
 
-      <PuzzleSelect puzzles={puzzles} />
-
-      <Separator />
+      <ProgressDashboard puzzles={puzzles} solves={solves} />
     </div>
   );
 }

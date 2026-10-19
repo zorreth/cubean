@@ -19,3 +19,18 @@ export function formatSolveTime(time: number): string {
 
   return `${minutesSeconds}.${formattedCentiseconds}`;
 }
+
+export function formatTotalTime(ms: number): string {
+  const units = [
+    { size: 365 * 24 * 60 * 60 * 1000, label: 'y' },
+    { size: 24 * 60 * 60 * 1000, label: 'd' },
+    { size: 60 * 60 * 1000, label: 'h' },
+    { size: 60 * 1000, label: 'm' },
+    { size: 1000, label: 's' },
+  ];
+
+  const unit = units.find(({ size }) => ms >= size);
+  if (!unit) return '0s';
+
+  return `${Math.floor(ms / unit.size)}${unit.label}`;
+}

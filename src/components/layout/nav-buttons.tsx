@@ -9,9 +9,12 @@ import {
 import Link from 'next/link';
 import { Timer, ChartNoAxesColumn, User } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import { authClient } from '@/lib/auth-client';
 
 export function NavButtons() {
   const pathname = usePathname();
+
+  const { data: session } = authClient.useSession();
 
   return (
     <SidebarGroup>
@@ -27,27 +30,31 @@ export function NavButtons() {
           </SidebarMenuButton>
         </SidebarMenuItem>
 
-        <SidebarMenuItem>
-          <SidebarMenuButton
-            size="lg"
-            render={<Link href="/progress" />}
-            isActive={pathname === '/progress'}
-          >
-            <ChartNoAxesColumn />
-            <span>Progress</span>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
+        {session !== null && (
+          <>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                size="lg"
+                render={<Link href="/progress" />}
+                isActive={pathname === '/progress'}
+              >
+                <ChartNoAxesColumn />
+                <span>Progress</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
 
-        <SidebarMenuItem>
-          <SidebarMenuButton
-            size="lg"
-            render={<Link href="/profile" />}
-            isActive={pathname === '/profile'}
-          >
-            <User />
-            <span>Profile</span>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                size="lg"
+                render={<Link href="/profile" />}
+                isActive={pathname === '/profile'}
+              >
+                <User />
+                <span>Profile</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </>
+        )}
       </SidebarMenu>
     </SidebarGroup>
   );
