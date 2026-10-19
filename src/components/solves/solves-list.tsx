@@ -27,6 +27,15 @@ export function SolvesList() {
     }
   };
 
+  if (solves.length === 0) {
+    return (
+      <div className="flex-1 text-muted-foreground text-sm text-center py-8">
+        <p>No solves yet.</p>
+        <p>Hold space to begin your session.</p>
+      </div>
+    );
+  }
+
   return (
     <ul className="flex-1 p-2 overflow-y-auto min-h-0">
       {solves.map((s, idx) => (
