@@ -6,25 +6,16 @@ import { Button } from '../ui/button';
 import { formatSolveTime, Penalty } from '@/lib/solve';
 import { Trash } from 'lucide-react';
 import { useSolvesStore } from '@/store/solves';
-import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 
 export function SolvesList() {
-  const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
-  const { solves, loadSolves, updateSolvePenalty } = useSolvesStore();
+  const { solves, removeSolve, updateSolvePenalty } = useSolvesStore();
 
   const onDelete = async (solveId: number) => {
     try {
       await deleteSolve(solveId);
+      removeSolve(solveId);
     } catch (error) {
       console.error('Failed to delete solve', error);
-    }
-
-    if (selectedPuzzleId) {
-      try {
-        await loadSolves(selectedPuzzleId);
-      } catch (error) {
-        console.error('Failed to load solves', error);
-      }
     }
   };
 
