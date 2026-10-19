@@ -54,7 +54,7 @@ export function PuzzleSidebarContent({
 
       <Separator />
 
-      <SolvesList solves={solves} />
+      <SolvesList />
 
       <div className="flex items-center justify-between border-t px-4 h-12">
         <span className="text-xs text-muted-foreground">

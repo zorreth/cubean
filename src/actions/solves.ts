@@ -45,3 +45,15 @@ export async function getSolves(
     .where(and(eq(solve.userId, session.user.id), eq(solve.puzzleId, puzzleId)))
     .orderBy(desc(solve.createdAt));
 }
+
+export async function deleteSolve(solveId: number) {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session) {
+    throw new Error('Unauthorized');
+  }
+
+  await db
+    .delete(solve)
+    .where(and(eq(solve.userId, session.user.id), eq(solve.id, solveId)));
+}
