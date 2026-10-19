@@ -3,6 +3,7 @@
 import { PuzzleSelect } from './puzzle-select';
 import { Separator } from '@/components/ui/separator';
 import { StatsCards } from './stats-cards';
+import { SolvesChart } from './solves-chart';
 import { puzzle, solve } from '@/db/schema';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { useSyncExternalStore, useEffect } from 'react';
@@ -35,10 +36,9 @@ export function ProgressDashboard({ puzzles, solves }: ProgressDashboardProps) {
   return (
     <>
       <PuzzleSelect puzzles={puzzles} />
-
       <Separator className="mb-4" />
-
       <StatsCards solves={selectedSolves} />
+      <SolvesChart solves={selectedSolves} />
     </>
   );
 }
