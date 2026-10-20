@@ -86,12 +86,12 @@ export function SolvesChart({ solves }: SolvesChartProps) {
   return (
     <>
       <Card>
-        <CardHeader className="flex items-center">
+        <CardHeader className="flex sm:items-center gap-2 flex-col sm:flex-row">
           <div className="grid gap-0.5 flex-1">
             <CardTitle>Solve time improvement</CardTitle>
             <CardDescription>
-              Single solves with Ao12 & Ao100 trend. Click on chart to see the
-              solve.
+              Single solves with Ao12 & Ao100 trend. Click on the chart to see
+              solves.
             </CardDescription>
           </div>
 
@@ -100,7 +100,7 @@ export function SolvesChart({ solves }: SolvesChartProps) {
             onValueChange={(v) => setTimeRange(v as string)}
             items={timeRangeItems}
           >
-            <SelectTrigger className="w-full max-w-48">
+            <SelectTrigger className="w-full sm:max-w-48">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

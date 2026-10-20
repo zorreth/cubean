@@ -19,6 +19,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
+  TooltipProvider,
 } from '@/components/ui/tooltip';
 
 interface ActivityHeatmapProps {
@@ -60,51 +61,53 @@ export function ActivityHeatmap({ solves }: ActivityHeatmapProps) {
       </CardHeader>
 
       <CardContent>
-        <CalendarHeatmap data={data} weekStart={1} blockSize={14}>
-          <CalendarHeatmapBody hideYearLabels>
-            {({ activity, dayIndex, weekIndex }) => {
-              const [year, month, day] = activity.date.split('-').map(Number);
-              const dateString = new Date(
-                year,
-                month - 1,
-                day,
-              ).toLocaleDateString(undefined, {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-              });
+        <TooltipProvider delayDuration={0}>
+          <CalendarHeatmap data={data} weekStart={1} blockSize={14}>
+            <CalendarHeatmapBody hideYearLabels>
+              {({ activity, dayIndex, weekIndex }) => {
+                const [year, month, day] = activity.date.split('-').map(Number);
+                const dateString = new Date(
+                  year,
+                  month - 1,
+                  day,
+                ).toLocaleDateString(undefined, {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                });
 
-              return (
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <CalendarHeatmapBlock
-                        activity={activity}
-                        dayIndex={dayIndex}
-                        weekIndex={weekIndex}
-                      />
-                    }
-                  />
+                return (
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <CalendarHeatmapBlock
+                          activity={activity}
+                          dayIndex={dayIndex}
+                          weekIndex={weekIndex}
+                        />
+                      }
+                    />
 
-                  <TooltipContent
-                    side="top"
-                    className="pointer-events-none text-xs"
-                    sideOffset={6}
-                  >
-                    <p className="font-medium">{dateString}</p>
-                    <p>
-                      {activity.value} solve
-                      {activity.value !== 1 ? 's' : ''}
-                    </p>
-                  </TooltipContent>
-                </Tooltip>
-              );
-            }}
-          </CalendarHeatmapBody>
-          <CalendarHeatmapFooter>
-            <CalendarHeatmapLegend />
-          </CalendarHeatmapFooter>
-        </CalendarHeatmap>
+                    <TooltipContent
+                      side="top"
+                      className="pointer-events-none text-xs"
+                      sideOffset={6}
+                    >
+                      <p className="font-medium">{dateString}</p>
+                      <p>
+                        {activity.value} solve
+                        {activity.value !== 1 ? 's' : ''}
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
+                );
+              }}
+            </CalendarHeatmapBody>
+            <CalendarHeatmapFooter>
+              <CalendarHeatmapLegend />
+            </CalendarHeatmapFooter>
+          </CalendarHeatmap>
+        </TooltipProvider>
       </CardContent>
     </Card>
   );
