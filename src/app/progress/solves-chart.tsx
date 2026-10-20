@@ -2,13 +2,23 @@
 
 import {
   ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
 } from '@/components/ui/chart';
 import { CartesianGrid, LineChart, XAxis, YAxis, Line } from 'recharts';
 import { solve } from '@/db/schema';
+import {
+  Card,
+  CardTitle,
+  CardDescription,
+  CardHeader,
+  CardContent,
+} from '@/components/ui/card';
 import { getAverageOf } from '@/lib/stats';
+import { formatSolveTime } from '@/lib/solve';
 
 const chartConfig = {
   single: { label: 'Single', color: 'var(--chart-1)' },
@@ -21,75 +31,93 @@ interface SolvesChartProps {
 }
 
 export function SolvesChart({ solves }: SolvesChartProps) {
-  const orderedSolves = [...solves].sort(
+  const sortedSolves = [...solves].sort(
     (a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id - b.id,
   );
 
-  const data = orderedSolves.map((solve, index) => {
-    const ao12 =
-      index >= 11
-        ? getAverageOf(orderedSolves.slice(index - 11, index + 1), 12)
-        : null;
+  const rollingAverage = (count: number, index: number) => {
+    const window = sortedSolves.slice(
+      Math.max(0, index - count + 1),
+      index + 1,
+    );
 
-    const ao100 =
-      index >= 99
-        ? getAverageOf(orderedSolves.slice(index - 99, index + 1), 100)
-        : null;
+    const average =
+      window.length === count ? getAverageOf(window, count) : null;
 
-    return {
-      date: solve.createdAt.getTime(),
-      single:
-        solve.penalty === 'dnf'
-          ? null
-          : (solve.time + (solve.penalty === 'plus_two' ? 2000 : 0)) / 1000,
-      ao12: ao12 === null ? null : ao12 / 1000,
-      ao100: ao100 === null ? null : ao100 / 1000,
-    };
-  });
+    return average === null ? null : average;
+  };
 
-  const dailyTicks: number[] = [];
-  if (data.length > 0) {
-    const date = new Date(data[0].date);
-    date.setHours(0, 0, 0, 0);
-
-    const lastDate = new Date(data[data.length - 1].date);
-    lastDate.setHours(0, 0, 0, 0);
-
-    while (date <= lastDate) {
-      dailyTicks.push(date.getTime());
-      date.setDate(date.getDate() + 1);
-    }
-  }
+  const data = sortedSolves.map((solve, index) => ({
+    solveNumber: index + 1,
+    date: solve.createdAt.getTime(),
+    single:
+      solve.penalty === 'dnf'
+        ? null
+        : solve.time + (solve.penalty === 'plus_two' ? 2000 : 0),
+    ao12: rollingAverage(12, index),
+    ao100: rollingAverage(100, index),
+  }));
 
   return (
-    <ChartContainer config={chartConfig} className="mt-4 min-h-64 w-full">
-      <LineChart data={data}>
-        <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="date"
-          type="number"
-          scale="time"
-          domain={['dataMin', 'dataMax']}
-          ticks={dailyTicks}
-          interval={0}
-          tickFormatter={(value) =>
-            new Date(value).toLocaleDateString(undefined, {
-              day: 'numeric',
-              month: 'short',
-            })
-          }
-        />
-        <YAxis tickFormatter={(value) => `${value}s`} width={48} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <Line
-          dataKey="single"
-          type="monotone"
-          stroke="var(--color-single)"
-          strokeWidth={3}
-          dot={false}
-          connectNulls={false}
-        />
-      </LineChart>
-    </ChartContainer>
+    <Card>
+      <CardHeader className="gap-0.5">
+        <CardTitle>Solve time improvement</CardTitle>
+        <CardDescription>Single solves with Ao12 & Ao100 trend</CardDescription>
+      </CardHeader>
+
+      <CardContent>
+        <ChartContainer config={chartConfig} className="max-h-128 w-full">
+          <LineChart data={data}>
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey="solveNumber"
+              type="number"
+              domain={['dataMin', 'dataMax']}
+              tickCount={6}
+              minTickGap={24}
+              label={{ value: 'Solve', position: 'insideBottom' }}
+            />
+            <YAxis
+              tickFormatter={(value) => formatSolveTime(value)}
+              width={48}
+            />
+            <ChartTooltip
+              content={
+                <ChartTooltipContent
+                  labelFormatter={(_, payload) => {
+                    const point = payload?.[0]?.payload;
+                    return point
+                      ? `Solve #${point.solveNumber} · ${new Date(point.date).toLocaleString()}`
+                      : '';
+                  }}
+                />
+              }
+            />
+            <Line
+              dataKey="single"
+              type="monotone"
+              stroke="var(--color-single)"
+              strokeWidth={3}
+              dot={false}
+            />
+            <Line
+              dataKey="ao12"
+              type="monotone"
+              stroke="var(--color-ao12)"
+              strokeWidth={2}
+              dot={false}
+            />
+            <Line
+              dataKey="ao100"
+              type="monotone"
+              stroke="var(--color-ao100)"
+              strokeWidth={2}
+              dot={false}
+            />
+            <ChartLegend content={<ChartLegendContent />} />
+          </LineChart>
+        </ChartContainer>
+      </CardContent>
+    </Card>
   );
 }

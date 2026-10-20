@@ -59,11 +59,11 @@ export function StatsCards({ solves }: StatsCardsProps) {
   ];
 
   return (
-    <div className="flex gap-3">
+    <div className="flex gap-4 mb-4 overflow-x-auto scrollbar-none">
       {cards.map((card) => (
         <div
           key={card.label}
-          className="flex flex-1 flex-col gap-1 p-4 rounded-lg border bg-accent"
+          className="flex flex-1 flex-col gap-1 p-4 rounded-lg min-w-36 border bg-card"
         >
           <span className="font-bold text-xs tracking-widest text-muted-foreground">
             {card.label}
