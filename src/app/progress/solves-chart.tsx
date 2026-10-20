@@ -60,7 +60,7 @@ export function SolvesChart({ solves }: SolvesChartProps) {
 
   return (
     <Card>
-      <CardHeader className="gap-0.5">
+      <CardHeader>
         <CardTitle>Solve time improvement</CardTitle>
         <CardDescription>Single solves with Ao12 & Ao100 trend</CardDescription>
       </CardHeader>

@@ -8,6 +8,7 @@ import { SolvesChart } from './solves-chart';
 import type { Puzzle, Solve } from '@/db/schema';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { TimeDistributionChart } from './time-distribution-chart';
+import { ActivityHeatmap } from './activity-heatmap';
 
 interface ProgressDashboardProps {
   puzzles: Puzzle[];
@@ -41,8 +42,9 @@ export function ProgressDashboard({ puzzles, solves }: ProgressDashboardProps) {
       <StatsCards solves={selectedSolves} />
       <SolvesChart solves={selectedSolves} />
 
-      <div className="flex gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <TimeDistributionChart solves={selectedSolves} />
+        <ActivityHeatmap solves={selectedSolves} />
       </div>
     </div>
   );
