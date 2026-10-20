@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/chart';
 import { BarChart, CartesianGrid, XAxis, YAxis, Bar } from 'recharts';
 import { Solve } from '@/db/schema';
+import { getPenaltyAdjustedTime } from '@/lib/solve';
 
 const chartConfig = {
   count: {
@@ -35,9 +36,9 @@ export function TimeDistributionChart({ solves }: TimeDistributionChartProps) {
   const counts = new Map<number, number>();
 
   for (const solve of solves) {
-    if (solve.penalty === 'dnf') continue;
+    const time = getPenaltyAdjustedTime(solve);
+    if (time === null) continue;
 
-    const time = solve.time + (solve.penalty === 'plus_two' ? 2000 : 0);
     const seconds = time / 1000;
     const bucketStart = Math.floor(seconds / BUCKET_SECONDS) * BUCKET_SECONDS;
 

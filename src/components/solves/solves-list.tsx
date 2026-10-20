@@ -4,10 +4,12 @@ import { cn } from '@/lib/utils';
 import { deleteSolve, updatePenalty } from '@/actions/solves';
 import { Button } from '../ui/button';
 import { Badge } from '../ui/badge';
-import { formatSolveTime, Penalty } from '@/lib/solve';
+import { formatSolveTime, getPenaltyAdjustedTime, Penalty } from '@/lib/solve';
 import { Trash } from 'lucide-react';
 import { useSolvesStore } from '@/store/solves';
-import type { Solve } from '@/db/schema';
+import { SolveDetails } from './solve-details';
+import { Solve } from '@/db/schema';
+import { useState } from 'react';
 
 interface SolvesListProps {
   bestTime: number | null;
@@ -15,6 +17,8 @@ interface SolvesListProps {
 
 export function SolvesList({ bestTime }: SolvesListProps) {
   const { solves, removeSolve, updateSolvePenalty } = useSolvesStore();
+
+  const [selectedSolve, setSelectedSolve] = useState<Solve | null>(null);
 
   const onDelete = async (solveId: number) => {
     try {
@@ -26,10 +30,12 @@ export function SolvesList({ bestTime }: SolvesListProps) {
   };
 
   const onPenaltyChange = async (
+    e: React.MouseEvent<HTMLButtonElement>,
     penalty: Penalty,
     currentPenalty: Penalty,
     solveId: number,
   ) => {
+    e.currentTarget.blur();
     const newPenalty = penalty === currentPenalty ? null : penalty;
 
     try {
@@ -39,9 +45,6 @@ export function SolvesList({ bestTime }: SolvesListProps) {
       console.error('Failed to update penalty', error);
     }
   };
-
-  const addPenaltyTime = (s: Solve) =>
-    s.penalty === 'plus_two' ? s.time + 2000 : s.time;
 
   if (solves.length === 0) {
     return (
@@ -53,86 +56,111 @@ export function SolvesList({ bestTime }: SolvesListProps) {
   }
 
   return (
-    <ul className="flex-1 p-2 overflow-y-auto min-h-0">
-      {solves.map((solve, idx) => (
-        <li
-          key={solve.id}
-          className="flex items-center py-2 px-3 rounded-xl hover:bg-accent focus-within:bg-accent group"
-        >
-          <span className="text-xs text-muted-foreground font-mono mr-6">
-            {solves.length - idx}
-          </span>
+    <>
+      <ul className="flex-1 p-2 overflow-y-auto min-h-0">
+        {solves.map((solve, idx) => {
+          const adjustedTime = getPenaltyAdjustedTime(solve);
 
-          {solve.penalty === 'dnf' ? (
-            <s className="text-muted-foreground">DNF</s>
-          ) : (
-            <div className="flex gap-2 items-center">
-              <span className="font-mono">
-                {formatSolveTime(addPenaltyTime(solve))}
-                {solve.penalty === 'plus_two' && '+'}
+          return (
+            <li
+              key={solve.id}
+              className="flex items-center py-2 px-3 rounded-xl hover:bg-accent focus-within:bg-accent group"
+            >
+              <span className="text-xs text-muted-foreground font-mono mr-6">
+                {solves.length - idx}
               </span>
 
-              {bestTime === addPenaltyTime(solve) && <Badge>PB</Badge>}
-            </div>
-          )}
+              <div className="flex gap-2 items-center">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setSelectedSolve(solve)}
+                  className={cn(
+                    'h-auto p-0 font-mono hover:bg-transparent',
+                    adjustedTime === null && 'text-muted-foreground',
+                  )}
+                  aria-label={`Show details for solve ${solves.length - idx}`}
+                >
+                  {adjustedTime === null ? (
+                    <s>DNF</s>
+                  ) : (
+                    <>
+                      {formatSolveTime(adjustedTime)}
+                      {solve.penalty === 'plus_two' && '+'}
+                    </>
+                  )}
+                </Button>
 
-          <div className="flex gap-1.5 items-center ml-auto md:opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={(e) => {
-                e.currentTarget.blur();
-                onPenaltyChange('plus_two', solve.penalty, solve.id);
-              }}
-              className={cn(
-                'text-muted-foreground hover:bg-sidebar! text-xs',
-                solve.penalty === 'plus_two' &&
-                  'text-orange-400 hover:text-orange-400',
-              )}
-              aria-label={
-                solve.penalty === 'plus_two'
-                  ? 'Unmark solve as +2'
-                  : 'Mark solve as +2'
-              }
-            >
-              +2
-            </Button>
+                {adjustedTime !== null && bestTime === adjustedTime && (
+                  <Badge>PB</Badge>
+                )}
+              </div>
 
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={(e) => {
-                e.currentTarget.blur();
-                onPenaltyChange('dnf', solve.penalty, solve.id);
-              }}
-              className={cn(
-                'text-muted-foreground hover:bg-sidebar! text-xs',
-                solve.penalty === 'dnf' && 'text-red-400 hover:text-red-400',
-              )}
-              aria-label={
-                solve.penalty === 'dnf'
-                  ? 'Unmark solve as DNF'
-                  : 'Mark solve as DNF'
-              }
-            >
-              DNF
-            </Button>
+              <div className="flex gap-1.5 items-center ml-auto md:opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={(e) =>
+                    onPenaltyChange(e, 'plus_two', solve.penalty, solve.id)
+                  }
+                  className={cn(
+                    'text-muted-foreground hover:bg-sidebar! text-xs',
+                    solve.penalty === 'plus_two' &&
+                      'text-orange-400 hover:text-orange-400',
+                  )}
+                  aria-label={
+                    solve.penalty === 'plus_two'
+                      ? 'Unmark solve as +2'
+                      : 'Mark solve as +2'
+                  }
+                >
+                  +2
+                </Button>
 
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              className="text-muted-foreground hover:bg-sidebar! text-xs"
-              onClick={(e) => {
-                e.currentTarget.blur();
-                onDelete(solve.id);
-              }}
-              aria-label="Delete solve"
-            >
-              <Trash />
-            </Button>
-          </div>
-        </li>
-      ))}
-    </ul>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={(e) =>
+                    onPenaltyChange(e, 'dnf', solve.penalty, solve.id)
+                  }
+                  className={cn(
+                    'text-muted-foreground hover:bg-sidebar! text-xs',
+                    solve.penalty === 'dnf' &&
+                      'text-red-400 hover:text-red-400',
+                  )}
+                  aria-label={
+                    solve.penalty === 'dnf'
+                      ? 'Unmark solve as DNF'
+                      : 'Mark solve as DNF'
+                  }
+                >
+                  DNF
+                </Button>
+
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  className="text-muted-foreground hover:bg-sidebar! text-xs"
+                  onClick={(e) => {
+                    e.currentTarget.blur();
+                    onDelete(solve.id);
+                  }}
+                  aria-label="Delete solve"
+                >
+                  <Trash />
+                </Button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <SolveDetails
+        solve={selectedSolve}
+        solves={solves}
+        onOpenChange={() => setSelectedSolve(null)}
+      />
+    </>
   );
 }

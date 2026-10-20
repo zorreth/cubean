@@ -9,6 +9,8 @@ import { and, desc, eq } from 'drizzle-orm';
 import { Penalty } from '@/lib/solve';
 import { type Solve, solve } from '@/db/schema';
 
+const newestSolvesFirst = [desc(solve.createdAt), desc(solve.id)] as const;
+
 const createSolveSchema = z.object({
   time: z.number().int().positive(),
   scramble: z.string().nullable(),
@@ -65,7 +67,7 @@ export async function getPuzzleSolves(puzzleId: number): Promise<Solve[]> {
     .select()
     .from(solve)
     .where(and(eq(solve.userId, session.user.id), eq(solve.puzzleId, puzzleId)))
-    .orderBy(desc(solve.createdAt), desc(solve.id));
+    .orderBy(...newestSolvesFirst);
 }
 
 export async function getAllSolves() {
@@ -79,7 +81,7 @@ export async function getAllSolves() {
     .select()
     .from(solve)
     .where(eq(solve.userId, session.user.id))
-    .orderBy(desc(solve.createdAt), desc(solve.id));
+    .orderBy(...newestSolvesFirst);
 }
 
 export async function deleteSolve(solveId: number) {

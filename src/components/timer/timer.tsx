@@ -1,6 +1,6 @@
 'use client';
 
-import { formatSolveTime } from '@/lib/solve';
+import { formatSolveTime, getPenaltyAdjustedTime } from '@/lib/solve';
 import { cn } from '@/lib/utils';
 import { useSolvesStore } from '@/store/solves';
 import { useTimerStateStore } from '@/store/timer-state';
@@ -15,6 +15,9 @@ export function Timer({ elapsedMs, isSaving }: TimerProps) {
   const solves = useSolvesStore((s) => s.solves);
 
   const latestSolve = solves[0] ?? null;
+  const adjustedLatestTime = latestSolve
+    ? getPenaltyAdjustedTime(latestSolve)
+    : null;
 
   return (
     <span
@@ -27,14 +30,11 @@ export function Timer({ elapsedMs, isSaving }: TimerProps) {
       {timerState === 'running' || isSaving ? (
         formatSolveTime(elapsedMs)
       ) : latestSolve ? (
-        latestSolve.penalty === 'dnf' ? (
+        adjustedLatestTime === null ? (
           <s>DNF</s>
         ) : (
           <>
-            {formatSolveTime(
-              latestSolve.time +
-                (latestSolve.penalty === 'plus_two' ? 2000 : 0),
-            )}
+            {formatSolveTime(adjustedLatestTime)}
             {latestSolve.penalty === 'plus_two' && '+'}
           </>
         )
