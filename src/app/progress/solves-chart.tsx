@@ -19,6 +19,15 @@ import {
 } from '@/components/ui/card';
 import { getAverageOf } from '@/lib/stats';
 import { formatSolveTime } from '@/lib/solve';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectTrigger,
+  SelectValue,
+  SelectItem,
+} from '@/components/ui/select';
+import { useState } from 'react';
 
 const chartConfig = {
   single: { label: 'single', color: 'var(--chart-1)' },
@@ -26,11 +35,20 @@ const chartConfig = {
   ao100: { label: 'ao100', color: 'var(--chart-3)' },
 } satisfies ChartConfig;
 
+const timeRangeItems = [
+  { label: 'All solves', value: 'all' },
+  { label: 'Last 100', value: 'last-100' },
+  { label: 'Last 50', value: 'last-50' },
+  { label: 'Last 20', value: 'last-20' },
+];
+
 interface SolvesChartProps {
   solves: Solve[];
 }
 
 export function SolvesChart({ solves }: SolvesChartProps) {
+  const [timeRange, setTimeRange] = useState('all');
+
   const sortedSolves = [...solves].sort(
     (a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id - b.id,
   );
@@ -58,16 +76,44 @@ export function SolvesChart({ solves }: SolvesChartProps) {
     ao100: rollingAverage(100, index),
   }));
 
+  const rangeSize =
+    timeRange === 'all' ? data.length : Number(timeRange.replace('last-', ''));
+
+  const visibleData = timeRange === 'all' ? data : data.slice(-rangeSize);
+
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Solve time improvement</CardTitle>
-        <CardDescription>Single solves with Ao12 & Ao100 trend</CardDescription>
+      <CardHeader className="flex items-center">
+        <div className="grid gap-0.5 flex-1">
+          <CardTitle>Solve time improvement</CardTitle>
+          <CardDescription>
+            Single solves with Ao12 & Ao100 trend
+          </CardDescription>
+        </div>
+
+        <Select
+          value={timeRange}
+          onValueChange={(v) => setTimeRange(v as string)}
+          items={timeRangeItems}
+        >
+          <SelectTrigger className="w-full max-w-48">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              {timeRangeItems.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          </SelectContent>
+        </Select>
       </CardHeader>
 
       <CardContent>
         <ChartContainer config={chartConfig} className="max-h-128 w-full">
-          <LineChart data={data}>
+          <LineChart data={visibleData}>
             <CartesianGrid vertical={false} />
             <XAxis
               dataKey="solveNumber"
