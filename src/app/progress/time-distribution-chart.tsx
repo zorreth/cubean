@@ -52,8 +52,8 @@ export function TimeDistributionChart({ solves }: TimeDistributionChartProps) {
     }));
 
   return (
-    <Card className="flex-1">
-      <CardHeader className="gap-0.5">
+    <Card>
+      <CardHeader>
         <CardTitle>Time distribution</CardTitle>
         <CardDescription>Where your solves land</CardDescription>
       </CardHeader>
@@ -63,7 +63,7 @@ export function TimeDistributionChart({ solves }: TimeDistributionChartProps) {
           <BarChart width={600} height={300} data={data}>
             <CartesianGrid vertical={false} />
             <XAxis dataKey="range" />
-            <YAxis allowDecimals={false} />
+            <YAxis allowDecimals={false} width={24} />
             <ChartTooltip content={<ChartTooltipContent hideLabel />} />
             <Bar dataKey="count" name="Solves" fill="var(--color-count)" />
           </BarChart>
