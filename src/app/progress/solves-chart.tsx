@@ -60,13 +60,9 @@ export function SolvesChart({ solves }: SolvesChartProps) {
 
   return (
     <Card>
-      <CardHeader className="flex items-center gap-2 sm:flex-row">
-        <div className="grid flex-1 gap-0.5">
-          <CardTitle>Solve time improvement</CardTitle>
-          <CardDescription>
-            Single solves with Ao12 & Ao100 trend
-          </CardDescription>
-        </div>
+      <CardHeader className="gap-0.5">
+        <CardTitle>Solve time improvement</CardTitle>
+        <CardDescription>Single solves with Ao12 & Ao100 trend</CardDescription>
       </CardHeader>
 
       <CardContent>
@@ -78,9 +74,10 @@ export function SolvesChart({ solves }: SolvesChartProps) {
               type="number"
               scale="linear"
               domain={['dataMin', 'dataMax']}
+              allowDecimals={false}
               tickCount={6}
               minTickGap={24}
-              label={{ value: 'Solve #', position: 'insideBottom' }}
+              label={{ value: 'Solve #', position: 'insideBottom', dy: 8 }}
             />
             <YAxis
               tickFormatter={(value) => formatSolveTime(value)}

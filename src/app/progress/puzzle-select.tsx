@@ -18,7 +18,6 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
         if (values[0]) selectPuzzle(Number(values[0]));
       }}
       variant="outline"
-      className="mb-4"
     >
       {puzzles.map((puzzle) => (
         <ToggleGroupItem

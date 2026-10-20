@@ -59,7 +59,7 @@ export function StatsCards({ solves }: StatsCardsProps) {
   ];
 
   return (
-    <div className="flex gap-4 mb-4 overflow-x-auto scrollbar-none">
+    <div className="flex gap-4 overflow-x-auto scrollbar-none">
       {cards.map((card) => (
         <div
           key={card.label}
