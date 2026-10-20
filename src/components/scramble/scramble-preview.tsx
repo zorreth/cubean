@@ -4,12 +4,12 @@ import { useScrambleStore } from '@/store/scramble';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { TwistyPlayer } from 'cubing/twisty';
 import { useEffect, useRef } from 'react';
-import { puzzle } from '@/db/schema';
+import type { Puzzle } from '@/db/schema';
 import { mapPuzzleID } from '@/lib/scramble';
 import { useTimerStateStore } from '@/store/timer-state';
 
 interface ScramblePreviewProps {
-  puzzles: (typeof puzzle.$inferSelect)[];
+  puzzles: Puzzle[];
 }
 
 export function ScramblePreview({ puzzles }: ScramblePreviewProps) {

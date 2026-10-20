@@ -9,7 +9,7 @@ import {
   type ChartConfig,
 } from '@/components/ui/chart';
 import { CartesianGrid, LineChart, XAxis, YAxis, Line } from 'recharts';
-import { solve } from '@/db/schema';
+import type { Solve } from '@/db/schema';
 import {
   Card,
   CardTitle,
@@ -27,7 +27,7 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 interface SolvesChartProps {
-  solves: (typeof solve.$inferSelect)[];
+  solves: Solve[];
 }
 
 export function SolvesChart({ solves }: SolvesChartProps) {

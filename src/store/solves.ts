@@ -1,13 +1,13 @@
-import { getSolves } from '@/actions/solves';
-import { solve } from '@/db/schema';
+import { getPuzzleSolves } from '@/actions/solves';
+import type { Solve } from '@/db/schema';
 import { Penalty } from '@/lib/solve';
 import { create } from 'zustand';
 
 interface SolvesStore {
-  solves: (typeof solve.$inferSelect)[];
+  solves: Solve[];
   loadSolves: (puzzleId: number) => Promise<void>;
   updateSolvePenalty: (solveId: number, penalty: Penalty | null) => void;
-  addSolve: (newSolve: typeof solve.$inferSelect) => void;
+  addSolve: (newSolve: Solve) => void;
   removeSolve: (solveId: number) => void;
   clearSolves: () => void;
 }
@@ -21,7 +21,7 @@ export const useSolvesStore = create<SolvesStore>()((set) => {
       const requestId = ++latestRequestId;
 
       try {
-        const solves = await getSolves(puzzleId);
+        const solves = await getPuzzleSolves(puzzleId);
         if (requestId === latestRequestId) set({ solves });
       } catch (error) {
         if (requestId === latestRequestId) set({ solves: [] });

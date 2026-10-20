@@ -5,14 +5,14 @@ import { Button } from '../ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '../ui/sheet';
 import { PuzzleSidebarContent } from './puzzle-sidebar-content';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
-import { puzzle } from '@/db/schema';
+import type { Puzzle } from '@/db/schema';
 import { Skeleton } from '../ui/skeleton';
 import { useEffect, useState } from 'react';
 import { authClient } from '@/lib/auth-client';
 import { useSolvesStore } from '@/store/solves';
 
 interface PuzzleSidebarProps {
-  puzzles: (typeof puzzle.$inferSelect)[];
+  puzzles: Puzzle[];
   favoritePuzzleIds: Set<number>;
 }
 

@@ -1,7 +1,7 @@
 'use server';
 
 import { db } from '@/db';
-import { favoritePuzzle, puzzle } from '@/db/schema';
+import { favoritePuzzle, Puzzle, puzzle } from '@/db/schema';
 import { auth } from '@/lib/auth';
 import { puzzleSchema } from '@/lib/schemas';
 import { headers } from 'next/headers';
@@ -12,7 +12,7 @@ import { or, eq, isNull, and } from 'drizzle-orm';
  * If user is NOT authorized, takes the global puzzles (where puzzle.userId === null).
  * If user IS authorized, takes both the global puzzles and the custom puzzles that belong to the current user.
  */
-export async function getAvailablePuzzles() {
+export async function getAvailablePuzzles(): Promise<Puzzle[]> {
   const session = await auth.api.getSession({ headers: await headers() });
 
   return db
@@ -53,7 +53,7 @@ export async function deletePuzzle(puzzleId: number) {
     .where(and(eq(puzzle.id, puzzleId), eq(puzzle.userId, session.user.id)));
 }
 
-export async function createPuzzle(data: unknown) {
+export async function createPuzzle(data: unknown): Promise<Puzzle> {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session) {
@@ -70,6 +70,10 @@ export async function createPuzzle(data: unknown) {
       userId: session.user.id,
     })
     .returning();
+
+  if (!newPuzzle) {
+    throw new Error('Failed to create a puzzle');
+  }
 
   return newPuzzle;
 }

@@ -11,13 +11,13 @@ import {
 } from '../ui/dialog';
 import { Button } from '../ui/button';
 import { Trash } from 'lucide-react';
-import { puzzle } from '@/db/schema';
+import type { Puzzle } from '@/db/schema';
 import { useRouter } from 'next/navigation';
 import { deletePuzzle } from '@/actions/puzzles';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 
 interface PuzzleDeleteButtonProps {
-  puzzle: typeof puzzle.$inferSelect;
+  puzzle: Puzzle;
   onClose?: () => void;
 }
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { solve } from '@/db/schema';
+import type { Solve } from '@/db/schema';
 import { formatSolveTime, formatTotalTime } from '@/lib/solve';
 import {
   getAverageOf,
@@ -12,7 +12,7 @@ import {
 } from '@/lib/stats';
 
 interface StatsCardsProps {
-  solves: (typeof solve.$inferSelect)[];
+  solves: Solve[];
 }
 
 export function StatsCards({ solves }: StatsCardsProps) {

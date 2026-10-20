@@ -2,12 +2,12 @@
 
 import { z } from 'zod';
 import { db } from '@/db';
-import { solve } from '@/db/schema';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { auth } from '@/lib/auth';
 import { and, desc, eq } from 'drizzle-orm';
 import { Penalty } from '@/lib/solve';
+import { type Solve, solve } from '@/db/schema';
 
 const createSolveSchema = z.object({
   time: z.number().int().positive(),
@@ -17,9 +17,7 @@ const createSolveSchema = z.object({
 
 type CreateSolveInputs = z.infer<typeof createSolveSchema>;
 
-export async function createSolve(
-  data: CreateSolveInputs,
-): Promise<typeof solve.$inferSelect> {
+export async function createSolve(data: CreateSolveInputs): Promise<Solve> {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session) {
@@ -56,9 +54,7 @@ export async function updatePenalty(solveId: number, penalty: Penalty) {
     .where(and(eq(solve.userId, session.user.id), eq(solve.id, solveId)));
 }
 
-export async function getSolves(
-  puzzleId: number,
-): Promise<(typeof solve.$inferSelect)[]> {
+export async function getPuzzleSolves(puzzleId: number): Promise<Solve[]> {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session) {

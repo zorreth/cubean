@@ -4,13 +4,13 @@ import { PuzzleSelect } from './puzzle-select';
 import { Separator } from '@/components/ui/separator';
 import { StatsCards } from './stats-cards';
 import { SolvesChart } from './solves-chart';
-import { puzzle, solve } from '@/db/schema';
+import type { Puzzle, Solve } from '@/db/schema';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { useSyncExternalStore, useEffect } from 'react';
 
 interface ProgressDashboardProps {
-  puzzles: (typeof puzzle.$inferSelect)[];
-  solves: (typeof solve.$inferSelect)[];
+  puzzles: Puzzle[];
+  solves: Solve[];
 }
 
 export function ProgressDashboard({ puzzles, solves }: ProgressDashboardProps) {

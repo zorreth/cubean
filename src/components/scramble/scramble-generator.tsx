@@ -5,13 +5,13 @@ import { Shuffle } from 'lucide-react';
 import { Button } from '../ui/button';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { Skeleton } from '../ui/skeleton';
-import { puzzle } from '@/db/schema';
+import type { Puzzle } from '@/db/schema';
 import { useScrambleStore } from '@/store/scramble';
 import { useTimerStateStore } from '@/store/timer-state';
 import { cn } from '@/lib/utils';
 
 interface ScrambleGeneratorProps {
-  puzzles: (typeof puzzle.$inferSelect)[];
+  puzzles: Puzzle[];
 }
 
 export function ScrambleGenerator({ puzzles }: ScrambleGeneratorProps) {

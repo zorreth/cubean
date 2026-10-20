@@ -1,6 +1,6 @@
 'use client';
 
-import { puzzle } from '@/db/schema';
+import type { Puzzle } from '@/db/schema';
 import {
   Select,
   SelectContent,
@@ -15,7 +15,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { PuzzleItem } from './puzzle-item';
 
 interface PuzzleSelectProps {
-  puzzles: (typeof puzzle.$inferSelect)[];
+  puzzles: Puzzle[];
   favoritePuzzleIds: Set<number>;
 }
 
