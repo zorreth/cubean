@@ -4,7 +4,7 @@ import { Star } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Separator } from '../ui/separator';
 import { toggleFavoritePuzzle } from '@/actions/puzzles';
-import { puzzle } from '@/db/schema';
+import type { Puzzle } from '@/db/schema';
 import { useRouter } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
 import { PuzzleDeleteButton } from './puzzle-delete-button';
@@ -15,7 +15,7 @@ import { getAverageOf, getBestTime, getMeanTime, getTimes } from '@/lib/stats';
 import { formatSolveTime } from '@/lib/solve';
 
 interface PuzzleSidebarContentProps {
-  puzzle: typeof puzzle.$inferSelect;
+  puzzle: Puzzle;
   isFavorite: boolean;
   onClose?: () => void;
 }

@@ -180,3 +180,6 @@ export const relations = defineRelations(
     },
   }),
 );
+
+export type Puzzle = typeof puzzle.$inferSelect;
+export type Solve = typeof solve.$inferSelect;

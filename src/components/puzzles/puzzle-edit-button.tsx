@@ -9,12 +9,12 @@ import {
 } from '../ui/dialog';
 import { Button } from '../ui/button';
 import { Pencil } from 'lucide-react';
-import { puzzle } from '@/db/schema';
+import type { Puzzle } from '@/db/schema';
 import { PuzzleForm } from './puzzle-form';
 import { useState } from 'react';
 
 interface PuzzleEditButtonProps {
-  puzzle: typeof puzzle.$inferSelect;
+  puzzle: Puzzle;
 }
 
 export function PuzzleEditButton({ puzzle }: PuzzleEditButtonProps) {

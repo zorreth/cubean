@@ -1,6 +1,6 @@
-import { solve } from '@/db/schema';
+import type { Solve } from '@/db/schema';
 
-export function getTimes(solves: (typeof solve.$inferSelect)[]): number[] {
+export function getTimes(solves: Solve[]): number[] {
   return solves
     .filter((solve) => solve.penalty !== 'dnf')
     .map((solve) =>
@@ -20,10 +20,7 @@ export function getMeanTime(times: number[]): number | null {
   return total / times.length;
 }
 
-export function getAverageOf(
-  solves: (typeof solve.$inferSelect)[],
-  count: number,
-): number | null {
+export function getAverageOf(solves: Solve[], count: number): number | null {
   if (solves.length < count) return null;
 
   const times = solves.slice(0, count).map((solve) => {
@@ -44,7 +41,7 @@ export function getAverageOf(
 }
 
 export function getBestAverageOf(
-  solves: (typeof solve.$inferSelect)[],
+  solves: Solve[],
   count: number,
 ): number | null {
   let best: number | null = null;

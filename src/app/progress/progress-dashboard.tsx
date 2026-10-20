@@ -1,15 +1,17 @@
 'use client';
 
+import { useSyncExternalStore, useEffect } from 'react';
 import { PuzzleSelect } from './puzzle-select';
 import { Separator } from '@/components/ui/separator';
 import { StatsCards } from './stats-cards';
-import { puzzle, solve } from '@/db/schema';
+import { SolvesChart } from './solves-chart';
+import type { Puzzle, Solve } from '@/db/schema';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
-import { useSyncExternalStore, useEffect } from 'react';
+import { TimeDistributionChart } from './time-distribution-chart';
 
 interface ProgressDashboardProps {
-  puzzles: (typeof puzzle.$inferSelect)[];
-  solves: (typeof solve.$inferSelect)[];
+  puzzles: Puzzle[];
+  solves: Solve[];
 }
 
 export function ProgressDashboard({ puzzles, solves }: ProgressDashboardProps) {
@@ -33,12 +35,15 @@ export function ProgressDashboard({ puzzles, solves }: ProgressDashboardProps) {
   );
 
   return (
-    <>
+    <div className="flex flex-col gap-4">
       <PuzzleSelect puzzles={puzzles} />
-
-      <Separator className="mb-4" />
-
+      <Separator />
       <StatsCards solves={selectedSolves} />
-    </>
+      <SolvesChart solves={selectedSolves} />
+
+      <div className="flex gap-4">
+        <TimeDistributionChart solves={selectedSolves} />
+      </div>
+    </div>
   );
 }

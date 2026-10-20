@@ -7,7 +7,7 @@ import { Badge } from '../ui/badge';
 import { formatSolveTime, Penalty } from '@/lib/solve';
 import { Trash } from 'lucide-react';
 import { useSolvesStore } from '@/store/solves';
-import { solve } from '@/db/schema';
+import type { Solve } from '@/db/schema';
 
 interface SolvesListProps {
   bestTime: number | null;
@@ -40,7 +40,7 @@ export function SolvesList({ bestTime }: SolvesListProps) {
     }
   };
 
-  const addPenaltyTime = (s: typeof solve.$inferSelect) =>
+  const addPenaltyTime = (s: Solve) =>
     s.penalty === 'plus_two' ? s.time + 2000 : s.time;
 
   if (solves.length === 0) {

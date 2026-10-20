@@ -5,7 +5,7 @@ import { ScrambleGenerator } from '../scramble/scramble-generator';
 import { ScramblePreview } from '../scramble/scramble-preview';
 import { TimerState } from './timer-state';
 import { Timer } from './timer';
-import { puzzle } from '@/db/schema';
+import type { Puzzle } from '@/db/schema';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { useTimerStateStore } from '@/store/timer-state';
 import { createSolve } from '@/actions/solves';
@@ -21,7 +21,7 @@ import confetti from 'canvas-confetti';
 const READY_TIME = 600;
 
 interface TimerAreaProps {
-  puzzles: (typeof puzzle.$inferSelect)[];
+  puzzles: Puzzle[];
 }
 
 export function TimerArea({ puzzles }: TimerAreaProps) {

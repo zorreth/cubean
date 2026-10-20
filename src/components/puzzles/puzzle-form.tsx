@@ -25,10 +25,10 @@ import { puzzleSchema, PuzzleInputs } from '@/lib/schemas';
 import { useRouter } from 'next/navigation';
 import { ScrambleType, mapScramblerName, scrambleTypes } from '@/lib/scramble';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
-import { puzzle } from '@/db/schema';
+import type { Puzzle } from '@/db/schema';
 
 interface PuzzleFormProps {
-  puzzle?: typeof puzzle.$inferSelect;
+  puzzle?: Puzzle;
   onSuccess?: () => void;
 }
 

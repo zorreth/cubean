@@ -1,11 +1,11 @@
 'use client';
 
-import { puzzle } from '@/db/schema';
+import type { Puzzle } from '@/db/schema';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 
 interface PuzzleSelectProps {
-  puzzles: (typeof puzzle.$inferSelect)[];
+  puzzles: Puzzle[];
 }
 
 export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
@@ -18,7 +18,6 @@ export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
         if (values[0]) selectPuzzle(Number(values[0]));
       }}
       variant="outline"
-      className="mb-4"
     >
       {puzzles.map((puzzle) => (
         <ToggleGroupItem

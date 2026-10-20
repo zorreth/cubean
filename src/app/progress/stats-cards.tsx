@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { solve } from '@/db/schema';
+import type { Solve } from '@/db/schema';
 import { formatSolveTime, formatTotalTime } from '@/lib/solve';
 import {
   getAverageOf,
@@ -12,7 +12,7 @@ import {
 } from '@/lib/stats';
 
 interface StatsCardsProps {
-  solves: (typeof solve.$inferSelect)[];
+  solves: Solve[];
 }
 
 export function StatsCards({ solves }: StatsCardsProps) {
@@ -59,11 +59,11 @@ export function StatsCards({ solves }: StatsCardsProps) {
   ];
 
   return (
-    <div className="flex gap-3">
+    <div className="flex gap-4 overflow-x-auto scrollbar-none">
       {cards.map((card) => (
         <div
           key={card.label}
-          className="flex flex-1 flex-col gap-1 p-4 rounded-lg border bg-accent"
+          className="flex flex-1 flex-col gap-1 p-4 rounded-lg min-w-36 border bg-card"
         >
           <span className="font-bold text-xs tracking-widest text-muted-foreground">
             {card.label}
