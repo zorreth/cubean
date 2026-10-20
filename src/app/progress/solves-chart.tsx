@@ -9,7 +9,7 @@ import {
   type ChartConfig,
 } from '@/components/ui/chart';
 import { CartesianGrid, LineChart, XAxis, YAxis, Line } from 'recharts';
-import type { Puzzle, Solve } from '@/db/schema';
+import { Solve } from '@/db/schema';
 import {
   Card,
   CardTitle,
@@ -49,10 +49,9 @@ const timeRangeItems = [
 
 interface SolvesChartProps {
   solves: Solve[];
-  puzzles: Puzzle[];
 }
 
-export function SolvesChart({ solves, puzzles }: SolvesChartProps) {
+export function SolvesChart({ solves }: SolvesChartProps) {
   const [timeRange, setTimeRange] = useState('all');
   const [selectedSolve, setSelectedSolve] = useState<Solve | null>(null);
 
@@ -91,7 +90,8 @@ export function SolvesChart({ solves, puzzles }: SolvesChartProps) {
           <div className="grid gap-0.5 flex-1">
             <CardTitle>Solve time improvement</CardTitle>
             <CardDescription>
-              Single solves with Ao12 & Ao100 trend
+              Single solves with Ao12 & Ao100 trend. Click on chart to see the
+              solve.
             </CardDescription>
           </div>
 
@@ -194,7 +194,6 @@ export function SolvesChart({ solves, puzzles }: SolvesChartProps) {
       <SolveDetails
         solve={selectedSolve}
         solves={solves}
-        puzzles={puzzles}
         onOpenChange={() => setSelectedSolve(null)}
       />
     </>

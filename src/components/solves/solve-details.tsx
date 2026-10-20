@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
-import { Puzzle, Solve } from '@/db/schema';
+import { Solve } from '@/db/schema';
 import {
   compareSolvesByCreation,
   formatSolveTime,
@@ -12,16 +12,14 @@ import { Button } from '../ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog';
 
 interface SolveDetailsProps {
-  solve: Solve | null | undefined;
+  solve?: Solve | null;
   solves: Solve[];
-  puzzles: Puzzle[];
   onOpenChange?: () => void;
 }
 
 export function SolveDetails({
   solve,
   solves,
-  puzzles,
   onOpenChange,
 }: SolveDetailsProps) {
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>(
@@ -37,10 +35,6 @@ export function SolveDetails({
     : null;
 
   const adjustedTime = hasSolve ? getPenaltyAdjustedTime(solve) : null;
-
-  const puzzle = hasSolve
-    ? puzzles.find((puzzle) => puzzle.id === solve.puzzleId)
-    : null;
 
   const copyScramble = async () => {
     if (!solve?.scramble) return;
@@ -78,12 +72,12 @@ export function SolveDetails({
               )}
             </span>
 
-            {puzzle && (
-              <span className="text-base">
-                {puzzle.name} &bull;{' '}
-                {solve.createdAt.toLocaleDateString(undefined, {})}
-              </span>
-            )}
+            <span className="text-base">
+              {solve.createdAt.toLocaleString(undefined, {
+                dateStyle: 'medium',
+                timeStyle: 'short',
+              })}
+            </span>
           </div>
 
           <div className="grid gap-2">
