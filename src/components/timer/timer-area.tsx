@@ -141,18 +141,6 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
   useEffect(() => {
     const onKeydown = (e: KeyboardEvent) => {
-      const target = e.target;
-
-      if (
-        target instanceof HTMLElement &&
-        (target.isContentEditable ||
-          target.closest(
-            'a, input, textarea, select, button, [role="textbox"]',
-          ))
-      ) {
-        return;
-      }
-
       if (e.repeat || e.altKey || e.metaKey || e.ctrlKey) return;
 
       if (timerState === 'running') {
