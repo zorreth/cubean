@@ -1,4 +1,4 @@
-import type { Locale, Day as WeekDay } from "date-fns";
+import type { Locale, Day as WeekDay } from 'date-fns';
 import {
   differenceInCalendarDays,
   eachDayOfInterval,
@@ -10,10 +10,10 @@ import {
   nextDay,
   parseISO,
   subWeeks,
-} from "date-fns";
-import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { createContext, Fragment, use, useMemo } from "react";
-import { cn } from "@/lib/utils";
+} from 'date-fns';
+import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import { createContext, Fragment, use, useMemo } from 'react';
+import { cn } from '@/lib/utils';
 
 export type Activity = {
   date: string;
@@ -64,8 +64,8 @@ const getLevelFill = (
   highlighted = false,
   colors?: ColorConfig,
 ): string => {
-  const emptyColor = colors?.empty ?? "var(--color-secondary)";
-  const scaleColor = colors?.scale ?? "var(--color-chart-1)";
+  const emptyColor = colors?.empty ?? 'var(--color-secondary)';
+  const scaleColor = colors?.scale ?? 'var(--color-chart-1)';
 
   if (level === 0) return emptyColor;
   const steps = colorStepCount(levels, isNormalized);
@@ -97,16 +97,16 @@ const calculateLevel = (
 const generateMonthLabels = (locale?: Locale): string[] => {
   return Array.from({ length: 12 }, (_, i) => {
     const date = new Date(2000, i, 1);
-    if (locale) return format(date, "LLL", { locale });
-    return date.toLocaleString("en-US", { month: "short" });
+    if (locale) return format(date, 'LLL', { locale });
+    return date.toLocaleString('en-US', { month: 'short' });
   });
 };
 
 const generateWeekdayLabels = (locale?: Locale): string[] => {
   return Array.from({ length: 7 }, (_, i) => {
     const date = new Date(2000, 0, 2 + i);
-    if (locale) return format(date, "EEE", { locale });
-    return date.toLocaleString("en-US", { weekday: "short" });
+    if (locale) return format(date, 'EEE', { locale });
+    return date.toLocaleString('en-US', { weekday: 'short' });
   });
 };
 
@@ -147,7 +147,7 @@ const useCalendarHeatmap = () => {
 
   if (!context) {
     throw new Error(
-      "CalendarHeatmap components must be used within a CalendarHeatmap",
+      'CalendarHeatmap components must be used within a CalendarHeatmap',
     );
   }
 
@@ -178,7 +178,7 @@ const fillHoles = (activities: ActivityWithLevel[]): ActivityWithLevel[] => {
     start: parseISO(firstActivity.date),
     end: parseISO(lastActivity.date),
   }).map((day) => {
-    const date = formatISO(day, { representation: "date" });
+    const date = formatISO(day, { representation: 'date' });
 
     if (calendar.has(date)) {
       return calendar.get(date) as ActivityWithLevel;
@@ -209,7 +209,7 @@ const groupByYearAndMonth = (
     const date = parseISO(activity.date);
     const year = getYear(date);
     const month = getMonth(date);
-    const key = `${year}-${String(month).padStart(2, "0")}`;
+    const key = `${year}-${String(month).padStart(2, '0')}`;
 
     if (!activitiesByYearMonth.has(key)) {
       activitiesByYearMonth.set(key, []);
@@ -224,7 +224,7 @@ const groupByYearAndMonth = (
   }
 
   const firstKey = sortedKeys[0];
-  const [firstYearStr, firstMonthStr] = firstKey.split("-");
+  const [firstYearStr, firstMonthStr] = firstKey.split('-');
   const startYear = parseInt(firstYearStr, 10);
   const startMonth = parseInt(firstMonthStr, 10);
 
@@ -240,7 +240,7 @@ const groupByYearAndMonth = (
       const monthIndex = (currentMonth + monthOffset) % 12;
       const yearOffset = Math.floor((currentMonth + monthOffset) / 12);
       const year = currentYear + yearOffset;
-      const key = `${year}-${String(monthIndex).padStart(2, "0")}`;
+      const key = `${year}-${String(monthIndex).padStart(2, '0')}`;
 
       const monthActivities = activitiesByYearMonth.get(key) || [];
 
@@ -290,7 +290,7 @@ const groupByYearAndMonth = (
     currentMonth = startMonth;
 
     const hasNextYearData = sortedKeys.some((key) => {
-      const [yearStr] = key.split("-");
+      const [yearStr] = key.split('-');
       return parseInt(yearStr, 10) >= currentYear;
     });
 
@@ -365,8 +365,8 @@ const getMonthLabels = (
       const month = monthNames[getMonth(parseISO(firstActivity.date))];
 
       if (!month) {
-        const monthName = new Date(firstActivity.date).toLocaleString("en-US", {
-          month: "short",
+        const monthName = new Date(firstActivity.date).toLocaleString('en-US', {
+          month: 'short',
         });
         throw new Error(
           `Unexpected error: undefined month label for ${monthName}.`,
@@ -508,10 +508,10 @@ export const CalendarHeatmap = ({
     () => ({
       months: generateMonthLabels(locale),
       weekdays: generateWeekdayLabels(locale),
-      cellLabel: "{{date}}: {{value}} contributions",
-      heatmapLabel: "Contribution heatmap for {{year}}",
-      legendLabel: "Activity intensity legend",
-      legendLevelLabel: "{{level}} contributions",
+      cellLabel: '{{date}}: {{value}} contributions',
+      heatmapLabel: 'Contribution heatmap for {{year}}',
+      legendLabel: 'Activity intensity legend',
+      legendLevelLabel: '{{level}} contributions',
       ...labelsProp,
     }),
     [locale, labelsProp],
@@ -524,7 +524,7 @@ export const CalendarHeatmap = ({
       : new Date().getFullYear();
 
   const totalCount =
-    typeof totalCountProp === "number"
+    typeof totalCountProp === 'number'
       ? totalCountProp
       : dataWithLevels.reduce((sum, activity) => sum + activity.value, 0);
 
@@ -591,7 +591,7 @@ export const CalendarHeatmap = ({
     <CalendarHeatmapContext value={contextValue}>
       <div
         data-slot="calendar-heatmap"
-        className={cn("flex w-max max-w-full flex-col gap-2 p-4", className)}
+        className={cn('flex w-max max-w-full flex-col gap-2 p-4', className)}
         style={{ fontSize, ...style }}
         {...props}
       >
@@ -645,21 +645,21 @@ export const CalendarHeatmapBlock = ({
     Math.min(colorStepCount(levels, isNormalized), activity.level),
   );
 
-  const ariaLabel = (labels.cellLabel ?? "{{date}}: {{value}} contributions")
-    .replace("{{date}}", activity.date)
-    .replace("{{value}}", String(activity.value));
+  const ariaLabel = (labels.cellLabel ?? '{{date}}: {{value}} contributions')
+    .replace('{{date}}', activity.date)
+    .replace('{{value}}', String(activity.value));
 
   return (
     <rect
       ref={ref}
       data-slot="calendar-heatmap-block"
-      role={onCellClick ? "button" : "img"}
+      role={onCellClick ? 'button' : 'img'}
       tabIndex={onCellClick ? 0 : -1}
       aria-label={ariaLabel}
       className={cn(
-        "motion-safe:transition-opacity motion-safe:hover:opacity-70",
+        'motion-safe:transition-opacity motion-safe:hover:opacity-70',
         onCellClick &&
-          "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         className,
       )}
       data-value={activity.value}
@@ -681,7 +681,7 @@ export const CalendarHeatmapBlock = ({
         onClick?.(event);
       }}
       onKeyDown={(event) => {
-        if (onCellClick && (event.key === "Enter" || event.key === " ")) {
+        if (onCellClick && (event.key === 'Enter' || event.key === ' ')) {
           event.preventDefault();
           onCellClick(activity);
         }
@@ -699,11 +699,11 @@ export const CalendarHeatmapBlock = ({
     />
   );
 };
-CalendarHeatmapBlock.displayName = "CalendarHeatmapBlock";
+CalendarHeatmapBlock.displayName = 'CalendarHeatmapBlock';
 
 export type CalendarHeatmapBodyProps = Omit<
   HTMLAttributes<HTMLDivElement>,
-  "children"
+  'children'
 > & {
   hideMonthLabels?: boolean;
   hideWeekdayLabels?: boolean;
@@ -780,7 +780,7 @@ export const CalendarHeatmapBody = ({
     <div
       data-slot="calendar-heatmap-body"
       className={cn(
-        "flex max-w-full flex-col gap-6 overflow-x-auto overflow-y-hidden py-4",
+        'flex max-w-full flex-col gap-6 overflow-x-auto overflow-y-hidden py-4',
         className,
       )}
       {...props}
@@ -788,15 +788,15 @@ export const CalendarHeatmapBody = ({
       {rowData.map(({ yearRow, height, monthLabels, yearTotalCount }) => (
         <div key={`year-row-${yearRow.year}`}>
           {!hideYearLabels && (
-            <div className={cn("mb-2 text-muted-foreground", yearClassName)}>
+            <div className={cn('mb-2 text-muted-foreground', yearClassName)}>
               {yearRow.year}
             </div>
           )}
           <svg
             role="img"
             aria-label={(
-              labels.heatmapLabel ?? "Contribution heatmap for {{year}}"
-            ).replace("{{year}}", String(yearRow.year))}
+              labels.heatmapLabel ?? 'Contribution heatmap for {{year}}'
+            ).replace('{{year}}', String(yearRow.year))}
             className="block overflow-visible rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             height={height + strokePadding * 2}
             viewBox={`0 0 ${totalWidth} ${height + strokePadding * 2}`}
@@ -804,7 +804,7 @@ export const CalendarHeatmapBody = ({
           >
             <g transform={`translate(0, ${strokePadding})`}>
               {!hideMonthLabels && (
-                <g className={cn("fill-current font-mono", labelClassName)}>
+                <g className={cn('fill-current font-mono', labelClassName)}>
                   {monthLabels.map(({ label, weekIndex }) => (
                     <text
                       dominantBaseline="hanging"
@@ -824,7 +824,7 @@ export const CalendarHeatmapBody = ({
               {!hideWeekdayLabels && (
                 <g
                   className={cn(
-                    "fill-current font-mono text-xs",
+                    'fill-current font-mono text-xs',
                     labelClassName,
                   )}
                 >
@@ -890,7 +890,7 @@ export const CalendarHeatmapFooter = ({
   <div
     data-slot="calendar-heatmap-footer"
     className={cn(
-      "flex flex-wrap gap-1 whitespace-nowrap sm:gap-x-4",
+      'flex flex-wrap gap-1 whitespace-nowrap sm:gap-x-4',
       className,
     )}
     {...props}
@@ -899,7 +899,7 @@ export const CalendarHeatmapFooter = ({
 
 export type CalendarHeatmapStatProps = Omit<
   HTMLAttributes<HTMLDivElement>,
-  "children"
+  'children'
 > & {
   compute?: (data: ActivityWithLevel[]) => number | string;
   label?: string; // Template overriding labels.stat. Placeholders: {{value}}, {{year}}
@@ -926,24 +926,24 @@ export const CalendarHeatmapStat = ({
   }
 
   const template =
-    label ?? labels.stat ?? "{{value}} contributions in {{year}}";
+    label ?? labels.stat ?? '{{value}} contributions in {{year}}';
 
   return (
     <div
       data-slot="calendar-heatmap-stat"
-      className={cn("text-muted-foreground tabular-nums", className)}
+      className={cn('text-muted-foreground tabular-nums', className)}
       {...props}
     >
       {template
-        .replace("{{value}}", String(value))
-        .replace("{{year}}", String(year))}
+        .replace('{{value}}', String(value))
+        .replace('{{year}}', String(year))}
     </div>
   );
 };
 
 export type CalendarHeatmapLegendProps = Omit<
   HTMLAttributes<HTMLFieldSetElement>,
-  "children"
+  'children'
 > & {
   labels?: { less?: string; more?: string };
   children?: (props: { level: number }) => ReactNode;
@@ -965,8 +965,8 @@ export const CalendarHeatmapLegend = ({
     labels,
   } = useCalendarHeatmap();
 
-  const lessLabel = labelsProp?.less ?? "Less";
-  const moreLabel = labelsProp?.more ?? "More";
+  const lessLabel = labelsProp?.less ?? 'Less';
+  const moreLabel = labelsProp?.more ?? 'More';
 
   const legendLevels = Array.from({ length: levels }, (_, i) =>
     isNormalized ? i + 1 : i,
@@ -975,9 +975,9 @@ export const CalendarHeatmapLegend = ({
   return (
     <fieldset
       data-slot="calendar-heatmap-legend"
-      aria-label={labels.legendLabel ?? "Activity intensity legend"}
+      aria-label={labels.legendLabel ?? 'Activity intensity legend'}
       className={cn(
-        "ml-auto flex items-center gap-1 text-muted-foreground",
+        'ml-auto flex items-center gap-1 text-muted-foreground',
         className,
       )}
       {...props}
@@ -992,8 +992,8 @@ export const CalendarHeatmapLegend = ({
           <svg
             role="img"
             aria-label={(
-              labels.legendLevelLabel ?? "{{level}} contributions"
-            ).replace("{{level}}", String(level))}
+              labels.legendLevelLabel ?? '{{level}} contributions'
+            ).replace('{{level}}', String(level))}
             height={blockSize}
             key={`legend-level-${level}`}
             width={blockWidth}

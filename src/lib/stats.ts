@@ -1,11 +1,11 @@
 import type { Solve } from '@/db/schema';
+import { getPenaltyAdjustedTime } from '@/lib/solve';
 
 export function getTimes(solves: Solve[]): number[] {
-  return solves
-    .filter((solve) => solve.penalty !== 'dnf')
-    .map((solve) =>
-      solve.penalty === 'plus_two' ? solve.time + 2000 : solve.time,
-    );
+  return solves.flatMap((solve) => {
+    const time = getPenaltyAdjustedTime(solve);
+    return time === null ? [] : [time];
+  });
 }
 
 export function getBestTime(times: number[]): number | null {
@@ -23,11 +23,7 @@ export function getMeanTime(times: number[]): number | null {
 export function getAverageOf(solves: Solve[], count: number): number | null {
   if (solves.length < count) return null;
 
-  const times = solves.slice(0, count).map((solve) => {
-    if (solve.penalty === 'dnf') return null;
-    if (solve.penalty === 'plus_two') return solve.time + 2000;
-    return solve.time;
-  });
+  const times = solves.slice(0, count).map(getPenaltyAdjustedTime);
 
   const sortedTimes = times.sort(
     (first, second) => (first ?? Infinity) - (second ?? Infinity),

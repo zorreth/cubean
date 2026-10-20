@@ -40,7 +40,7 @@ export function ProgressDashboard({ puzzles, solves }: ProgressDashboardProps) {
       <PuzzleSelect puzzles={puzzles} />
       <Separator />
       <StatsCards solves={selectedSolves} />
-      <SolvesChart solves={selectedSolves} />
+      <SolvesChart solves={selectedSolves} puzzles={puzzles} />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <TimeDistributionChart solves={selectedSolves} />
