@@ -21,9 +21,9 @@ import { getAverageOf } from '@/lib/stats';
 import { formatSolveTime } from '@/lib/solve';
 
 const chartConfig = {
-  single: { label: 'Single', color: 'var(--chart-1)' },
-  ao12: { label: 'Ao12', color: 'var(--chart-2)' },
-  ao100: { label: 'Ao100', color: 'var(--chart-3)' },
+  single: { label: 'single', color: 'var(--chart-1)' },
+  ao12: { label: 'ao12', color: 'var(--chart-2)' },
+  ao100: { label: 'ao100', color: 'var(--chart-3)' },
 } satisfies ChartConfig;
 
 interface SolvesChartProps {
@@ -60,9 +60,13 @@ export function SolvesChart({ solves }: SolvesChartProps) {
 
   return (
     <Card>
-      <CardHeader className="gap-0.5">
-        <CardTitle>Solve time improvement</CardTitle>
-        <CardDescription>Single solves with Ao12 & Ao100 trend</CardDescription>
+      <CardHeader className="flex items-center gap-2 sm:flex-row">
+        <div className="grid flex-1 gap-0.5">
+          <CardTitle>Solve time improvement</CardTitle>
+          <CardDescription>
+            Single solves with Ao12 & Ao100 trend
+          </CardDescription>
+        </div>
       </CardHeader>
 
       <CardContent>
@@ -72,10 +76,11 @@ export function SolvesChart({ solves }: SolvesChartProps) {
             <XAxis
               dataKey="solveNumber"
               type="number"
+              scale="linear"
               domain={['dataMin', 'dataMax']}
               tickCount={6}
               minTickGap={24}
-              label={{ value: 'Solve', position: 'insideBottom' }}
+              label={{ value: 'Solve #', position: 'insideBottom' }}
             />
             <YAxis
               tickFormatter={(value) => formatSolveTime(value)}
@@ -86,10 +91,20 @@ export function SolvesChart({ solves }: SolvesChartProps) {
                 <ChartTooltipContent
                   labelFormatter={(_, payload) => {
                     const point = payload?.[0]?.payload;
-                    return point
-                      ? `Solve #${point.solveNumber} · ${new Date(point.date).toLocaleString()}`
-                      : '';
+                    if (!point) return '';
+
+                    return `Solve #${point.solveNumber} · ${new Date(point.date).toLocaleString()}`;
                   }}
+                  formatter={(value, name) => (
+                    <>
+                      <span className="text-muted-foreground">{name}</span>
+                      <span className="font-mono font-medium tabular-nums ml-auto">
+                        {typeof value === 'number'
+                          ? formatSolveTime(value)
+                          : '—'}
+                      </span>
+                    </>
+                  )}
                 />
               }
             />
