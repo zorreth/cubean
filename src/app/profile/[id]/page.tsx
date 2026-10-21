@@ -1,5 +1,18 @@
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 import { db } from '@/db';
+import { auth } from '@/lib/auth';
+import { Edit, Forward } from 'lucide-react';
+import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
+
+function getFlagEmoji(countryCode: string): string {
+  const codePoints = countryCode
+    .toUpperCase()
+    .split('')
+    .map((char) => char.codePointAt(0)! + 127397);
+  return String.fromCodePoint(...codePoints);
+}
 
 export default async function Page({
   params,
@@ -14,5 +27,41 @@ export default async function Page({
 
   if (!user) notFound();
 
-  return <span>{user.name}</span>;
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  const isOwner = user.id === session?.user.id;
+
+  return (
+    <main className="p-12">
+      <div className="flex items-center p-8 bg-card rounded-2xl border">
+        <div className="flex flex-1 items-center gap-6">
+          <Avatar size="xl">
+            <AvatarImage src={user.image ?? undefined} />
+            <AvatarFallback>{user.name.at(0)?.toUpperCase()}</AvatarFallback>
+          </Avatar>
+
+          <div className="grid gap-1">
+            <h1 className="font-bold text-3xl">
+              {user.name} {user.countryCode && getFlagEmoji(user.countryCode)}
+            </h1>
+            <p className="text-muted-foreground">
+              {user.username && `@${user.username} •`} joined{' '}
+              {user.createdAt.getFullYear()}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex gap-2">
+          {isOwner && (
+            <Button size="lg" variant="outline">
+              <Edit /> Edit profile
+            </Button>
+          )}
+          <Button size="lg">
+            <Forward /> Share
+          </Button>
+        </div>
+      </div>
+    </main>
+  );
 }

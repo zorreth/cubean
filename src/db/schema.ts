@@ -88,7 +88,7 @@ export const puzzle = pgTable('puzzle', {
   name: text('name').notNull(),
   color: text('color').notNull(),
   scrambleType: scrambleTypeEnum('scramble_type'),
-  userId: text('user_id').references(() => user.id),
+  userId: text('user_id').references(() => user.id, { onDelete: 'cascade' }),
   ...timestamps,
 });
 
@@ -101,7 +101,7 @@ export const solve = pgTable('solve', {
   penalty: penaltyEnum('penalty'),
   userId: text('user_id')
     .notNull()
-    .references(() => user.id),
+    .references(() => user.id, { onDelete: 'cascade' }),
   puzzleId: integer('puzzle_id')
     .notNull()
     .references(() => puzzle.id, { onDelete: 'cascade' }),
