@@ -122,8 +122,22 @@ export const favoritePuzzle = pgTable(
   (table) => [primaryKey({ columns: [table.userId, table.puzzleId] })],
 );
 
+export const profilePuzzle = pgTable(
+  'profile_puzzle',
+  {
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    puzzleId: integer('puzzle_id')
+      .notNull()
+      .references(() => puzzle.id, { onDelete: 'cascade' }),
+    ...timestamps,
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.puzzleId] })],
+);
+
 export const relations = defineRelations(
-  { user, session, account, puzzle, solve, favoritePuzzle },
+  { user, session, account, puzzle, solve, favoritePuzzle, profilePuzzle },
   (r) => ({
     user: {
       sessions: r.many.session(),
@@ -134,6 +148,11 @@ export const relations = defineRelations(
         alias: 'favorites',
         from: r.user.id.through(r.favoritePuzzle.userId),
         to: r.puzzle.id.through(r.favoritePuzzle.puzzleId),
+      }),
+      profilePuzzles: r.many.puzzle({
+        alias: 'profile',
+        from: r.user.id.through(r.profilePuzzle.userId),
+        to: r.puzzle.id.through(r.profilePuzzle.puzzleId),
       }),
     },
     session: {
@@ -155,6 +174,7 @@ export const relations = defineRelations(
         to: r.user.id,
       }),
       favoredUsers: r.many.user({ alias: 'favorites' }),
+      profiles: r.many.user({ alias: 'profile' }),
       solves: r.many.solve(),
     },
     solve: {

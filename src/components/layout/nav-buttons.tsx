@@ -46,8 +46,15 @@ export function NavButtons() {
             <SidebarMenuItem>
               <SidebarMenuButton
                 size="lg"
-                render={<Link href="/profile" />}
-                isActive={pathname === '/profile'}
+                render={
+                  <Link
+                    href={`/profile/${session.user.username || session.user.id}`}
+                  />
+                }
+                isActive={
+                  pathname ===
+                  `/profile/${session.user.username || session.user.id}`
+                }
               >
                 <User />
                 <span>Profile</span>
