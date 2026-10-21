@@ -12,7 +12,7 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@hookform/resolvers": "^6.0.0",
-    "better-auth": "^1.7.11",
+    "better-auth": "^1.7.12",
     "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -20,7 +20,7 @@
     "cubing": "^0.66.1",
     "date-fns": "^4.4.0",
     "drizzle-orm": "^1.0.0-rc.5-ab785fc",
-    "lucide-react": "^1.60.0",
+    "lucide-react": "^1.61.0",
     "next": "16.4.2",
     "pg": "^8.23.1",
     "react": "19.3.1",
