@@ -6,14 +6,7 @@ import { notFound } from 'next/navigation';
 import { ShareButton } from './share-button';
 import { EditProfile } from './edit-profile';
 import { ProfileInputs } from '@/lib/schemas';
-
-function getFlagEmoji(countryCode: string): string {
-  const codePoints = countryCode
-    .toUpperCase()
-    .split('')
-    .map((char) => char.codePointAt(0)! + 127397);
-  return String.fromCodePoint(...codePoints);
-}
+import { getFlagEmoji } from '@/lib/country-code';
 
 export default async function Page({
   params,
@@ -36,6 +29,7 @@ export default async function Page({
     name: user.name,
     username: user.username || '',
     bio: user.bio || '',
+    countryCode: user.countryCode || '',
   };
 
   return (
@@ -47,7 +41,7 @@ export default async function Page({
             <AvatarFallback>{user.name.at(0)?.toUpperCase()}</AvatarFallback>
           </Avatar>
 
-          <div className="grid gap-1">
+          <div>
             <h1 className="font-bold text-3xl">
               {user.name} {user.countryCode && getFlagEmoji(user.countryCode)}
             </h1>

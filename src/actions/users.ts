@@ -26,6 +26,7 @@ export async function updateUser(data: unknown): Promise<UpdateUserResult> {
       .set({
         ...inputs,
         username: inputs.username === '' ? null : inputs.username,
+        countryCode: inputs.countryCode === '' ? null : inputs.countryCode,
       })
       .where(eq(user.id, session.user.id))
       .returning({ id: user.id, username: user.username });

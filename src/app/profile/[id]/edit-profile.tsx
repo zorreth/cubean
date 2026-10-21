@@ -25,8 +25,16 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Edit } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { authClient } from '@/lib/auth-client';
+import {
+  Select,
+  SelectContent,
+  SelectTrigger,
+  SelectValue,
+  SelectItem,
+} from '@/components/ui/select';
+import { countryOptions, getFlagEmoji } from '@/lib/country-code';
 
 export function EditProfile({ profile }: { profile: ProfileInputs }) {
   const [open, setOpen] = useState(false);
@@ -38,6 +46,7 @@ export function EditProfile({ profile }: { profile: ProfileInputs }) {
     handleSubmit,
     register,
     setError,
+    control,
     formState: { errors },
   } = useForm<ProfileInputs>({
     resolver: zodResolver(profileSchema),
@@ -61,6 +70,14 @@ export function EditProfile({ profile }: { profile: ProfileInputs }) {
     }
   });
 
+  const items = [
+    { label: 'No country', value: '' },
+    ...countryOptions.map((country) => ({
+      label: `${getFlagEmoji(country.code)} ${country.name}`,
+      value: country.code,
+    })),
+  ];
+
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger render={<Button size="lg" variant="outline" />}>
@@ -74,8 +91,8 @@ export function EditProfile({ profile }: { profile: ProfileInputs }) {
           </SheetDescription>
         </SheetHeader>
 
-        <form onSubmit={onSubmit} className="px-6 flex flex-col flex-1">
-          <FieldSet>
+        <form onSubmit={onSubmit} className="flex flex-col flex-1">
+          <FieldSet className="px-6">
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="name">Name</FieldLabel>
@@ -87,6 +104,35 @@ export function EditProfile({ profile }: { profile: ProfileInputs }) {
                 />
                 {errors.name && <FieldError errors={[errors.name]} />}
               </Field>
+
+              <Controller
+                control={control}
+                name="countryCode"
+                render={({ field, fieldState }) => (
+                  <Field>
+                    <FieldLabel>Country</FieldLabel>
+                    <Select
+                      items={items}
+                      value={field.value}
+                      onValueChange={field.onChange}
+                    >
+                      <SelectTrigger className="w-full">
+                        <SelectValue placeholder="Select a country" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {items.map((item) => (
+                          <SelectItem key={item.value} value={item.value}>
+                            {item.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    {fieldState.error && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
 
               <Field>
                 <FieldLabel htmlFor="username">Username</FieldLabel>
