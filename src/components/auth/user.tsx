@@ -19,8 +19,8 @@ export function User({ enabledProviders }: UserProps) {
   }
 
   return (
-    <div className="flex items-center justify-between p-2">
-      <div className="flex gap-3 items-center">
+    <div className="flex items-center justify-between gap-2 p-2">
+      <div className="flex gap-3 items-center min-w-0">
         <Avatar>
           <AvatarImage src={session.user.image ?? undefined} />
           <AvatarFallback>
@@ -28,7 +28,7 @@ export function User({ enabledProviders }: UserProps) {
           </AvatarFallback>
         </Avatar>
 
-        <span className="font-semibold">{session.user.name}</span>
+        <span className="font-semibold truncate">{session.user.name}</span>
       </div>
 
       <SignOutButton />
