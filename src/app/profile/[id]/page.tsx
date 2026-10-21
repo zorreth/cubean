@@ -5,6 +5,7 @@ import { auth } from '@/lib/auth';
 import { Edit, Forward } from 'lucide-react';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
+import { ShareButton } from './share-button';
 
 function getFlagEmoji(countryCode: string): string {
   const codePoints = countryCode
@@ -46,7 +47,10 @@ export default async function Page({
             </h1>
             <p className="text-muted-foreground">
               {user.username && `@${user.username} •`} joined{' '}
-              {user.createdAt.getFullYear()}
+              {user.createdAt.toLocaleDateString(undefined, {
+                month: 'short',
+                year: 'numeric',
+              })}
             </p>
           </div>
         </div>
@@ -57,9 +61,7 @@ export default async function Page({
               <Edit /> Edit profile
             </Button>
           )}
-          <Button size="lg">
-            <Forward /> Share
-          </Button>
+          <ShareButton />
         </div>
       </div>
     </main>
