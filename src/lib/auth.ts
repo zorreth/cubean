@@ -38,10 +38,6 @@ export const auth = betterAuth({
         type: 'string',
         required: false,
       },
-      countryCode: {
-        type: 'string',
-        required: false,
-      },
     },
   },
   socialProviders,

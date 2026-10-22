@@ -28,7 +28,6 @@ export const user = pgTable('user', {
   image: text('image'),
   username: text('username').unique(),
   bio: text('bio'),
-  countryCode: text('country_code'),
   ...timestamps,
 });
 
@@ -190,5 +189,6 @@ export const relations = defineRelations(
   }),
 );
 
+export type User = typeof user.$inferSelect;
 export type Puzzle = typeof puzzle.$inferSelect;
 export type Solve = typeof solve.$inferSelect;

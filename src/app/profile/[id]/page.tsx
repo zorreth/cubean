@@ -1,18 +1,33 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { db } from '@/db';
 import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { ShareButton } from './share-button';
 import { EditProfile } from './edit-profile';
 import { ProfileInputs } from '@/lib/schemas';
-import { getFlagEmoji } from '@/lib/country-code';
+import { Metadata } from 'next';
+import { db } from '@/db';
 
-export default async function Page({
-  params,
-}: {
+interface Props {
   params: Promise<{ id: string }>;
-}) {
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+
+  const user = await db.query.user.findFirst({
+    where: { OR: [{ id }, { username: id }] },
+  });
+
+  if (!user) notFound();
+
+  return {
+    title: `${user.name} – Cubean`,
+    description: `${user.name}'s profile on Cubean – speedcubing timer and progress tracker.`,
+  };
+}
+
+export default async function Page({ params }: Props) {
   const { id } = await params;
 
   const user = await db.query.user.findFirst({
@@ -29,7 +44,6 @@ export default async function Page({
     name: user.name,
     username: user.username || '',
     bio: user.bio || '',
-    countryCode: user.countryCode || '',
   };
 
   return (
@@ -42,9 +56,7 @@ export default async function Page({
           </Avatar>
 
           <div>
-            <h1 className="font-bold text-3xl">
-              {user.name} {user.countryCode && getFlagEmoji(user.countryCode)}
-            </h1>
+            <h1 className="font-bold text-3xl">{user.name}</h1>
             <p className="text-muted-foreground mb-2">
               {user.username && `@${user.username} •`} joined{' '}
               {user.createdAt.toLocaleDateString(undefined, {

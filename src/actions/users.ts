@@ -2,7 +2,7 @@
 
 import { eq } from 'drizzle-orm';
 import { db } from '@/db';
-import { user } from '@/db/schema';
+import { user, User } from '@/db/schema';
 import { auth } from '@/lib/auth';
 import { profileSchema } from '@/lib/schemas';
 import { headers } from 'next/headers';
@@ -26,7 +26,6 @@ export async function updateUser(data: unknown): Promise<UpdateUserResult> {
       .set({
         ...inputs,
         username: inputs.username === '' ? null : inputs.username,
-        countryCode: inputs.countryCode === '' ? null : inputs.countryCode,
       })
       .where(eq(user.id, session.user.id))
       .returning({ id: user.id, username: user.username });
