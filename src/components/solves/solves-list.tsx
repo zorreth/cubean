@@ -11,11 +11,7 @@ import { SolveDetails } from './solve-details';
 import { Solve } from '@/db/schema';
 import { useState } from 'react';
 
-interface SolvesListProps {
-  bestTime: number | null;
-}
-
-export function SolvesList({ bestTime }: SolvesListProps) {
+export function SolvesList({ bestTime }: { bestTime: number }) {
   const { solves, removeSolve, updateSolvePenalty } = useSolvesStore();
 
   const [selectedSolve, setSelectedSolve] = useState<Solve | null>(null);
@@ -70,32 +66,33 @@ export function SolvesList({ bestTime }: SolvesListProps) {
                 {solves.length - idx}
               </span>
 
-              <div className="flex gap-2 items-center">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setSelectedSolve(solve)}
-                  className={cn(
-                    'h-auto p-0 font-mono hover:bg-transparent',
-                    adjustedTime === null && 'text-muted-foreground',
-                  )}
-                  aria-label={`Show details for solve ${solves.length - idx}`}
-                >
-                  {adjustedTime === null ? (
-                    <s>DNF</s>
-                  ) : (
-                    <>
-                      {formatSolveTime(adjustedTime)}
-                      {solve.penalty === 'plus_two' && '+'}
-                    </>
-                  )}
-                </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={(e) => {
+                  e.currentTarget.blur();
+                  setSelectedSolve(solve);
+                }}
+                className={cn(
+                  'h-auto p-0 font-mono hover:bg-transparent gap-2',
+                  adjustedTime === null && 'text-muted-foreground',
+                )}
+                aria-label={`Show details for solve ${solves.length - idx}`}
+              >
+                {adjustedTime === null ? (
+                  <s>DNF</s>
+                ) : (
+                  <>
+                    {formatSolveTime(adjustedTime)}
+                    {solve.penalty === 'plus_two' && '+'}
+                  </>
+                )}
 
                 {adjustedTime !== null && bestTime === adjustedTime && (
                   <Badge>PB</Badge>
                 )}
-              </div>
+              </Button>
 
               <div className="flex gap-1.5 items-center ml-auto md:opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
                 <Button
