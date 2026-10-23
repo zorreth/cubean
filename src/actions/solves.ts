@@ -3,7 +3,6 @@
 import { z } from 'zod';
 import { db } from '@/db';
 import { headers } from 'next/headers';
-import { redirect } from 'next/navigation';
 import { auth } from '@/lib/auth';
 import { and, desc, eq } from 'drizzle-orm';
 import { Penalty } from '@/lib/solve';
@@ -74,7 +73,7 @@ export async function getAllSolves() {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session) {
-    redirect('/');
+    throw new Error('Unauthorized');
   }
 
   return db

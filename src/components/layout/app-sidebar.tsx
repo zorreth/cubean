@@ -14,9 +14,12 @@ import { User } from '../auth/user';
 import { PuzzleSelect } from '../puzzles/puzzle-select';
 import { PuzzleDialog } from '../puzzles/puzzle-dialog';
 import { getAvailablePuzzles, getFavoritePuzzleIds } from '@/actions/puzzles';
-import { getEnabledProviders } from '@/lib/auth';
+import { auth, getEnabledProviders } from '@/lib/auth';
+import { headers } from 'next/headers';
 
 export async function AppSidebar() {
+  const session = await auth.api.getSession({ headers: await headers() });
+
   const puzzles = await getAvailablePuzzles();
   const favoritePuzzleIds = await getFavoritePuzzleIds();
 
@@ -51,7 +54,8 @@ export async function AppSidebar() {
               puzzles={puzzles}
               favoritePuzzleIds={favoritePuzzleIds}
             />
-            <PuzzleDialog />
+
+            {session && <PuzzleDialog />}
           </SidebarGroupContent>
         </SidebarGroup>
 
