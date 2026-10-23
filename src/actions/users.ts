@@ -2,7 +2,7 @@
 
 import { eq } from 'drizzle-orm';
 import { db } from '@/db';
-import { user, User } from '@/db/schema';
+import { user } from '@/db/schema';
 import { auth } from '@/lib/auth';
 import { profileSchema } from '@/lib/schemas';
 import { headers } from 'next/headers';

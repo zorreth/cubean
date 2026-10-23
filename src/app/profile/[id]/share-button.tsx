@@ -7,9 +7,9 @@ import { useState } from 'react';
 export function ShareButton() {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
 
-  const onClick = () => {
+  const onClick = async () => {
     try {
-      navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(window.location.href);
       setState('copied');
       setTimeout(() => setState('idle'), 2000);
     } catch (error) {

@@ -7,6 +7,7 @@ import { EditProfile } from './edit-profile';
 import { ProfileInputs } from '@/lib/schemas';
 import { Metadata } from 'next';
 import { db } from '@/db';
+import { ProfileProgress } from './profile-progress';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -16,6 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
 
   const user = await db.query.user.findFirst({
+    columns: { name: true },
     where: { OR: [{ id }, { username: id }] },
   });
 
@@ -32,6 +34,7 @@ export default async function Page({ params }: Props) {
 
   const user = await db.query.user.findFirst({
     where: { OR: [{ id }, { username: id }] },
+    with: { profilePuzzles: true, solves: true },
   });
 
   if (!user) notFound();
@@ -47,7 +50,7 @@ export default async function Page({ params }: Props) {
   };
 
   return (
-    <main className="p-12">
+    <main className="px-6 py-8">
       <div className="flex items-center p-8 bg-card rounded-2xl border">
         <div className="flex flex-1 items-center gap-6">
           <Avatar size="xl">
@@ -73,6 +76,8 @@ export default async function Page({ params }: Props) {
           <ShareButton />
         </div>
       </div>
+
+      <ProfileProgress puzzles={user.profilePuzzles} solves={user.solves} />
     </main>
   );
 }

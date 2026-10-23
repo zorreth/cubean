@@ -2,20 +2,23 @@
 
 import type { Puzzle } from '@/db/schema';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 
 interface PuzzleSelectProps {
   puzzles: Puzzle[];
+  selectedPuzzleId: number | null;
+  onPuzzleChange: (puzzleId: number) => void;
 }
 
-export function PuzzleSelect({ puzzles }: PuzzleSelectProps) {
-  const { selectedPuzzleId, selectPuzzle } = useSelectedPuzzleStore();
-
+export function PuzzleSelect({
+  puzzles,
+  selectedPuzzleId,
+  onPuzzleChange,
+}: PuzzleSelectProps) {
   return (
     <ToggleGroup
-      value={selectedPuzzleId === null ? [] : [String(selectedPuzzleId)]}
+      value={[String(selectedPuzzleId)]}
       onValueChange={(values) => {
-        if (values[0]) selectPuzzle(Number(values[0]));
+        if (values[0]) onPuzzleChange(Number(values[0]));
       }}
       variant="outline"
     >
