@@ -9,7 +9,7 @@ import {
   type ChartConfig,
 } from '@/components/ui/chart';
 import { CartesianGrid, LineChart, XAxis, YAxis, Line } from 'recharts';
-import { Solve } from '@/db/schema';
+import { Puzzle, Solve } from '@/db/schema';
 import {
   Card,
   CardTitle,
@@ -17,7 +17,7 @@ import {
   CardHeader,
   CardContent,
 } from '@/components/ui/card';
-import { getAverageOf } from '@/lib/stats';
+import { getTimes, getBestTime, getAverageOf } from '@/lib/stats';
 import {
   compareSolvesByCreation,
   formatSolveTime,
@@ -49,9 +49,10 @@ const timeRangeItems = [
 
 interface SolvesChartProps {
   solves: Solve[];
+  puzzles: Puzzle[];
 }
 
-export function SolvesChart({ solves }: SolvesChartProps) {
+export function SolvesChart({ solves, puzzles }: SolvesChartProps) {
   const [timeRange, setTimeRange] = useState('all');
   const [selectedSolve, setSelectedSolve] = useState<Solve | null>(null);
 
@@ -82,6 +83,9 @@ export function SolvesChart({ solves }: SolvesChartProps) {
     timeRange === 'all' ? data.length : Number(timeRange.replace('last-', ''));
 
   const visibleData = timeRange === 'all' ? data : data.slice(-rangeSize);
+
+  const times = getTimes(solves);
+  const bestTime = getBestTime(times);
 
   return (
     <>
@@ -192,8 +196,10 @@ export function SolvesChart({ solves }: SolvesChartProps) {
       </Card>
 
       <SolveDetails
-        solve={selectedSolve}
         solves={solves}
+        puzzles={puzzles}
+        solve={selectedSolve}
+        bestTime={bestTime}
         onOpenChange={() => setSelectedSolve(null)}
       />
     </>

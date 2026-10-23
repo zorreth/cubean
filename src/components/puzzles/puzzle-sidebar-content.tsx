@@ -16,12 +16,14 @@ import { formatSolveTime } from '@/lib/solve';
 
 interface PuzzleSidebarContentProps {
   puzzle: Puzzle;
+  puzzles: Puzzle[];
   isFavorite: boolean;
   onClose?: () => void;
 }
 
 export function PuzzleSidebarContent({
   puzzle,
+  puzzles,
   isFavorite,
   onClose,
 }: PuzzleSidebarContentProps) {
@@ -72,7 +74,7 @@ export function PuzzleSidebarContent({
 
       <Separator />
 
-      <SolvesList bestTime={bestTime} />
+      <SolvesList bestTime={bestTime} puzzles={puzzles} />
 
       <div className="flex items-center justify-between border-t px-4 h-12">
         <span className="text-xs text-muted-foreground">
