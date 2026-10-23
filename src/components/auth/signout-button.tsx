@@ -47,6 +47,7 @@ export function SignOutButton() {
                 variant="destructive"
                 onClick={async () => {
                   await authClient.signOut();
+                  router.refresh();
                   router.push('/');
                 }}
               />
