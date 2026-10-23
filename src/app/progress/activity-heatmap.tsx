@@ -61,7 +61,7 @@ export function ActivityHeatmap({ solves }: ActivityHeatmapProps) {
       </CardHeader>
 
       <CardContent>
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider delay={0}>
           <CalendarHeatmap data={data} weekStart={1} blockSize={14}>
             <CalendarHeatmapBody hideYearLabels>
               {({ activity, dayIndex, weekIndex }) => {

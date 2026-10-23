@@ -8,10 +8,15 @@ import { formatSolveTime, getPenaltyAdjustedTime, Penalty } from '@/lib/solve';
 import { Trash } from 'lucide-react';
 import { useSolvesStore } from '@/store/solves';
 import { SolveDetails } from './solve-details';
-import { Solve } from '@/db/schema';
+import { Puzzle, Solve } from '@/db/schema';
 import { useState } from 'react';
 
-export function SolvesList({ bestTime }: { bestTime: number }) {
+interface SolvesListProps {
+  puzzles: Puzzle[];
+  bestTime: number | null;
+}
+
+export function SolvesList({ puzzles, bestTime }: SolvesListProps) {
   const { solves, removeSolve, updateSolvePenalty } = useSolvesStore();
 
   const [selectedSolve, setSelectedSolve] = useState<Solve | null>(null);
@@ -154,8 +159,10 @@ export function SolvesList({ bestTime }: { bestTime: number }) {
       </ul>
 
       <SolveDetails
-        solve={selectedSolve}
         solves={solves}
+        puzzles={puzzles}
+        solve={selectedSolve}
+        bestTime={bestTime}
         onOpenChange={() => setSelectedSolve(null)}
       />
     </>
