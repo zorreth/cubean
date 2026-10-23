@@ -83,13 +83,11 @@ export function SolveDetails({
             </span>
 
             <div className="flex flex-col gap-2 items-center justify-center text-base">
-              <div className="flex gap-2 items-center">
-                {isBestTime && (
-                  <Badge>
-                    <PartyPopper /> Personal Best
-                  </Badge>
-                )}
-              </div>
+              {isBestTime && (
+                <Badge>
+                  <PartyPopper /> Personal Best
+                </Badge>
+              )}
 
               <span>
                 {puzzle && <span>{puzzle.name}</span>} &bull;{' '}
