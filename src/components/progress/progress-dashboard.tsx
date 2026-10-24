@@ -1,12 +1,12 @@
 'use client';
 
 import { PuzzleSelect } from './puzzle-select';
-import { Separator } from '@/components/ui/separator';
 import { StatsCards } from './stats-cards';
 import { SolvesChart } from './solves-chart';
 import type { Puzzle, Solve } from '@/db/schema';
 import { TimeDistributionChart } from './time-distribution-chart';
 import { ActivityHeatmap } from './activity-heatmap';
+import { SolvesPerPuzzleChart } from './solves-per-puzzle-chart';
 import { useState } from 'react';
 import {
   Select,
@@ -17,12 +17,13 @@ import {
   SelectItem,
 } from '@/components/ui/select';
 import { compareSolvesByCreation } from '@/lib/solve';
+import { AllPuzzleSolvesChart } from './all-puzzle-solves-chart';
 
 interface ProgressDashboardProps {
   puzzles: Puzzle[];
   solves: Solve[];
   selectedPuzzleId: number | null;
-  onPuzzleChange: (puzzleId: number) => void;
+  onPuzzleChange: (puzzleId: number | null) => void;
 }
 
 const timeRangeItems = [
@@ -42,8 +43,16 @@ export function ProgressDashboard({
 }: ProgressDashboardProps) {
   const [timeRange, setTimeRange] = useState<TimeRange>('all');
 
+  const activePuzzleId = puzzles.some(
+    (puzzle) => puzzle.id === selectedPuzzleId,
+  )
+    ? selectedPuzzleId
+    : null;
+
   const selectedSolves = solves
-    .filter((solve) => solve.puzzleId === selectedPuzzleId)
+    .filter(
+      (solve) => activePuzzleId === null || solve.puzzleId === activePuzzleId,
+    )
     .sort(compareSolvesByCreation);
 
   const rangeSize =
@@ -51,8 +60,7 @@ export function ProgressDashboard({
       ? selectedSolves.length
       : Number(timeRange.replace('last-', ''));
 
-  const visibleSolves =
-    timeRange === 'all' ? selectedSolves : selectedSolves.slice(0, rangeSize);
+  const visibleSolves = selectedSolves.slice(-rangeSize);
 
   return (
     <div className="flex flex-col gap-4">
@@ -83,13 +91,37 @@ export function ProgressDashboard({
         </Select>
       </div>
 
-      <StatsCards solves={visibleSolves} />
-      <SolvesChart solves={visibleSolves} puzzles={puzzles} />
+      {activePuzzleId === null ? (
+        <>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <SolvesPerPuzzleChart solves={visibleSolves} puzzles={puzzles} />
+            <ActivityHeatmap solves={solves} />
+          </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <TimeDistributionChart solves={visibleSolves} />
-        <ActivityHeatmap solves={visibleSolves} />
-      </div>
+          <AllPuzzleSolvesChart
+            solves={solves}
+            puzzles={puzzles}
+            sliceEnd={rangeSize}
+          />
+        </>
+      ) : (
+        <>
+          <StatsCards solves={visibleSolves} />
+          <SolvesChart
+            solves={selectedSolves}
+            puzzles={puzzles}
+            sliceEnd={rangeSize}
+          />
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <TimeDistributionChart
+              solves={selectedSolves}
+              sliceEnd={rangeSize}
+            />
+            <ActivityHeatmap solves={selectedSolves} />
+          </div>
+        </>
+      )}
     </div>
   );
 }

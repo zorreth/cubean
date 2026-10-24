@@ -1,7 +1,7 @@
 'use client';
 
+import { useState } from 'react';
 import { Puzzle, Solve } from '@/db/schema';
-import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { ProgressDashboard } from '@/components/progress/progress-dashboard';
 
 export function MyProgress({
@@ -11,14 +11,16 @@ export function MyProgress({
   puzzles: Puzzle[];
   solves: Solve[];
 }) {
-  const { selectedPuzzleId, selectPuzzle } = useSelectedPuzzleStore();
+  const [selectedPuzzleId, setSelectedPuzzleId] = useState<number | null>(
+    puzzles[0]?.id ?? null,
+  );
 
   return (
     <ProgressDashboard
       puzzles={puzzles}
       solves={solves}
       selectedPuzzleId={selectedPuzzleId}
-      onPuzzleChange={selectPuzzle}
+      onPuzzleChange={setSelectedPuzzleId}
     />
   );
 }

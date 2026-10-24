@@ -35,9 +35,14 @@ const chartConfig = {
 interface SolvesChartProps {
   solves: Solve[];
   puzzles: Puzzle[];
+  sliceEnd?: number;
 }
 
-export function SolvesChart({ solves, puzzles }: SolvesChartProps) {
+export function SolvesChart({
+  solves,
+  puzzles,
+  sliceEnd = 0,
+}: SolvesChartProps) {
   const [selectedSolve, setSelectedSolve] = useState<Solve | null>(null);
 
   const sortedSolves = [...solves].sort(compareSolvesByCreation);
@@ -54,14 +59,16 @@ export function SolvesChart({ solves, puzzles }: SolvesChartProps) {
     return average === null ? null : average;
   };
 
-  const data = sortedSolves.map((solve, index) => ({
-    solve,
-    solveNumber: index + 1,
-    date: solve.createdAt.getTime(),
-    single: getPenaltyAdjustedTime(solve),
-    ao12: rollingAverage(12, index),
-    ao100: rollingAverage(100, index),
-  }));
+  const data = sortedSolves
+    .map((solve, index) => ({
+      solve,
+      solveNumber: index + 1,
+      date: solve.createdAt.getTime(),
+      single: getPenaltyAdjustedTime(solve),
+      ao12: rollingAverage(12, index),
+      ao100: rollingAverage(100, index),
+    }))
+    .slice(-sliceEnd);
 
   const times = getTimes(solves);
   const bestTime = getBestTime(times);

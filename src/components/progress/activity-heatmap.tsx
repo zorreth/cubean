@@ -52,7 +52,7 @@ export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
   return (
     <Card className="md:col-span-2">
       <CardHeader>
-        <CardTitle>Daily solve activity</CardTitle>
+        <CardTitle>Daily solve activity (across all solves)</CardTitle>
         <CardDescription>
           Each square show how many solves were completed that day.
         </CardDescription>
