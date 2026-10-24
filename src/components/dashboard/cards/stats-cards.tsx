@@ -1,6 +1,5 @@
 'use client';
 
-import { cn } from '@/lib/utils';
 import type { Solve } from '@/db/schema';
 import { formatSolveTime, formatTotalTime } from '@/lib/solve';
 import {
@@ -10,6 +9,7 @@ import {
   getMeanTime,
   getTimes,
 } from '@/lib/stats';
+import { DashboardCard, DashboardCards } from './dashboard-cards';
 
 interface StatsCardsProps {
   solves: Solve[];
@@ -29,60 +29,40 @@ export function StatsCards({ solves }: StatsCardsProps) {
   const totalTimeMs = solves.reduce((total, solve) => total + solve.time, 0);
   const totalTime = formatTotalTime(totalTimeMs);
 
-  const cards = [
+  const cards: DashboardCard[] = [
     {
       label: 'BEST SINGLE',
       value: best ? formatSolveTime(best) : '—',
-      isBig: true,
+      valueSize: 'lg',
+      valueFont: 'mono',
     },
     {
       label: 'BEST AO5',
       value: bestAo5 ? formatSolveTime(bestAo5) : '—',
+      valueFont: 'mono',
     },
     {
       label: 'BEST AO12',
       value: bestAo12 ? formatSolveTime(bestAo12) : '—',
+      valueFont: 'mono',
     },
     {
       label: 'MEAN',
       value: mean ? formatSolveTime(mean) : '—',
+      valueFont: 'mono',
     },
     {
       label: 'CURRENT AO100',
       value: ao100 ? formatSolveTime(ao100) : '—',
+      valueFont: 'mono',
     },
     {
       label: 'TOTAL SOLVES',
-      value: solves.length,
+      value: String(solves.length),
+      valueFont: 'mono',
       subvalue: `${dnfs} DNF • ${totalTime} total`,
     },
   ];
 
-  return (
-    <div className="flex gap-4 overflow-x-auto scrollbar-none">
-      {cards.map((card) => (
-        <div
-          key={card.label}
-          className="flex flex-1 flex-col gap-1 p-4 rounded-lg min-w-36 border bg-card"
-        >
-          <span className="font-bold text-xs tracking-widest text-muted-foreground">
-            {card.label}
-          </span>
-          <span
-            className={cn(
-              'text-2xl font-mono font-bold',
-              card.isBig ? 'text-3xl text-accent-foreground' : 'text-xl',
-            )}
-          >
-            {card.value}
-          </span>
-          {card.subvalue && (
-            <span className="text-xs text-muted-foreground">
-              {card.subvalue}
-            </span>
-          )}
-        </div>
-      ))}
-    </div>
-  );
+  return <DashboardCards cards={cards} />;
 }

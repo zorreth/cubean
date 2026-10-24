@@ -1,12 +1,12 @@
 'use client';
 
 import { PuzzleSelect } from './puzzle-select';
-import { StatsCards } from './stats-cards';
-import { SolvesChart } from './solves-chart';
+import { StatsCards } from './cards/stats-cards';
+import { SolvesChart } from './charts/solves-chart';
 import type { Puzzle, Solve } from '@/db/schema';
-import { TimeDistributionChart } from './time-distribution-chart';
+import { TimeDistributionChart } from './charts/time-distribution-chart';
 import { ActivityHeatmap } from './activity-heatmap';
-import { SolvesPerPuzzleChart } from './solves-per-puzzle-chart';
+import { SolvesPerPuzzleChart } from './charts/solves-per-puzzle-chart';
 import { useState } from 'react';
 import {
   Select,
@@ -17,7 +17,8 @@ import {
   SelectItem,
 } from '@/components/ui/select';
 import { compareSolvesByCreation } from '@/lib/solve';
-import { AllPuzzleSolvesChart } from './all-puzzle-solves-chart';
+import { AllPuzzleSolvesChart } from './charts/all-puzzle-solves-chart';
+import { PuzzlesCards } from './cards/puzzles-cards';
 
 interface DashboardProps {
   puzzles: Puzzle[];
@@ -93,6 +94,8 @@ export function Dashboard({
 
       {activePuzzleId === null ? (
         <>
+          <PuzzlesCards puzzles={puzzles} solves={visibleSolves} />
+
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <SolvesPerPuzzleChart solves={visibleSolves} puzzles={puzzles} />
             <ActivityHeatmap solves={solves} />

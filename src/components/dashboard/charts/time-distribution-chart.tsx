@@ -53,7 +53,7 @@ export function TimeDistributionChart({ solves }: { solves: Solve[] }) {
       <CardHeader>
         <CardTitle>Solve time distribution</CardTitle>
         <CardDescription>
-          Number of solves in each 5-second range
+          Number of solves in each 5-second range.
         </CardDescription>
       </CardHeader>
 
