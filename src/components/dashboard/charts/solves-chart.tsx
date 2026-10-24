@@ -138,21 +138,21 @@ export function SolvesChart({
                 type="monotone"
                 stroke="var(--color-single)"
                 strokeWidth={2}
-                dot={true}
+                dot={{ r: 2 }}
               />
               <Line
                 dataKey="ao12"
                 type="monotone"
                 stroke="var(--color-ao12)"
                 strokeWidth={3}
-                dot={true}
+                dot={{ r: 3 }}
               />
               <Line
                 dataKey="ao100"
                 type="monotone"
                 stroke="var(--color-ao100)"
                 strokeWidth={4}
-                dot={true}
+                dot={{ r: 4 }}
               />
               <ChartLegend content={<ChartLegendContent />} />
             </LineChart>

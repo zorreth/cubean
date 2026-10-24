@@ -133,6 +133,7 @@ export function AllPuzzleSolvesChart({
                 type="monotone"
                 stroke={`var(--color-puzzle-${puzzle.id})`}
                 strokeWidth={2}
+                dot={{ r: 2 }}
               />
             ))}
             <ChartLegend content={<ChartLegendContent />} />
