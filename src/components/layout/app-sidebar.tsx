@@ -3,26 +3,14 @@ import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
 } from '../ui/sidebar';
 import Link from 'next/link';
 import { NavButtons } from './nav-buttons';
 import { User } from '../auth/user';
-import { PuzzleSelect } from '../puzzles/puzzle-select';
-import { PuzzleDialog } from '../puzzles/puzzle-dialog';
-import { getAvailablePuzzles, getFavoritePuzzleIds } from '@/actions/puzzles';
-import { auth, getEnabledProviders } from '@/lib/auth';
-import { headers } from 'next/headers';
+import { getEnabledProviders } from '@/lib/auth';
 
 export async function AppSidebar() {
-  const session = await auth.api.getSession({ headers: await headers() });
-
-  const puzzles = await getAvailablePuzzles();
-  const favoritePuzzleIds = await getFavoritePuzzleIds();
-
   const enabledProviders = getEnabledProviders();
 
   return (
@@ -44,21 +32,6 @@ export async function AppSidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel className="tracking-widest font-bold">
-            PUZZLE
-          </SidebarGroupLabel>
-
-          <SidebarGroupContent className="flex flex-col gap-2">
-            <PuzzleSelect
-              puzzles={puzzles}
-              favoritePuzzleIds={favoritePuzzleIds}
-            />
-
-            {session && <PuzzleDialog />}
-          </SidebarGroupContent>
-        </SidebarGroup>
-
         <NavButtons />
       </SidebarContent>
 

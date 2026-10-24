@@ -13,7 +13,7 @@ import { Button } from '../ui/button';
 import { PuzzleForm } from './puzzle-form';
 import { useState } from 'react';
 
-export function PuzzleDialog() {
+export function AddPuzzleButton() {
   const [open, setOpen] = useState(false);
 
   return (

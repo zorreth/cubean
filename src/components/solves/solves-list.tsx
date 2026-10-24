@@ -58,7 +58,7 @@ export function SolvesList({ puzzles, bestTime }: SolvesListProps) {
 
   return (
     <>
-      <ul className="flex-1 p-2 overflow-y-auto min-h-0">
+      <ul className="flex-1 p-2 overflow-y-auto min-h-0 focus:outline">
         {solves.map((solve, idx) => {
           const adjustedTime = getPenaltyAdjustedTime(solve);
 
@@ -143,7 +143,7 @@ export function SolvesList({ puzzles, bestTime }: SolvesListProps) {
                 <Button
                   variant="ghost"
                   size="icon-sm"
-                  className="text-muted-foreground hover:bg-sidebar! text-xs"
+                  className="text-muted-foreground hover:bg-sidebar!"
                   onClick={(e) => {
                     e.currentTarget.blur();
                     onDelete(solve.id);
