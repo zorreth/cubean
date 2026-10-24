@@ -19,7 +19,7 @@ import {
 import { compareSolvesByCreation } from '@/lib/solve';
 import { AllPuzzleSolvesChart } from './all-puzzle-solves-chart';
 
-interface ProgressDashboardProps {
+interface DashboardProps {
   puzzles: Puzzle[];
   solves: Solve[];
   selectedPuzzleId: number | null;
@@ -35,12 +35,12 @@ const timeRangeItems = [
 
 type TimeRange = (typeof timeRangeItems)[number]['value'];
 
-export function ProgressDashboard({
+export function Dashboard({
   puzzles,
   solves,
   selectedPuzzleId,
   onPuzzleChange,
-}: ProgressDashboardProps) {
+}: DashboardProps) {
   const [timeRange, setTimeRange] = useState<TimeRange>('all');
 
   const activePuzzleId = puzzles.some(

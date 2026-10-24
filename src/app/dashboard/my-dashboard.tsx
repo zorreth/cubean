@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { Puzzle, Solve } from '@/db/schema';
-import { ProgressDashboard } from '@/components/progress/progress-dashboard';
+import { Dashboard } from '@/components/dashboard/dashboard';
 
-export function MyProgress({
+export function MyDashboard({
   puzzles,
   solves,
 }: {
@@ -16,7 +16,7 @@ export function MyProgress({
   );
 
   return (
-    <ProgressDashboard
+    <Dashboard
       puzzles={puzzles}
       solves={solves}
       selectedPuzzleId={selectedPuzzleId}
