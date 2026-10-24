@@ -28,16 +28,10 @@ const chartConfig = {
 
 const BUCKET_SECONDS = 5;
 
-export function TimeDistributionChart({
-  solves,
-  sliceEnd = 0,
-}: {
-  solves: Solve[];
-  sliceEnd?: number;
-}) {
+export function TimeDistributionChart({ solves }: { solves: Solve[] }) {
   const counts = new Map<number, number>();
 
-  for (const solve of solves.slice(-sliceEnd)) {
+  for (const solve of solves) {
     const time = getPenaltyAdjustedTime(solve);
     if (time === null) continue;
 

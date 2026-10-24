@@ -114,10 +114,7 @@ export function ProgressDashboard({
           />
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <TimeDistributionChart
-              solves={selectedSolves}
-              sliceEnd={rangeSize}
-            />
+            <TimeDistributionChart solves={visibleSolves} />
             <ActivityHeatmap solves={selectedSolves} />
           </div>
         </>
