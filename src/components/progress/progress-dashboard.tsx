@@ -56,7 +56,7 @@ export function ProgressDashboard({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex">
+      <div className="sticky top-0 -mx-6 flex gap-2 border-b bg-background/80 px-6 py-3 backdrop-blur">
         <PuzzleSelect
           puzzles={puzzles}
           selectedPuzzleId={selectedPuzzleId}
@@ -82,8 +82,6 @@ export function ProgressDashboard({
           </SelectContent>
         </Select>
       </div>
-
-      <Separator />
 
       <StatsCards solves={visibleSolves} />
       <SolvesChart solves={visibleSolves} puzzles={puzzles} />
