@@ -28,11 +28,7 @@ const chartConfig = {
 
 const BUCKET_SECONDS = 5;
 
-interface TimeDistributionChartProps {
-  solves: Solve[];
-}
-
-export function TimeDistributionChart({ solves }: TimeDistributionChartProps) {
+export function TimeDistributionChart({ solves }: { solves: Solve[] }) {
   const counts = new Map<number, number>();
 
   for (const solve of solves) {

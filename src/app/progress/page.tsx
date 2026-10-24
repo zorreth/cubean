@@ -2,7 +2,6 @@ import { Metadata } from 'next';
 import { getAvailablePuzzles } from '@/actions/puzzles';
 import { getAllSolves } from '@/actions/solves';
 import { MyProgress } from './my-progress';
-import { ProgressDashboard } from './progress-dashboard';
 import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';

@@ -21,6 +21,7 @@ export function PuzzleSelect({
         if (values[0]) onPuzzleChange(Number(values[0]));
       }}
       variant="outline"
+      className="flex-1"
     >
       {puzzles.map((puzzle) => (
         <ToggleGroupItem
