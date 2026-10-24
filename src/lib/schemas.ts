@@ -20,6 +20,7 @@ export const profileSchema = z.object({
     )
     .or(z.literal('')),
   bio: z.string().max(500, 'Bio is too long'),
+  puzzles: z.array(z.string()),
 });
 
 export type ProfileInputs = z.infer<typeof profileSchema>;

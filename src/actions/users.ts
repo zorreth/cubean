@@ -1,8 +1,8 @@
 'use server';
 
-import { eq } from 'drizzle-orm';
+import { and, eq, inArray, isNull, or } from 'drizzle-orm';
 import { db } from '@/db';
-import { user } from '@/db/schema';
+import { profilePuzzle, puzzle, user } from '@/db/schema';
 import { auth } from '@/lib/auth';
 import { profileSchema } from '@/lib/schemas';
 import { headers } from 'next/headers';
@@ -19,22 +19,65 @@ export async function updateUser(data: unknown): Promise<UpdateUserResult> {
   }
 
   const inputs = profileSchema.parse(data);
+  const puzzleIds = inputs.puzzles.map(Number);
+
+  if (puzzleIds.some((id) => !Number.isSafeInteger(id) || id <= 0)) {
+    throw new Error('Invalid puzzle selection');
+  }
+
+  const availablePuzzles = puzzleIds.length
+    ? await db
+        .select({ id: puzzle.id })
+        .from(puzzle)
+        .where(
+          and(
+            inArray(puzzle.id, puzzleIds),
+            or(isNull(puzzle.userId), eq(puzzle.userId, session.user.id)),
+          ),
+        )
+    : [];
+
+  if (availablePuzzles.length !== puzzleIds.length) {
+    throw new Error('One or more selected puzzles are unavailable');
+  }
 
   try {
-    const [createdUser] = await db
-      .update(user)
-      .set({
-        ...inputs,
-        username: inputs.username === '' ? null : inputs.username,
-      })
-      .where(eq(user.id, session.user.id))
-      .returning({ id: user.id, username: user.username });
+    const updatedUser = await db.transaction(async (tx) => {
+      const [updatedUser] = await tx
+        .update(user)
+        .set({
+          name: inputs.name,
+          username: inputs.username === '' ? null : inputs.username,
+          bio: inputs.bio,
+        })
+        .where(eq(user.id, session.user.id))
+        .returning({ id: user.id, username: user.username });
 
-    return { ok: true, user: createdUser };
+      await tx
+        .delete(profilePuzzle)
+        .where(eq(profilePuzzle.userId, session.user.id));
+
+      if (puzzleIds.length) {
+        await tx.insert(profilePuzzle).values(
+          puzzleIds.map((puzzleId) => ({
+            userId: session.user.id,
+            puzzleId,
+          })),
+        );
+      }
+
+      return updatedUser;
+    });
+
+    if (!updatedUser) {
+      throw new Error('Failed to update user');
+    }
+
+    return { ok: true, user: updatedUser };
   } catch (error) {
-    const dbError = error as { cause: { code?: string } };
+    const dbError = error as { cause?: { code?: string }; code?: string };
 
-    if (dbError.cause.code === '23505') {
+    if (dbError.cause?.code === '23505' || dbError.code === '23505') {
       return {
         ok: false,
         field: 'username',

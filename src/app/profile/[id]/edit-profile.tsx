@@ -26,19 +26,44 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Edit } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { authClient } from '@/lib/auth-client';
+import { Puzzle } from '@/db/schema';
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxValue,
+  useComboboxAnchor,
+} from '@/components/ui/combobox';
 
-export function EditProfile({ profile }: { profile: ProfileInputs }) {
+export function EditProfile({
+  profile,
+  puzzles,
+}: {
+  profile: ProfileInputs;
+  puzzles: Puzzle[];
+}) {
   const [open, setOpen] = useState(false);
   const { refetch } = authClient.useSession();
 
   const router = useRouter();
+  const puzzleNames = new Map(
+    puzzles.map((puzzle) => [String(puzzle.id), puzzle.name]),
+  );
+
+  const anchor = useComboboxAnchor();
 
   const {
     handleSubmit,
     register,
     setError,
+    control,
     formState: { errors },
   } = useForm<ProfileInputs>({
     resolver: zodResolver(profileSchema),
@@ -56,6 +81,7 @@ export function EditProfile({ profile }: { profile: ProfileInputs }) {
 
       setOpen(false);
       router.replace(`/profile/${result.user.username || result.user.id}`);
+      router.refresh();
       refetch();
     } catch (error) {
       console.error(error);
@@ -113,6 +139,50 @@ export function EditProfile({ profile }: { profile: ProfileInputs }) {
                 />
                 {errors.bio && <FieldError errors={[errors.bio]} />}
               </Field>
+
+              <Controller
+                name="puzzles"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <Field>
+                    <FieldLabel>Puzzle Stats</FieldLabel>
+                    <Combobox
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      items={puzzles}
+                      multiple
+                    >
+                      <ComboboxChips ref={anchor}>
+                        <ComboboxValue>
+                          {(values) => (
+                            <>
+                              {values.map((value: string) => (
+                                <ComboboxChip key={value}>
+                                  {puzzleNames.get(value) ?? value}
+                                </ComboboxChip>
+                              ))}
+                              <ComboboxChipsInput />
+                            </>
+                          )}
+                        </ComboboxValue>
+                      </ComboboxChips>
+                      <ComboboxContent anchor={anchor}>
+                        <ComboboxEmpty>No puzzles found.</ComboboxEmpty>
+                        <ComboboxList>
+                          {(item: Puzzle) => (
+                            <ComboboxItem key={item.id} value={String(item.id)}>
+                              {item.name}
+                            </ComboboxItem>
+                          )}
+                        </ComboboxList>
+                      </ComboboxContent>
+                    </Combobox>
+                    {fieldState.error && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
             </FieldGroup>
           </FieldSet>
 

@@ -15,6 +15,16 @@ export function ProfileProgress({
     puzzles[0]?.id ?? null,
   );
 
+  const activePuzzleId = puzzles.some(
+    (puzzle) => puzzle.id === selectedPuzzleId,
+  )
+    ? selectedPuzzleId
+    : (puzzles[0]?.id ?? null);
+
+  if (activePuzzleId === null) {
+    return <span>No puzzle selected</span>;
+  }
+
   return (
     <ProgressDashboard
       puzzles={puzzles}

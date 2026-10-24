@@ -8,6 +8,7 @@ import { ProfileInputs } from '@/lib/schemas';
 import { Metadata } from 'next';
 import { db } from '@/db';
 import { ProfileProgress } from './profile-progress';
+import { getAvailablePuzzles } from '@/actions/puzzles';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -43,15 +44,18 @@ export default async function Page({ params }: Props) {
 
   const isOwner = user.id === session?.user.id;
 
+  const puzzles = isOwner ? await getAvailablePuzzles() : [];
+
   const profile: ProfileInputs = {
     name: user.name,
     username: user.username || '',
     bio: user.bio || '',
+    puzzles: user.profilePuzzles.map((puzzle) => String(puzzle.id)),
   };
 
   return (
     <main className="px-6 py-8">
-      <div className="flex items-center p-8 bg-card rounded-2xl border">
+      <div className="flex items-center p-8 bg-card rounded-2xl border mb-4">
         <div className="flex flex-1 items-center gap-6">
           <Avatar size="xl">
             <AvatarImage src={user.image ?? undefined} />
@@ -72,12 +76,16 @@ export default async function Page({ params }: Props) {
         </div>
 
         <div className="flex gap-2">
-          {isOwner && <EditProfile profile={profile} />}
+          {isOwner && <EditProfile profile={profile} puzzles={puzzles} />}
           <ShareButton />
         </div>
       </div>
 
-      <ProfileProgress puzzles={user.profilePuzzles} solves={user.solves} />
+      <ProfileProgress
+        key={user.profilePuzzles.map((puzzle) => puzzle.id).join(',')}
+        puzzles={user.profilePuzzles}
+        solves={user.solves}
+      />
     </main>
   );
 }
