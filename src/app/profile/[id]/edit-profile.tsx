@@ -171,6 +171,10 @@ export function EditProfile({
                         <ComboboxList>
                           {(item: Puzzle) => (
                             <ComboboxItem key={item.id} value={String(item.id)}>
+                              <div
+                                className="size-2 rounded-xs"
+                                style={{ backgroundColor: item.color }}
+                              ></div>
                               {item.name}
                             </ComboboxItem>
                           )}

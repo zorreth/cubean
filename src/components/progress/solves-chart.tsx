@@ -94,7 +94,7 @@ export function SolvesChart({ solves, puzzles }: SolvesChartProps) {
           <div className="grid gap-0.5 flex-1">
             <CardTitle>Solve times over time</CardTitle>
             <CardDescription>
-              Single solve times and rolling Ao12 and Ao100 averages. Click a
+              Single solve times with rolling Ao12 and Ao100 averages. Click a
               point to view that solve.
             </CardDescription>
           </div>

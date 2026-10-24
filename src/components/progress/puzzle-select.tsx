@@ -26,8 +26,12 @@ export function PuzzleSelect({
         <ToggleGroupItem
           key={puzzle.id}
           value={String(puzzle.id)}
-          className="max-w-48 min-w-0 overflow-hidden"
+          className="gap-2 max-w-48 min-w-0 overflow-hidden"
         >
+          <div
+            className="size-2 rounded-xs"
+            style={{ backgroundColor: puzzle.color }}
+          ></div>
           <span className="truncate" title={puzzle.name}>
             {puzzle.name}
           </span>
