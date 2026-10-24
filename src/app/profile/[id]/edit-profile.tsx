@@ -145,7 +145,7 @@ export function EditProfile({
                 control={control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Puzzle Stats</FieldLabel>
+                    <FieldLabel>Puzzles</FieldLabel>
                     <Combobox
                       value={field.value}
                       onValueChange={field.onChange}
@@ -177,6 +177,9 @@ export function EditProfile({
                         </ComboboxList>
                       </ComboboxContent>
                     </Combobox>
+                    <FieldDescription>
+                      Select puzzles that will be displayed on your profile.
+                    </FieldDescription>
                     {fieldState.error && (
                       <FieldError errors={[fieldState.error]} />
                     )}

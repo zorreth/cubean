@@ -4,13 +4,19 @@ import { useState } from 'react';
 import { Puzzle, Solve } from '@/db/schema';
 import { ProgressDashboard } from '@/components/progress/progress-dashboard';
 
+interface ProfileProgressProps {
+  puzzles: Puzzle[];
+  solves: Solve[];
+  username: string;
+  isOwnProfile: boolean;
+}
+
 export function ProfileProgress({
   puzzles,
   solves,
-}: {
-  puzzles: Puzzle[];
-  solves: Solve[];
-}) {
+  username,
+  isOwnProfile,
+}: ProfileProgressProps) {
   const [selectedPuzzleId, setSelectedPuzzleId] = useState<number | null>(
     puzzles[0]?.id ?? null,
   );
@@ -22,7 +28,16 @@ export function ProfileProgress({
     : (puzzles[0]?.id ?? null);
 
   if (activePuzzleId === null) {
-    return <span>No puzzle selected</span>;
+    return (
+      <div className="grid gap-2 text-center py-4">
+        <strong className="text-xl">{username} has no public puzzles</strong>
+        {isOwnProfile && (
+          <p className="text-sm text-muted-foreground">
+            Click &quot;Edit profile&quot; to add them to your profile.
+          </p>
+        )}
+      </div>
+    );
   }
 
   return (

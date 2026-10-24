@@ -130,6 +130,7 @@ export const profilePuzzle = pgTable(
     puzzleId: integer('puzzle_id')
       .notNull()
       .references(() => puzzle.id, { onDelete: 'cascade' }),
+    position: integer('position').notNull().default(0),
     ...timestamps,
   },
   (table) => [primaryKey({ columns: [table.userId, table.puzzleId] })],

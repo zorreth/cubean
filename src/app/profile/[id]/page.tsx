@@ -9,6 +9,8 @@ import { Metadata } from 'next';
 import { db } from '@/db';
 import { ProfileProgress } from './profile-progress';
 import { getAvailablePuzzles } from '@/actions/puzzles';
+import { puzzle, profilePuzzle } from '@/db/schema';
+import { eq, asc } from 'drizzle-orm';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -34,11 +36,21 @@ export default async function Page({ params }: Props) {
   const { id } = await params;
 
   const user = await db.query.user.findFirst({
-    where: { OR: [{ id }, { username: id }] },
-    with: { profilePuzzles: true, solves: true },
+    where: {
+      OR: [{ id }, { username: id }],
+    },
+    with: { solves: true },
   });
 
   if (!user) notFound();
+
+  const profilePuzzles = await db
+    .select({ puzzle })
+    .from(profilePuzzle)
+    .innerJoin(puzzle, eq(profilePuzzle.puzzleId, puzzle.id))
+    .where(eq(profilePuzzle.userId, user.id))
+    .orderBy(asc(profilePuzzle.position))
+    .then((puzzles) => puzzles.map(({ puzzle }) => puzzle));
 
   const session = await auth.api.getSession({ headers: await headers() });
 
@@ -50,7 +62,7 @@ export default async function Page({ params }: Props) {
     name: user.name,
     username: user.username || '',
     bio: user.bio || '',
-    puzzles: user.profilePuzzles.map((puzzle) => String(puzzle.id)),
+    puzzles: profilePuzzles.map((puzzle) => String(puzzle.id)),
   };
 
   return (
@@ -82,9 +94,11 @@ export default async function Page({ params }: Props) {
       </div>
 
       <ProfileProgress
-        key={user.profilePuzzles.map((puzzle) => puzzle.id).join(',')}
-        puzzles={user.profilePuzzles}
+        key={profilePuzzles.map((puzzle) => puzzle.id).join(',')}
+        puzzles={profilePuzzles}
         solves={user.solves}
+        username={user.name}
+        isOwnProfile={isOwner}
       />
     </main>
   );

@@ -55,8 +55,10 @@ export function TimeDistributionChart({ solves }: TimeDistributionChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Time distribution</CardTitle>
-        <CardDescription>Where your solves land</CardDescription>
+        <CardTitle>Solve time distribution</CardTitle>
+        <CardDescription>
+          Number of solves in each 5-second range
+        </CardDescription>
       </CardHeader>
 
       <CardContent>

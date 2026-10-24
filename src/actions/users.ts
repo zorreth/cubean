@@ -59,9 +59,10 @@ export async function updateUser(data: unknown): Promise<UpdateUserResult> {
 
       if (puzzleIds.length) {
         await tx.insert(profilePuzzle).values(
-          puzzleIds.map((puzzleId) => ({
+          puzzleIds.map((puzzleId, position) => ({
             userId: session.user.id,
             puzzleId,
+            position,
           })),
         );
       }
