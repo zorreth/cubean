@@ -1,0 +1,144 @@
+'use client';
+
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from '@/components/ui/chart';
+import { CartesianGrid, LineChart, Line, XAxis, YAxis } from 'recharts';
+import type { Puzzle, Solve } from '@/db/schema';
+import {
+  Card,
+  CardTitle,
+  CardDescription,
+  CardHeader,
+  CardContent,
+} from '@/components/ui/card';
+import {
+  compareSolvesByCreation,
+  formatSolveTime,
+  getPenaltyAdjustedTime,
+} from '@/lib/solve';
+
+interface SolvesChartProps {
+  solves: Solve[];
+  puzzles: Puzzle[];
+  sliceEnd?: number;
+}
+
+export function AllPuzzleSolvesChart({
+  solves,
+  puzzles,
+  sliceEnd = 0,
+}: SolvesChartProps) {
+  const sortedSolves = [...solves].sort(compareSolvesByCreation);
+
+  const chartConfig = Object.fromEntries(
+    puzzles.map((puzzle) => [
+      `puzzle-${puzzle.id}`,
+      { label: puzzle.name, color: puzzle.color },
+    ]),
+  ) satisfies ChartConfig;
+
+  const solvesByPuzzle = new Map<number, Solve[]>();
+  for (const puzzle of puzzles) {
+    solvesByPuzzle.set(puzzle.id, []);
+  }
+  for (const solve of sortedSolves) {
+    if (!solvesByPuzzle.has(solve.puzzleId)) {
+      solvesByPuzzle.set(solve.puzzleId, []);
+    }
+    solvesByPuzzle.get(solve.puzzleId)!.push(solve);
+  }
+
+  let maxSolves = 0;
+  for (const puzzleSolves of Array.from(solvesByPuzzle.values())) {
+    if (puzzleSolves.length > maxSolves) {
+      maxSolves = puzzleSolves.length;
+    }
+  }
+
+  const data = Array.from({ length: maxSolves }, (_, i) => {
+    const solveNumber = i + 1;
+    const dataPoint: Record<string, number | null> = { solveNumber };
+
+    for (const puzzle of puzzles) {
+      const puzzleSolves = solvesByPuzzle.get(puzzle.id);
+      const solve = puzzleSolves?.[i];
+      if (solve) {
+        dataPoint[`puzzle-${puzzle.id}`] = getPenaltyAdjustedTime(solve);
+      }
+    }
+    return dataPoint;
+  }).slice(-sliceEnd);
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Solve times over time across all puzzles</CardTitle>
+        <CardDescription>
+          Each puzzle is shown in its own color. Hover over a point to compare
+          the times for all puzzles on that specific solve attempt.
+        </CardDescription>
+      </CardHeader>
+
+      <CardContent>
+        <ChartContainer config={chartConfig} className="max-h-128 w-full">
+          <LineChart data={data}>
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey="solveNumber"
+              type="number"
+              scale="linear"
+              domain={['dataMin', 'dataMax']}
+              allowDecimals={false}
+              tickCount={6}
+              minTickGap={24}
+              label={{ value: 'Solve #', position: 'insideBottom', dy: 8 }}
+            />
+            <YAxis
+              tickFormatter={(value) => formatSolveTime(value)}
+              width={48}
+            />
+            <ChartTooltip
+              content={
+                <ChartTooltipContent
+                  labelFormatter={(_, payload) => {
+                    const point = payload?.[0]?.payload;
+                    if (!point) return '';
+
+                    return `Solve #${point.solveNumber}`;
+                  }}
+                  formatter={(value, name) => (
+                    <>
+                      <span className="text-muted-foreground">{name}</span>
+                      <span className="font-mono font-medium tabular-nums ml-auto">
+                        {typeof value === 'number'
+                          ? formatSolveTime(value)
+                          : '—'}
+                      </span>
+                    </>
+                  )}
+                />
+              }
+            />
+            {puzzles.map((puzzle) => (
+              <Line
+                key={puzzle.id}
+                dataKey={`puzzle-${puzzle.id}`}
+                name={puzzle.name}
+                type="monotone"
+                stroke={`var(--color-puzzle-${puzzle.id})`}
+                strokeWidth={2}
+              />
+            ))}
+            <ChartLegend content={<ChartLegendContent />} />
+          </LineChart>
+        </ChartContainer>
+      </CardContent>
+    </Card>
+  );
+}

@@ -23,14 +23,6 @@ import {
   formatSolveTime,
   getPenaltyAdjustedTime,
 } from '@/lib/solve';
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectTrigger,
-  SelectValue,
-  SelectItem,
-} from '@/components/ui/select';
 import { useState } from 'react';
 import { SolveDetails } from '@/components/solves/solve-details';
 
@@ -40,20 +32,17 @@ const chartConfig = {
   ao100: { label: 'ao100', color: 'var(--chart-3)' },
 } satisfies ChartConfig;
 
-const timeRangeItems = [
-  { label: 'All solves', value: 'all' },
-  { label: 'Last 100', value: 'last-100' },
-  { label: 'Last 50', value: 'last-50' },
-  { label: 'Last 20', value: 'last-20' },
-];
-
 interface SolvesChartProps {
   solves: Solve[];
   puzzles: Puzzle[];
+  sliceEnd?: number;
 }
 
-export function SolvesChart({ solves, puzzles }: SolvesChartProps) {
-  const [timeRange, setTimeRange] = useState('all');
+export function SolvesChart({
+  solves,
+  puzzles,
+  sliceEnd = 0,
+}: SolvesChartProps) {
   const [selectedSolve, setSelectedSolve] = useState<Solve | null>(null);
 
   const sortedSolves = [...solves].sort(compareSolvesByCreation);
@@ -70,19 +59,16 @@ export function SolvesChart({ solves, puzzles }: SolvesChartProps) {
     return average === null ? null : average;
   };
 
-  const data = sortedSolves.map((solve, index) => ({
-    solve,
-    solveNumber: index + 1,
-    date: solve.createdAt.getTime(),
-    single: getPenaltyAdjustedTime(solve),
-    ao12: rollingAverage(12, index),
-    ao100: rollingAverage(100, index),
-  }));
-
-  const rangeSize =
-    timeRange === 'all' ? data.length : Number(timeRange.replace('last-', ''));
-
-  const visibleData = timeRange === 'all' ? data : data.slice(-rangeSize);
+  const data = sortedSolves
+    .map((solve, index) => ({
+      solve,
+      solveNumber: index + 1,
+      date: solve.createdAt.getTime(),
+      single: getPenaltyAdjustedTime(solve),
+      ao12: rollingAverage(12, index),
+      ao100: rollingAverage(100, index),
+    }))
+    .slice(-sliceEnd);
 
   const times = getTimes(solves);
   const bestTime = getBestTime(times);
@@ -90,42 +76,21 @@ export function SolvesChart({ solves, puzzles }: SolvesChartProps) {
   return (
     <>
       <Card>
-        <CardHeader className="flex sm:items-center gap-2 flex-col sm:flex-row">
-          <div className="grid gap-0.5 flex-1">
-            <CardTitle>Solve times over time</CardTitle>
-            <CardDescription>
-              Single solve times with rolling Ao12 and Ao100 averages. Click a
-              point to view that solve.
-            </CardDescription>
-          </div>
-
-          <Select
-            value={timeRange}
-            onValueChange={(v) => setTimeRange(v as string)}
-            items={timeRangeItems}
-          >
-            <SelectTrigger className="w-full sm:max-w-48">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {timeRangeItems.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+        <CardHeader>
+          <CardTitle>Solve times over time</CardTitle>
+          <CardDescription>
+            Single solve times with rolling Ao12 and Ao100 averages. Click a
+            point to view that solve.
+          </CardDescription>
         </CardHeader>
 
         <CardContent>
           <ChartContainer config={chartConfig} className="max-h-128 w-full">
             <LineChart
-              data={visibleData}
+              data={data}
               onClick={(state) => {
                 const solveNumber = Number(state?.activeLabel);
-                const point = visibleData.find(
+                const point = data.find(
                   (item) => item.solveNumber === solveNumber,
                 );
                 setSelectedSolve(point?.solve ?? null);

@@ -2,14 +2,22 @@
 
 import { Box } from 'lucide-react';
 import { Button } from '../ui/button';
-import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '../ui/sheet';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '../ui/sheet';
 import { PuzzleSidebarContent } from './puzzle-sidebar-content';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import type { Puzzle } from '@/db/schema';
-import { Skeleton } from '../ui/skeleton';
 import { useEffect, useState } from 'react';
 import { authClient } from '@/lib/auth-client';
 import { useSolvesStore } from '@/store/solves';
+import { PuzzleSelect } from './puzzle-select';
+import { AddPuzzleButton } from './add-puzzle-button';
+import { Separator } from '../ui/separator';
 
 interface PuzzleSidebarProps {
   puzzles: Puzzle[];
@@ -45,15 +53,17 @@ export function PuzzleSidebar({
   return (
     <>
       <div className="hidden lg:flex flex-col bg-sidebar h-full min-h-0 w-80 border-l">
-        <div className="min-w-0 px-4 pt-4">
-          {selectedPuzzle ? (
-            <strong className="block truncate" title={selectedPuzzle.name}>
-              {selectedPuzzle.name}
-            </strong>
-          ) : (
-            <Skeleton className="h-5 w-20" />
-          )}
+        <div className="grid gap-2 p-4">
+          <h2 className="text-base font-medium">Puzzle</h2>
+          <PuzzleSelect
+            puzzles={puzzles}
+            favoritePuzzleIds={favoritePuzzleIds}
+          />
+
+          {session && <AddPuzzleButton />}
         </div>
+
+        <Separator />
 
         {selectedPuzzle && (
           <PuzzleSidebarContent
@@ -81,9 +91,20 @@ export function PuzzleSidebar({
           </SheetTrigger>
 
           <SheetContent>
-            <SheetHeader className="pb-2">
-              <strong>{selectedPuzzle?.name}</strong>
+            <SheetHeader className="pb-0">
+              <SheetTitle>Puzzle</SheetTitle>
             </SheetHeader>
+
+            <div className="grid gap-2 p-4">
+              <PuzzleSelect
+                puzzles={puzzles}
+                favoritePuzzleIds={favoritePuzzleIds}
+              />
+
+              {session && <AddPuzzleButton />}
+            </div>
+
+            <Separator />
 
             {selectedPuzzle && (
               <PuzzleSidebarContent

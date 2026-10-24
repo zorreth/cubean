@@ -156,6 +156,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
     const onKeyup = (e: KeyboardEvent) => {
       if (e.code === 'Space') {
+        e.preventDefault();
         startTimer();
       }
     };

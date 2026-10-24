@@ -22,10 +22,6 @@ import {
   TooltipProvider,
 } from '@/components/ui/tooltip';
 
-interface ActivityHeatmapProps {
-  solves: Solve[];
-}
-
 function dateKey(date: Date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -33,7 +29,7 @@ function dateKey(date: Date) {
   return `${year}-${month}-${day}`;
 }
 
-export function ActivityHeatmap({ solves }: ActivityHeatmapProps) {
+export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
   const counts = new Map<string, number>();
 
   for (const solve of solves) {
@@ -56,7 +52,7 @@ export function ActivityHeatmap({ solves }: ActivityHeatmapProps) {
   return (
     <Card className="md:col-span-2">
       <CardHeader>
-        <CardTitle>Daily solve activity</CardTitle>
+        <CardTitle>Daily solve activity (across all solves)</CardTitle>
         <CardDescription>
           Each square show how many solves were completed that day.
         </CardDescription>

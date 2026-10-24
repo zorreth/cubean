@@ -2,11 +2,12 @@
 
 import type { Puzzle } from '@/db/schema';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Separator } from '../ui/separator';
 
 interface PuzzleSelectProps {
   puzzles: Puzzle[];
   selectedPuzzleId: number | null;
-  onPuzzleChange: (puzzleId: number) => void;
+  onPuzzleChange: (puzzleId: number | null) => void;
 }
 
 export function PuzzleSelect({
@@ -16,12 +17,23 @@ export function PuzzleSelect({
 }: PuzzleSelectProps) {
   return (
     <ToggleGroup
-      value={[String(selectedPuzzleId)]}
+      value={[selectedPuzzleId === null ? 'all' : String(selectedPuzzleId)]}
       onValueChange={(values) => {
-        if (values[0]) onPuzzleChange(Number(values[0]));
+        if (values[0])
+          onPuzzleChange(values[0] === 'all' ? null : Number(values[0]));
       }}
       variant="outline"
+      className="flex-1"
     >
+      <ToggleGroupItem
+        value="all"
+        className="gap-2 max-w-48 min-w-0 overflow-hidden"
+      >
+        All
+      </ToggleGroupItem>
+
+      <Separator orientation="vertical" />
+
       {puzzles.map((puzzle) => (
         <ToggleGroupItem
           key={puzzle.id}
