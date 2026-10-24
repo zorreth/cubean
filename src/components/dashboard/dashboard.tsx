@@ -65,7 +65,7 @@ export function Dashboard({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="sticky top-0 z-20 -mx-6 flex gap-2 border-b bg-background/95 px-6 py-3 backdrop-blur ">
+      <div className="sticky top-0 z-20 -mx-6 flex flex-col md:flex-row gap-2 border-b bg-background/95 px-6 py-3 backdrop-blur ">
         <PuzzleSelect
           puzzles={puzzles}
           selectedPuzzleId={selectedPuzzleId}
@@ -77,7 +77,7 @@ export function Dashboard({
           onValueChange={(v) => setTimeRange(v as TimeRange)}
           items={timeRangeItems}
         >
-          <SelectTrigger className="w-full max-w-48">
+          <SelectTrigger className="w-full md:max-w-48">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

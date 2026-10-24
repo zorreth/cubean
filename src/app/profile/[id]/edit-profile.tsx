@@ -90,7 +90,9 @@ export function EditProfile({
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger render={<Button size="lg" variant="outline" />}>
+      <SheetTrigger
+        render={<Button size="lg" variant="outline" className="flex-1" />}
+      >
         <Edit /> Edit profile
       </SheetTrigger>
       <SheetContent>

@@ -19,7 +19,7 @@ export function ShareButton() {
   };
 
   return (
-    <Button onClick={onClick} size="lg">
+    <Button onClick={onClick} size="lg" className="flex flex-1">
       {state === 'idle' ? (
         <>
           <Forward /> Share

@@ -67,7 +67,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <main className="px-6 py-8">
-      <div className="flex items-center p-8 bg-card rounded-2xl border mb-4">
+      <div className="flex flex-col md:flex-row gap-4 items-center p-4 md:p-8 bg-card rounded-2xl border mb-4">
         <div className="flex flex-1 items-center gap-6">
           <Avatar size="xl">
             <AvatarImage src={user.image ?? undefined} />
@@ -87,7 +87,7 @@ export default async function Page({ params }: Props) {
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex w-full md:w-fit gap-2">
           {isOwner && <EditProfile profile={profile} puzzles={puzzles} />}
           <ShareButton />
         </div>
