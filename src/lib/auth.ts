@@ -28,6 +28,18 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: 'pg', schema }),
+  user: {
+    additionalFields: {
+      username: {
+        type: 'string',
+        required: false,
+      },
+      bio: {
+        type: 'string',
+        required: false,
+      },
+    },
+  },
   socialProviders,
 });
 

@@ -56,8 +56,10 @@ export function ActivityHeatmap({ solves }: ActivityHeatmapProps) {
   return (
     <Card className="md:col-span-2">
       <CardHeader>
-        <CardTitle>Activity heatmap</CardTitle>
-        <CardDescription>The consistency of your practicing</CardDescription>
+        <CardTitle>Daily solve activity</CardTitle>
+        <CardDescription>
+          Each square show how many solves were completed that day.
+        </CardDescription>
       </CardHeader>
 
       <CardContent>

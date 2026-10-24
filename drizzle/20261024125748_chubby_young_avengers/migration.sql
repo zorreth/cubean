@@ -1,0 +1,1 @@
+ALTER TABLE "profile_puzzle" ADD COLUMN "position" integer DEFAULT 0 NOT NULL;

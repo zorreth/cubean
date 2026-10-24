@@ -1,8 +1,9 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { ScrambleGenerator } from '../scramble/scramble-generator';
-import { ScramblePreview } from '../scramble/scramble-preview';
+import { ScrambleGenerator } from '@/components/scramble/scramble-generator';
+import { ScramblePreview } from '@/components/scramble/scramble-preview';
+import { Badge } from '@/components/ui/badge';
 import { TimerState } from './timer-state';
 import { Timer } from './timer';
 import type { Puzzle } from '@/db/schema';
@@ -13,7 +14,6 @@ import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { useScrambleStore } from '@/store/scramble';
 import { useSolvesStore } from '@/store/solves';
 import { getBestTime, getTimes } from '@/lib/stats';
-import { Badge } from '../ui/badge';
 import { Trophy } from 'lucide-react';
 import confetti from 'canvas-confetti';
 

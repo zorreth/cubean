@@ -12,17 +12,23 @@ import {
   pgEnum,
 } from 'drizzle-orm/pg-core';
 
+const timestamps = {
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at')
+    .defaultNow()
+    .$onUpdate(() => /* @__PURE__ */ new Date())
+    .notNull(),
+};
+
 export const user = pgTable('user', {
   id: text('id').primaryKey(),
   name: text('name').notNull(),
   email: text('email').notNull().unique(),
   emailVerified: boolean('email_verified').default(false).notNull(),
   image: text('image'),
-  createdAt: timestamp('created_at').defaultNow().notNull(),
-  updatedAt: timestamp('updated_at')
-    .defaultNow()
-    .$onUpdate(() => /* @__PURE__ */ new Date())
-    .notNull(),
+  username: text('username').unique(),
+  bio: text('bio'),
+  ...timestamps,
 });
 
 export const session = pgTable(
@@ -31,15 +37,12 @@ export const session = pgTable(
     id: text('id').primaryKey(),
     expiresAt: timestamp('expires_at').notNull(),
     token: text('token').notNull().unique(),
-    createdAt: timestamp('created_at').defaultNow().notNull(),
-    updatedAt: timestamp('updated_at')
-      .$onUpdate(() => /* @__PURE__ */ new Date())
-      .notNull(),
     ipAddress: text('ip_address'),
     userAgent: text('user_agent'),
     userId: text('user_id')
       .notNull()
       .references(() => user.id, { onDelete: 'cascade' }),
+    ...timestamps,
   },
   (table) => [index('session_userId_idx').on(table.userId)],
 );
@@ -60,10 +63,7 @@ export const account = pgTable(
     refreshTokenExpiresAt: timestamp('refresh_token_expires_at'),
     scope: text('scope'),
     password: text('password'),
-    createdAt: timestamp('created_at').defaultNow().notNull(),
-    updatedAt: timestamp('updated_at')
-      .$onUpdate(() => /* @__PURE__ */ new Date())
-      .notNull(),
+    ...timestamps,
   },
   (table) => [index('account_userId_idx').on(table.userId)],
 );
@@ -75,11 +75,7 @@ export const verification = pgTable(
     identifier: text('identifier').notNull(),
     value: text('value').notNull(),
     expiresAt: timestamp('expires_at').notNull(),
-    createdAt: timestamp('created_at').defaultNow().notNull(),
-    updatedAt: timestamp('updated_at')
-      .defaultNow()
-      .$onUpdate(() => /* @__PURE__ */ new Date())
-      .notNull(),
+    ...timestamps,
   },
   (table) => [index('verification_identifier_idx').on(table.identifier)],
 );
@@ -91,12 +87,8 @@ export const puzzle = pgTable('puzzle', {
   name: text('name').notNull(),
   color: text('color').notNull(),
   scrambleType: scrambleTypeEnum('scramble_type'),
-  userId: text('user_id').references(() => user.id),
-  createdAt: timestamp('created_at').defaultNow().notNull(),
-  updatedAt: timestamp('updated_at')
-    .defaultNow()
-    .$onUpdate(() => /* @__PURE__ */ new Date())
-    .notNull(),
+  userId: text('user_id').references(() => user.id, { onDelete: 'cascade' }),
+  ...timestamps,
 });
 
 export const penaltyEnum = pgEnum('penalty', penalties);
@@ -108,15 +100,11 @@ export const solve = pgTable('solve', {
   penalty: penaltyEnum('penalty'),
   userId: text('user_id')
     .notNull()
-    .references(() => user.id),
+    .references(() => user.id, { onDelete: 'cascade' }),
   puzzleId: integer('puzzle_id')
     .notNull()
     .references(() => puzzle.id, { onDelete: 'cascade' }),
-  createdAt: timestamp('created_at').defaultNow().notNull(),
-  updatedAt: timestamp('updated_at')
-    .defaultNow()
-    .$onUpdate(() => /* @__PURE__ */ new Date())
-    .notNull(),
+  ...timestamps,
 });
 
 export const favoritePuzzle = pgTable(
@@ -128,13 +116,28 @@ export const favoritePuzzle = pgTable(
     puzzleId: integer('puzzle_id')
       .notNull()
       .references(() => puzzle.id, { onDelete: 'cascade' }),
-    createdAt: timestamp('created_at').defaultNow().notNull(),
+    ...timestamps,
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.puzzleId] })],
+);
+
+export const profilePuzzle = pgTable(
+  'profile_puzzle',
+  {
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    puzzleId: integer('puzzle_id')
+      .notNull()
+      .references(() => puzzle.id, { onDelete: 'cascade' }),
+    position: integer('position').notNull().default(0),
+    ...timestamps,
   },
   (table) => [primaryKey({ columns: [table.userId, table.puzzleId] })],
 );
 
 export const relations = defineRelations(
-  { user, session, account, puzzle, solve, favoritePuzzle },
+  { user, session, account, puzzle, solve, favoritePuzzle, profilePuzzle },
   (r) => ({
     user: {
       sessions: r.many.session(),
@@ -145,6 +148,11 @@ export const relations = defineRelations(
         alias: 'favorites',
         from: r.user.id.through(r.favoritePuzzle.userId),
         to: r.puzzle.id.through(r.favoritePuzzle.puzzleId),
+      }),
+      profilePuzzles: r.many.puzzle({
+        alias: 'profile',
+        from: r.user.id.through(r.profilePuzzle.userId),
+        to: r.puzzle.id.through(r.profilePuzzle.puzzleId),
       }),
     },
     session: {
@@ -166,6 +174,7 @@ export const relations = defineRelations(
         to: r.user.id,
       }),
       favoredUsers: r.many.user({ alias: 'favorites' }),
+      profiles: r.many.user({ alias: 'profile' }),
       solves: r.many.solve(),
     },
     solve: {
@@ -181,5 +190,6 @@ export const relations = defineRelations(
   }),
 );
 
+export type User = typeof user.$inferSelect;
 export type Puzzle = typeof puzzle.$inferSelect;
 export type Solve = typeof solve.$inferSelect;

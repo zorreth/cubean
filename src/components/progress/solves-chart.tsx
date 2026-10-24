@@ -92,10 +92,10 @@ export function SolvesChart({ solves, puzzles }: SolvesChartProps) {
       <Card>
         <CardHeader className="flex sm:items-center gap-2 flex-col sm:flex-row">
           <div className="grid gap-0.5 flex-1">
-            <CardTitle>Solve time improvement</CardTitle>
+            <CardTitle>Solve times over time</CardTitle>
             <CardDescription>
-              Single solves with Ao12 & Ao100 trend. Click on the chart to see
-              solves.
+              Single solve times and rolling Ao12 and Ao100 averages. Click a
+              point to view that solve.
             </CardDescription>
           </div>
 

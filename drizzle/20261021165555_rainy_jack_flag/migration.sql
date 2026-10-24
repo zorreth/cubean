@@ -1,0 +1,1 @@
+ALTER TABLE "solve" DROP CONSTRAINT "solve_user_id_user_id_fkey", ADD CONSTRAINT "solve_user_id_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "user"("id") ON DELETE CASCADE;

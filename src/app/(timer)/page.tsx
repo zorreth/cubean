@@ -1,6 +1,6 @@
 import { getAvailablePuzzles, getFavoritePuzzleIds } from '@/actions/puzzles';
 import { PuzzleSidebar } from '@/components/puzzles/puzzle-sidebar';
-import { TimerArea } from '@/components/timer/timer-area';
+import { TimerArea } from './timer-area';
 
 export default async function Page() {
   const puzzles = await getAvailablePuzzles();
