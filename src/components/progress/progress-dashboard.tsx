@@ -34,7 +34,7 @@ export function ProgressDashboard({
       />
       <Separator />
       <StatsCards solves={selectedSolves} />
-      <SolvesChart solves={selectedSolves} />
+      <SolvesChart solves={selectedSolves} puzzles={puzzles} />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <TimeDistributionChart solves={selectedSolves} />
         <ActivityHeatmap solves={selectedSolves} />

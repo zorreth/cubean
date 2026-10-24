@@ -2,6 +2,10 @@ import { Metadata } from 'next';
 import { getAvailablePuzzles } from '@/actions/puzzles';
 import { getAllSolves } from '@/actions/solves';
 import { MyProgress } from './my-progress';
+import { ProgressDashboard } from './progress-dashboard';
+import { auth } from '@/lib/auth';
+import { headers } from 'next/headers';
+import { notFound } from 'next/navigation';
 
 export const metadata: Metadata = {
   title: 'Progress – Cubean',
@@ -10,6 +14,9 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) notFound();
+
   const puzzles = await getAvailablePuzzles();
   const solves = await getAllSolves();
 

@@ -58,6 +58,7 @@ export function PuzzleSidebar({
         {selectedPuzzle && (
           <PuzzleSidebarContent
             puzzle={selectedPuzzle}
+            puzzles={puzzles}
             isFavorite={isFavorite}
             onClose={() => setOpen(false)}
           />
@@ -87,6 +88,7 @@ export function PuzzleSidebar({
             {selectedPuzzle && (
               <PuzzleSidebarContent
                 puzzle={selectedPuzzle}
+                puzzles={puzzles}
                 isFavorite={isFavorite}
                 onClose={() => setOpen(false)}
               />

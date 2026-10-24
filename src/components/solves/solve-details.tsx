@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
-import { Solve } from '@/db/schema';
+import { Check, Copy, PartyPopper } from 'lucide-react';
+import { Puzzle, Solve } from '@/db/schema';
 import {
   compareSolvesByCreation,
   formatSolveTime,
@@ -10,16 +10,21 @@ import {
 } from '@/lib/solve';
 import { Button } from '../ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog';
+import { Badge } from '../ui/badge';
 
 interface SolveDetailsProps {
-  solve?: Solve | null;
   solves: Solve[];
+  puzzles: Puzzle[];
+  solve?: Solve | null;
+  bestTime: number | null;
   onOpenChange?: () => void;
 }
 
 export function SolveDetails({
-  solve,
   solves,
+  puzzles,
+  solve,
+  bestTime,
   onOpenChange,
 }: SolveDetailsProps) {
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>(
@@ -35,6 +40,11 @@ export function SolveDetails({
     : null;
 
   const adjustedTime = hasSolve ? getPenaltyAdjustedTime(solve) : null;
+  const isBestTime = bestTime !== null && adjustedTime === bestTime;
+
+  const puzzle = hasSolve
+    ? puzzles.find((puzzle) => puzzle.id === solve.puzzleId)
+    : null;
 
   const copyScramble = async () => {
     if (!solve?.scramble) return;
@@ -72,12 +82,21 @@ export function SolveDetails({
               )}
             </span>
 
-            <span className="text-base">
-              {solve.createdAt.toLocaleString(undefined, {
-                dateStyle: 'medium',
-                timeStyle: 'short',
-              })}
-            </span>
+            <div className="flex flex-col gap-2 items-center justify-center text-base">
+              {isBestTime && (
+                <Badge>
+                  <PartyPopper /> Personal Best
+                </Badge>
+              )}
+
+              <span>
+                {puzzle && <span>{puzzle.name}</span>} &bull;{' '}
+                {solve.createdAt.toLocaleString(undefined, {
+                  dateStyle: 'medium',
+                  timeStyle: 'short',
+                })}
+              </span>
+            </div>
           </div>
 
           <div className="grid gap-2">
