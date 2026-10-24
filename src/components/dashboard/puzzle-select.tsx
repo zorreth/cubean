@@ -23,14 +23,9 @@ export function PuzzleSelect({
           onPuzzleChange(values[0] === 'all' ? null : Number(values[0]));
       }}
       variant="outline"
-      className="flex-1"
+      className="w-full min-w-0 max-w-full overflow-x-auto scrollbar-none overflow-y-hidden md:flex-1"
     >
-      <ToggleGroupItem
-        value="all"
-        className="gap-2 max-w-48 min-w-0 overflow-hidden"
-      >
-        All
-      </ToggleGroupItem>
+      <ToggleGroupItem value="all">All</ToggleGroupItem>
 
       <Separator orientation="vertical" />
 
@@ -41,7 +36,7 @@ export function PuzzleSelect({
           className="gap-2 max-w-48 min-w-0 overflow-hidden"
         >
           <div
-            className="size-2 rounded-xs"
+            className="min-h-2 min-w-2 rounded-xs"
             style={{ backgroundColor: puzzle.color }}
           ></div>
           <span className="truncate" title={puzzle.name}>

@@ -57,12 +57,15 @@ export function PuzzleSelect({
       items={items}
       disabled={disabled}
     >
-      <SelectTrigger className="w-full gap-2">
+      <SelectTrigger className="w-full min-w-0 gap-2 overflow-hidden">
         <div
-          className="size-2 rounded-xs"
+          className="size-2 shrink-0 rounded-xs"
           style={{ backgroundColor: selectedPuzzle?.color }}
         ></div>
-        <SelectValue placeholder="Puzzle" />
+        <SelectValue
+          placeholder="Puzzle"
+          className="min-w-0 flex-1 overflow-hidden truncate"
+        />
       </SelectTrigger>
 
       <SelectContent alignItemWithTrigger={false}>

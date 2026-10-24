@@ -65,7 +65,7 @@ export function Dashboard({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="sticky top-0 z-20 -mx-6 flex flex-col md:flex-row gap-2 border-b bg-background/95 px-6 py-3 backdrop-blur ">
+      <div className="sticky top-0 z-20 -mx-6 flex min-w-0 flex-col md:flex-row gap-3 border-b bg-background/95 px-6 py-3 backdrop-blur">
         <PuzzleSelect
           puzzles={puzzles}
           selectedPuzzleId={selectedPuzzleId}
