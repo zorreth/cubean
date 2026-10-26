@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '../ui/button';
-import { ChevronDown, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { authClient } from '@/lib/auth-client';
 import { useSolvesStore } from '@/store/solves';
 
@@ -21,7 +21,7 @@ export function SignUpCTA() {
   }
 
   return (
-    <div className="relative grid gap-1 rounded-xl border bg-accent p-3 py-2">
+    <div className="relative grid gap-1 rounded-xl border bg-accent px-3 py-2">
       <div className="flex items-center">
         <strong className="flex-1">Enjoying Cubean?</strong>
         <Button
@@ -38,8 +38,6 @@ export function SignUpCTA() {
         Sign up to sync your solves, get a public profile, and track your
         progress.
       </p>
-
-      <ChevronDown size={18} className="mx-auto text-muted-foreground" />
     </div>
   );
 }
