@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { NavButtons } from './nav-buttons';
 import { User } from '../auth/user';
 import { getEnabledProviders } from '@/lib/auth';
+import { SignUpCTA } from '../auth/signup-cta';
 
 export async function AppSidebar() {
   const enabledProviders = getEnabledProviders();
@@ -36,6 +37,7 @@ export async function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter>
+        <SignUpCTA />
         <User enabledProviders={enabledProviders} />
       </SidebarFooter>
     </Sidebar>

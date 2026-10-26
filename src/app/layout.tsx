@@ -17,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Cubean',
+  title: 'Halfturn',
   description: 'The speedcubing timer, progress tracker & social platform',
 };
 
