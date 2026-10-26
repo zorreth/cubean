@@ -27,8 +27,8 @@ export function SignInButton({ enabledProviders }: SignInButtonProps) {
           </DialogTitle>
 
           <DialogDescription className="text-center">
-            Sync your sessions across devices, build your public profile, and
-            track your progress.
+            Sync your sessions across devices, build your public profile, track
+            your progress & more!
           </DialogDescription>
         </DialogHeader>
 

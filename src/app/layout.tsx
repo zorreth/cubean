@@ -18,7 +18,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: 'Cubean',
-  description: 'The speedcubing timer, progress tracker & social platform',
+  description:
+    'Cubean is a speedcubing timer, progress tracker, and social network for speedcubers. Sync solves, get a public profile, and see your speedcubing analytics on Cubean.',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

@@ -28,6 +28,7 @@ export const user = pgTable('user', {
   image: text('image'),
   username: text('username').unique(),
   bio: text('bio'),
+  isAnonymous: boolean('is_anonymous').default(false).notNull(),
   ...timestamps,
 });
 

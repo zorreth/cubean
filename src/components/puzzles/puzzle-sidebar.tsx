@@ -53,17 +53,14 @@ export function PuzzleSidebar({
   return (
     <>
       <div className="hidden lg:flex flex-col bg-sidebar h-full min-h-0 w-80 border-l">
-        <div className="grid gap-2 p-4">
-          <h2 className="text-base font-medium">Puzzle</h2>
+        <div className="grid gap-2 px-4 pt-4">
           <PuzzleSelect
             puzzles={puzzles}
             favoritePuzzleIds={favoritePuzzleIds}
           />
 
-          {session && <AddPuzzleButton />}
+          {session && !session.user.isAnonymous && <AddPuzzleButton />}
         </div>
-
-        <Separator />
 
         {selectedPuzzle && (
           <PuzzleSidebarContent

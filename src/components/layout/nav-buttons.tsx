@@ -30,7 +30,7 @@ export function NavButtons() {
           </SidebarMenuButton>
         </SidebarMenuItem>
 
-        {session !== null && (
+        {session !== null && !session.user.isAnonymous && (
           <>
             <SidebarMenuItem>
               <SidebarMenuButton

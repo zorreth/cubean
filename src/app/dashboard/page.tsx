@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) notFound();
+  if (!session || session.user.isAnonymous) notFound();
 
   const puzzles = await getAvailablePuzzles();
   const solves = await getAllSolves();

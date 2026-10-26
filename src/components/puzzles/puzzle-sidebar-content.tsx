@@ -83,7 +83,7 @@ export function PuzzleSidebarContent({
         </span>
 
         <div className="flex gap-2">
-          {session && (
+          {session && !session.user.isAnonymous && (
             <Button
               variant="outline"
               size="icon-sm"

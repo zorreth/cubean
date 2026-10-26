@@ -14,7 +14,7 @@ export function User({ enabledProviders }: UserProps) {
 
   if (isPending) return null;
 
-  if (!session) {
+  if (!session || session.user.isAnonymous) {
     return <SignInButton enabledProviders={enabledProviders} />;
   }
 

@@ -29,7 +29,7 @@ export async function getAvailablePuzzles(): Promise<Puzzle[]> {
 export async function getFavoritePuzzleIds(): Promise<Set<number>> {
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session) {
+  if (!session || session.user.isAnonymous) {
     return new Set();
   }
 
@@ -44,7 +44,7 @@ export async function getFavoritePuzzleIds(): Promise<Set<number>> {
 export async function deletePuzzle(puzzleId: number) {
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session) {
+  if (!session || session.user.isAnonymous) {
     throw new Error('Unauthorized');
   }
 
@@ -56,7 +56,7 @@ export async function deletePuzzle(puzzleId: number) {
 export async function createPuzzle(data: unknown): Promise<Puzzle> {
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session) {
+  if (!session || session.user.isAnonymous) {
     throw new Error('Unauthorized');
   }
 
@@ -81,7 +81,7 @@ export async function createPuzzle(data: unknown): Promise<Puzzle> {
 export async function updatePuzzle(puzzleId: number, data: unknown) {
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session) {
+  if (!session || session.user.isAnonymous) {
     throw new Error('Unauthorized');
   }
 
@@ -102,7 +102,7 @@ export async function updatePuzzle(puzzleId: number, data: unknown) {
 export async function toggleFavoritePuzzle(puzzleId: number) {
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session) {
+  if (!session || session.user.isAnonymous) {
     throw new Error('Unauthorized');
   }
 
