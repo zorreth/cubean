@@ -1,7 +1,9 @@
 import { db } from '@/db';
 import { betterAuth, SocialProviders } from 'better-auth';
+import { anonymous } from 'better-auth/plugins';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import * as schema from '@/db/schema';
+import { eq } from 'drizzle-orm';
 
 const {
   DISCORD_CLIENT_ID,
@@ -28,6 +30,16 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: 'pg', schema }),
+  plugins: [
+    anonymous({
+      onLinkAccount: async ({ anonymousUser, newUser }) => {
+        await db
+          .update(schema.solve)
+          .set({ userId: newUser.user.id })
+          .where(eq(schema.solve.userId, anonymousUser.user.id));
+      },
+    }),
+  ],
   user: {
     additionalFields: {
       username: {

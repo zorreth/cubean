@@ -60,7 +60,7 @@ export function PuzzleSidebar({
             favoritePuzzleIds={favoritePuzzleIds}
           />
 
-          {session && <AddPuzzleButton />}
+          {session && !session.user.isAnonymous && <AddPuzzleButton />}
         </div>
 
         <Separator />

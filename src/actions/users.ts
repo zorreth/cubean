@@ -14,7 +14,7 @@ type UpdateUserResult =
 export async function updateUser(data: unknown): Promise<UpdateUserResult> {
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session) {
+  if (!session || session.user.isAnonymous) {
     throw new Error('Unauthorized');
   }
 

@@ -16,6 +16,7 @@ import { useSolvesStore } from '@/store/solves';
 import { getBestTime, getTimes } from '@/lib/stats';
 import { Trophy } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { authClient } from '@/lib/auth-client';
 
 // Time (in ms) the user has to hold the spacebar before the timer starts
 const READY_TIME = 600;
@@ -42,14 +43,18 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
   const { solves, addSolve } = useSolvesStore();
 
+  const { data: session, isPending } = authClient.useSession();
+
   const prepareTimer = useCallback(() => {
+    if (isPending) return;
+
     pressedAt.current = new Date();
     setTimerState('preparing');
 
     pressTimeout.current = setTimeout(() => {
       setTimerState('ready');
     }, READY_TIME);
-  }, [setTimerState]);
+  }, [setTimerState, isPending]);
 
   const startTimer = useCallback(() => {
     if (!pressedAt.current) return;
@@ -100,16 +105,20 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
     if (selectedPuzzleId) {
       try {
+        if (!session) {
+          await authClient.signIn.anonymous();
+        }
+
         const newSolve = await createSolve({
           time,
           scramble,
           puzzleId: selectedPuzzleId,
         });
 
+        addSolve(newSolve);
+
         const previousTimes = getTimes(solves);
         const previousBest = getBestTime(previousTimes) || Infinity;
-
-        addSolve(newSolve);
 
         if (time < previousBest) {
           confetti({
@@ -137,6 +146,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
     setDisabled,
     setTimerState,
     updateScramble,
+    session,
   ]);
 
   useEffect(() => {
