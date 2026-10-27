@@ -18,8 +18,12 @@ export function AddPuzzleButton() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button />}>
-        <Plus /> Add Puzzle
+      <DialogTrigger
+        render={
+          <Button variant="secondary" size="icon" aria-label="Add new puzzle" />
+        }
+      >
+        <Plus />
       </DialogTrigger>
 
       <DialogContent>

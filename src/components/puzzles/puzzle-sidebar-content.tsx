@@ -79,32 +79,38 @@ export function PuzzleSidebarContent({
       </div>
 
       <div className="grid gap-2 px-4 pb-4">
-        <div className="flex gap-2">
+        <div className="flex gap-1">
           <PuzzleSelect
             puzzles={puzzles}
             favoritePuzzleIds={favoritePuzzleIds}
           />
 
           {puzzle && session && !session.user.isAnonymous && (
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={async () => {
-                await toggleFavoritePuzzle(puzzle.id);
-                router.refresh();
-              }}
-              aria-label={
-                isFavorite ? 'Remove from favorites' : 'Mark puzzle as favorite'
-              }
-            >
-              <Star
-                className={isFavorite ? 'text-yellow-400 fill-yellow-400' : ''}
-              />
-            </Button>
+            <>
+              <AddPuzzleButton />
+
+              <Button
+                variant="secondary"
+                size="icon"
+                onClick={async () => {
+                  await toggleFavoritePuzzle(puzzle.id);
+                  router.refresh();
+                }}
+                aria-label={
+                  isFavorite
+                    ? 'Remove from favorites'
+                    : 'Mark puzzle as favorite'
+                }
+              >
+                <Star
+                  className={
+                    isFavorite ? 'text-yellow-400 fill-yellow-400' : ''
+                  }
+                />
+              </Button>
+            </>
           )}
         </div>
-
-        {session && !session.user.isAnonymous && <AddPuzzleButton />}
       </div>
 
       <Separator />

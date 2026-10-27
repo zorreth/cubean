@@ -57,7 +57,7 @@ export function PuzzleSelect({
       items={items}
       disabled={disabled}
     >
-      <SelectTrigger className="w-full min-w-0 gap-2 overflow-hidden">
+      <SelectTrigger className="w-full min-w-0 gap-2 overflow-hidden border-none">
         <div
           className="size-2 shrink-0 rounded-xs"
           style={{ backgroundColor: selectedPuzzle?.color }}
