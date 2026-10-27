@@ -15,9 +15,6 @@ import type { Puzzle } from '@/db/schema';
 import { useEffect, useState } from 'react';
 import { authClient } from '@/lib/auth-client';
 import { useSolvesStore } from '@/store/solves';
-import { PuzzleSelect } from './puzzle-select';
-import { AddPuzzleButton } from './add-puzzle-button';
-import { Separator } from '../ui/separator';
 
 interface PuzzleSidebarProps {
   puzzles: Puzzle[];
@@ -31,8 +28,6 @@ export function PuzzleSidebar({
   const [open, setOpen] = useState(false);
 
   const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
-  const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
-
   const { loadSolves, clearSolves } = useSolvesStore();
 
   const { data: session } = authClient.useSession();
@@ -47,29 +42,14 @@ export function PuzzleSidebar({
     }
   }, [selectedPuzzleId, session, loadSolves, clearSolves]);
 
-  const isFavorite =
-    selectedPuzzleId !== null ? favoritePuzzleIds.has(selectedPuzzleId) : false;
-
   return (
     <>
       <div className="hidden lg:flex flex-col bg-sidebar h-full min-h-0 w-80 border-l">
-        <div className="grid gap-2 px-4 pt-4">
-          <PuzzleSelect
-            puzzles={puzzles}
-            favoritePuzzleIds={favoritePuzzleIds}
-          />
-
-          {session && !session.user.isAnonymous && <AddPuzzleButton />}
-        </div>
-
-        {selectedPuzzle && (
-          <PuzzleSidebarContent
-            puzzle={selectedPuzzle}
-            puzzles={puzzles}
-            isFavorite={isFavorite}
-            onClose={() => setOpen(false)}
-          />
-        )}
+        <PuzzleSidebarContent
+          puzzles={puzzles}
+          favoritePuzzleIds={favoritePuzzleIds}
+          onClose={() => setOpen(false)}
+        />
       </div>
 
       <div className="block lg:hidden">
@@ -92,25 +72,11 @@ export function PuzzleSidebar({
               <SheetTitle>Puzzle</SheetTitle>
             </SheetHeader>
 
-            <div className="grid gap-2 p-4">
-              <PuzzleSelect
-                puzzles={puzzles}
-                favoritePuzzleIds={favoritePuzzleIds}
-              />
-
-              {session && <AddPuzzleButton />}
-            </div>
-
-            <Separator />
-
-            {selectedPuzzle && (
-              <PuzzleSidebarContent
-                puzzle={selectedPuzzle}
-                puzzles={puzzles}
-                isFavorite={isFavorite}
-                onClose={() => setOpen(false)}
-              />
-            )}
+            <PuzzleSidebarContent
+              puzzles={puzzles}
+              favoritePuzzleIds={favoritePuzzleIds}
+              onClose={() => setOpen(false)}
+            />
           </SheetContent>
         </Sheet>
       </div>

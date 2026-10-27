@@ -13,18 +13,19 @@ import { SolvesList } from '../solves/solves-list';
 import { useSolvesStore } from '@/store/solves';
 import { getAverageOf, getBestTime, getMeanTime, getTimes } from '@/lib/stats';
 import { formatSolveTime } from '@/lib/solve';
+import { AddPuzzleButton } from './add-puzzle-button';
+import { PuzzleSelect } from './puzzle-select';
+import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 
 interface PuzzleSidebarContentProps {
-  puzzle: Puzzle;
   puzzles: Puzzle[];
-  isFavorite: boolean;
+  favoritePuzzleIds: Set<number>;
   onClose?: () => void;
 }
 
 export function PuzzleSidebarContent({
-  puzzle,
   puzzles,
-  isFavorite,
+  favoritePuzzleIds,
   onClose,
 }: PuzzleSidebarContentProps) {
   const router = useRouter();
@@ -32,6 +33,11 @@ export function PuzzleSidebarContent({
   const { data: session } = authClient.useSession();
 
   const solves = useSolvesStore((s) => s.solves);
+  const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
+
+  const puzzle = puzzles.find((puzzle) => puzzle.id === selectedPuzzleId);
+
+  const isFavorite = puzzle ? favoritePuzzleIds.has(puzzle.id) : false;
 
   const times = getTimes(solves);
 
@@ -58,7 +64,7 @@ export function PuzzleSidebarContent({
 
   return (
     <div className="flex flex-1 flex-col min-h-0">
-      <div className="grid grid-cols-2 gap-2 p-4">
+      <div className="grid grid-cols-2 gap-2 p-2">
         {stats.map((s) => (
           <div
             key={s.label}
@@ -72,6 +78,12 @@ export function PuzzleSidebarContent({
         ))}
       </div>
 
+      <div className="grid gap-2 px-2 pb-4">
+        <PuzzleSelect puzzles={puzzles} favoritePuzzleIds={favoritePuzzleIds} />
+
+        {session && !session.user.isAnonymous && <AddPuzzleButton />}
+      </div>
+
       <Separator />
 
       <SolvesList bestTime={bestTime} puzzles={puzzles} />
@@ -83,7 +95,7 @@ export function PuzzleSidebarContent({
         </span>
 
         <div className="flex gap-2">
-          {session && !session.user.isAnonymous && (
+          {puzzle && session && !session.user.isAnonymous && (
             <Button
               variant="outline"
               size="icon-sm"
@@ -101,7 +113,7 @@ export function PuzzleSidebarContent({
             </Button>
           )}
 
-          {puzzle.userId && (
+          {puzzle?.userId && (
             <>
               <PuzzleEditButton puzzle={puzzle} />
               <PuzzleDeleteButton puzzle={puzzle} onClose={onClose} />
