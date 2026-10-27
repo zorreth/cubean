@@ -1,9 +1,9 @@
 'use client';
 
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { SignOutButton } from './signout-button';
 import { SignInButton } from './signin-button';
 import { authClient } from '@/lib/auth-client';
+import { Settings } from '../settings/settings';
 
 interface UserProps {
   enabledProviders: Record<string, boolean>;
@@ -31,7 +31,7 @@ export function User({ enabledProviders }: UserProps) {
         <span className="font-semibold truncate">{session.user.name}</span>
       </div>
 
-      <SignOutButton />
+      <Settings />
     </div>
   );
 }
