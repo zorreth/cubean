@@ -64,7 +64,7 @@ export function PuzzleSidebarContent({
 
   return (
     <div className="flex flex-1 flex-col min-h-0">
-      <div className="grid grid-cols-2 gap-2 p-2">
+      <div className="grid grid-cols-2 gap-2 p-4">
         {stats.map((s) => (
           <div
             key={s.label}
@@ -78,8 +78,31 @@ export function PuzzleSidebarContent({
         ))}
       </div>
 
-      <div className="grid gap-2 px-2 pb-4">
-        <PuzzleSelect puzzles={puzzles} favoritePuzzleIds={favoritePuzzleIds} />
+      <div className="grid gap-2 px-4 pb-4">
+        <div className="flex gap-2">
+          <PuzzleSelect
+            puzzles={puzzles}
+            favoritePuzzleIds={favoritePuzzleIds}
+          />
+
+          {puzzle && session && !session.user.isAnonymous && (
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={async () => {
+                await toggleFavoritePuzzle(puzzle.id);
+                router.refresh();
+              }}
+              aria-label={
+                isFavorite ? 'Remove from favorites' : 'Mark puzzle as favorite'
+              }
+            >
+              <Star
+                className={isFavorite ? 'text-yellow-400 fill-yellow-400' : ''}
+              />
+            </Button>
+          )}
+        </div>
 
         {session && !session.user.isAnonymous && <AddPuzzleButton />}
       </div>
@@ -95,24 +118,6 @@ export function PuzzleSidebarContent({
         </span>
 
         <div className="flex gap-2">
-          {puzzle && session && !session.user.isAnonymous && (
-            <Button
-              variant="outline"
-              size="icon-sm"
-              onClick={async () => {
-                await toggleFavoritePuzzle(puzzle.id);
-                router.refresh();
-              }}
-              aria-label={
-                isFavorite ? 'Remove from favorites' : 'Mark puzzle as favorite'
-              }
-            >
-              <Star
-                className={isFavorite ? 'text-yellow-400 fill-yellow-400' : ''}
-              />
-            </Button>
-          )}
-
           {puzzle?.userId && (
             <>
               <PuzzleEditButton puzzle={puzzle} />

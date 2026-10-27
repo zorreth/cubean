@@ -68,7 +68,7 @@ export function PuzzleSidebar({
           </SheetTrigger>
 
           <SheetContent>
-            <SheetHeader className="pb-0">
+            <SheetHeader className="pt-4 pb-0">
               <SheetTitle>Puzzle</SheetTitle>
             </SheetHeader>
 
