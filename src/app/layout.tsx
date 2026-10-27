@@ -5,6 +5,7 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { SidebarTrigger } from '@/components/layout/sidebar-trigger';
 import { cn } from '@/lib/utils';
+import NextTopLoader from 'nextjs-toploader';
 
 const hankenGrotesk = Hanken_Grotesk({
   subsets: ['latin'],
@@ -33,6 +34,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       )}
     >
       <body className="min-h-full flex flex-col">
+        <NextTopLoader color="#4DB26F" showSpinner={false} />
+
         <SidebarProvider>
           <AppSidebar />
 
