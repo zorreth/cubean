@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import {
   Sidebar,
   SidebarContent,
@@ -10,6 +9,7 @@ import { NavButtons } from './nav-buttons';
 import { User } from '../auth/user';
 import { getEnabledProviders } from '@/lib/auth';
 import { SignUpCTA } from '../auth/signup-cta';
+import { Logo } from './logo';
 
 export async function AppSidebar() {
   const enabledProviders = getEnabledProviders();
@@ -21,14 +21,7 @@ export async function AppSidebar() {
           href="/"
           className="flex justify-center py-4 hover:bg-accent focus:bg-accent focus:outline-none"
         >
-          <Image
-            src="/logo.svg"
-            alt="Logo"
-            className="w-32 h-auto"
-            loading="eager"
-            width={669}
-            height={220}
-          />
+          <Logo />
         </Link>
       </SidebarHeader>
 
