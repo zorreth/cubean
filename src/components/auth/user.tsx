@@ -3,7 +3,9 @@
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { SignInButton } from './signin-button';
 import { authClient } from '@/lib/auth-client';
-import { SignOutButton } from './signout-button';
+import { buttonVariants } from '../ui/button';
+import { Settings } from 'lucide-react';
+import Link from 'next/link';
 
 interface UserProps {
   enabledProviders: Record<string, boolean>;
@@ -31,7 +33,13 @@ export function User({ enabledProviders }: UserProps) {
         <span className="font-semibold truncate">{session.user.name}</span>
       </div>
 
-      <SignOutButton />
+      <Link
+        href="/settings"
+        className={buttonVariants({ variant: 'outline', size: 'icon' })}
+        aria-label="Open settings"
+      >
+        <Settings />
+      </Link>
     </div>
   );
 }

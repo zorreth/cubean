@@ -2,6 +2,8 @@ import { Metadata } from 'next';
 import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
+import { SignOutButton } from '@/components/auth/signout-button';
+import { ThemeSelect } from '@/components/theme/theme-select';
 
 export const metadata: Metadata = {
   title: 'Settings – Cubean',
@@ -19,6 +21,16 @@ export default async function Page() {
       <p className="text-muted-foreground text-sm mb-6">
         Update user settings and set up your Cubean experience.
       </p>
+
+      <section className="mb-4">
+        <h2 className="font-bold text-xl mb-2">Theme</h2>
+        <ThemeSelect />
+      </section>
+
+      <section>
+        <h2 className="font-bold text-xl mb-2">Danger Zone</h2>
+        <SignOutButton />
+      </section>
     </main>
   );
 }

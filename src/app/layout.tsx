@@ -4,6 +4,7 @@ import { Hanken_Grotesk, JetBrains_Mono } from 'next/font/google';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { SidebarTrigger } from '@/components/layout/sidebar-trigger';
+import { ThemeProvider } from '@/components/theme/theme-provider';
 import { cn } from '@/lib/utils';
 import NextTopLoader from 'nextjs-toploader';
 
@@ -32,17 +33,20 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         hankenGrotesk.variable,
         jetbrainsMono.variable,
       )}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <NextTopLoader color="#4DB26F" showSpinner={false} />
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <NextTopLoader color="#4DB26F" showSpinner={false} />
 
-        <SidebarProvider>
-          <AppSidebar />
+          <SidebarProvider>
+            <AppSidebar />
 
-          <SidebarInset>{children}</SidebarInset>
+            <SidebarInset>{children}</SidebarInset>
 
-          <SidebarTrigger />
-        </SidebarProvider>
+            <SidebarTrigger />
+          </SidebarProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

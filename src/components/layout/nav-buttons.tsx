@@ -7,7 +7,7 @@ import {
   SidebarMenuButton,
 } from '../ui/sidebar';
 import Link from 'next/link';
-import { Timer, ChartNoAxesColumn, User, Settings } from 'lucide-react';
+import { Timer, ChartNoAxesColumn, User } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
 
@@ -58,17 +58,6 @@ export function NavButtons() {
               >
                 <User />
                 <span>Profile</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                size="lg"
-                render={<Link href="/settings" />}
-                isActive={pathname === '/settings'}
-              >
-                <Settings />
-                <span>Settings</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </>

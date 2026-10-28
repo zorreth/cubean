@@ -13,19 +13,14 @@ import {
   DialogTrigger,
 } from '../ui/dialog';
 import { useRouter } from 'next/navigation';
-import { LogOut } from 'lucide-react';
 
 export function SignOutButton() {
   const router = useRouter();
 
   return (
     <Dialog>
-      <DialogTrigger
-        render={
-          <Button variant="destructive" size="icon" aria-label="Sign out" />
-        }
-      >
-        <LogOut />
+      <DialogTrigger render={<Button variant="destructive" />}>
+        Sign out
       </DialogTrigger>
 
       <DialogContent>
