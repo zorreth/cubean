@@ -17,9 +17,9 @@ import {
 } from '../ui/select';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { createPuzzle, updatePuzzle } from '@/actions/puzzles';
-import { useTransition } from 'react';
+import { useEffect, useTransition } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { puzzleSchema, PuzzleInputs } from '@/lib/schemas';
 import { useRouter } from 'next/navigation';
@@ -37,6 +37,7 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
     register,
     control,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<PuzzleInputs>({
     resolver: zodResolver(puzzleSchema),
@@ -49,8 +50,15 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
 
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-
   const selectPuzzle = useSelectedPuzzleStore((s) => s.selectPuzzle);
+
+  const scrambleType = useWatch({ control, name: 'scrambleType' });
+
+  useEffect(() => {
+    if (scrambleType && scrambleType !== 'none') {
+      setValue('name', mapScramblerName[scrambleType]);
+    }
+  }, [scrambleType, setValue]);
 
   const onSubmit = handleSubmit(async (data) => {
     startTransition(async () => {
@@ -82,17 +90,6 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
     <form onSubmit={onSubmit}>
       <FieldSet>
         <FieldGroup>
-          <Field>
-            <FieldLabel htmlFor="name">Name</FieldLabel>
-            <Input
-              id="name"
-              placeholder="e.g. Cube 4x4"
-              autoComplete="off"
-              {...register('name')}
-            />
-            {errors.name && <FieldError errors={[errors.name]} />}
-          </Field>
-
           <Controller
             control={control}
             name="scrambleType"
@@ -123,6 +120,17 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
           />
 
           <Field>
+            <FieldLabel htmlFor="name">Name</FieldLabel>
+            <Input
+              id="name"
+              placeholder="e.g. Cube 4x4"
+              autoComplete="off"
+              {...register('name')}
+            />
+            {errors.name && <FieldError errors={[errors.name]} />}
+          </Field>
+
+          <Field>
             <FieldLabel htmlFor="color">Color</FieldLabel>
             <Controller
               control={control}
@@ -146,7 +154,7 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
 
           <Field>
             <Button type="submit" disabled={isPending}>
-              {isPending ? 'Creating...' : 'Submit'}
+              {isPending ? (puzzle ? 'Updating...' : 'Creating...') : 'Submit'}
             </Button>
           </Field>
         </FieldGroup>
