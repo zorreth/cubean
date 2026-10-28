@@ -7,26 +7,22 @@ import { toggleFavoritePuzzle } from '@/actions/puzzles';
 import type { Puzzle } from '@/db/schema';
 import { useRouter } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
-import { PuzzleDeleteButton } from './puzzle-delete-button';
-import { PuzzleEditButton } from './puzzle-edit-button';
 import { SolvesList } from '../solves/solves-list';
 import { useSolvesStore } from '@/store/solves';
 import { getAverageOf, getBestTime, getMeanTime, getTimes } from '@/lib/stats';
 import { formatSolveTime } from '@/lib/solve';
-import { AddPuzzleButton } from './add-puzzle-button';
 import { PuzzleSelect } from './puzzle-select';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
+import { PuzzleActions } from './puzzle-actions';
 
 interface PuzzleSidebarContentProps {
   puzzles: Puzzle[];
   favoritePuzzleIds: Set<number>;
-  onClose?: () => void;
 }
 
 export function PuzzleSidebarContent({
   puzzles,
   favoritePuzzleIds,
-  onClose,
 }: PuzzleSidebarContentProps) {
   const router = useRouter();
 
@@ -87,8 +83,6 @@ export function PuzzleSidebarContent({
 
           {puzzle && session && !session.user.isAnonymous && (
             <>
-              <AddPuzzleButton />
-
               <Button
                 variant="secondary"
                 size="icon"
@@ -108,6 +102,8 @@ export function PuzzleSidebarContent({
                   }
                 />
               </Button>
+
+              <PuzzleActions puzzle={puzzle} />
             </>
           )}
         </div>
@@ -117,21 +113,10 @@ export function PuzzleSidebarContent({
 
       <SolvesList bestTime={bestTime} puzzles={puzzles} />
 
-      <div className="flex items-center justify-between border-t px-4 h-12">
-        <span className="text-xs text-muted-foreground">
-          {solves.length} solve
-          {(solves.length === 0 || solves.length > 1) && 's'}
-        </span>
-
-        <div className="flex gap-2">
-          {puzzle?.userId && (
-            <>
-              <PuzzleEditButton puzzle={puzzle} />
-              <PuzzleDeleteButton puzzle={puzzle} onClose={onClose} />
-            </>
-          )}
-        </div>
-      </div>
+      <span className="p-3 border-t text-xs text-muted-foreground">
+        {solves.length} solve
+        {(solves.length === 0 || solves.length > 1) && 's'}
+      </span>
     </div>
   );
 }

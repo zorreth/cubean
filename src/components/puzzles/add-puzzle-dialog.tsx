@@ -1,31 +1,22 @@
 'use client';
 
-import { Plus } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '../ui/dialog';
-import { Button } from '../ui/button';
 import { PuzzleForm } from './puzzle-form';
-import { useState } from 'react';
 
-export function AddPuzzleButton() {
-  const [open, setOpen] = useState(false);
+interface AddPuzzleDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
 
+export function AddPuzzleDialog({ open, onOpenChange }: AddPuzzleDialogProps) {
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger
-        render={
-          <Button variant="secondary" size="icon" aria-label="Add new puzzle" />
-        }
-      >
-        <Plus />
-      </DialogTrigger>
-
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add puzzle</DialogTitle>
@@ -35,7 +26,7 @@ export function AddPuzzleButton() {
           </DialogDescription>
         </DialogHeader>
 
-        <PuzzleForm onSuccess={() => setOpen(false)} />
+        <PuzzleForm onSuccess={() => onOpenChange(false)} />
       </DialogContent>
     </Dialog>
   );

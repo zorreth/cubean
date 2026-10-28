@@ -12,7 +12,7 @@ import {
 import { PuzzleSidebarContent } from './puzzle-sidebar-content';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import type { Puzzle } from '@/db/schema';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { authClient } from '@/lib/auth-client';
 import { useSolvesStore } from '@/store/solves';
 
@@ -25,8 +25,6 @@ export function PuzzleSidebar({
   puzzles,
   favoritePuzzleIds,
 }: PuzzleSidebarProps) {
-  const [open, setOpen] = useState(false);
-
   const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
   const { loadSolves, clearSolves } = useSolvesStore();
 
@@ -48,12 +46,11 @@ export function PuzzleSidebar({
         <PuzzleSidebarContent
           puzzles={puzzles}
           favoritePuzzleIds={favoritePuzzleIds}
-          onClose={() => setOpen(false)}
         />
       </div>
 
       <div className="block lg:hidden">
-        <Sheet open={open} onOpenChange={setOpen}>
+        <Sheet>
           <SheetTrigger
             render={
               <Button
@@ -75,7 +72,6 @@ export function PuzzleSidebar({
             <PuzzleSidebarContent
               puzzles={puzzles}
               favoritePuzzleIds={favoritePuzzleIds}
-              onClose={() => setOpen(false)}
             />
           </SheetContent>
         </Sheet>

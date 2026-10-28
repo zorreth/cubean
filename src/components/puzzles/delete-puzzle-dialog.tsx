@@ -2,7 +2,6 @@
 
 import {
   Dialog,
-  DialogTrigger,
   DialogContent,
   DialogTitle,
   DialogDescription,
@@ -10,21 +9,22 @@ import {
   DialogFooter,
 } from '../ui/dialog';
 import { Button } from '../ui/button';
-import { Trash } from 'lucide-react';
-import type { Puzzle } from '@/db/schema';
 import { useRouter } from 'next/navigation';
 import { deletePuzzle } from '@/actions/puzzles';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
+import { Puzzle } from '@/db/schema';
 
-interface PuzzleDeleteButtonProps {
+interface DeletePuzzleDialogProps {
   puzzle: Puzzle;
-  onClose?: () => void;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }
 
-export function PuzzleDeleteButton({
+export function DeletePuzzleDialog({
   puzzle,
-  onClose,
-}: PuzzleDeleteButtonProps) {
+  open,
+  onOpenChange,
+}: DeletePuzzleDialogProps) {
   const router = useRouter();
 
   const selectPuzzle = useSelectedPuzzleStore((s) => s.selectPuzzle);
@@ -34,24 +34,10 @@ export function PuzzleDeleteButton({
 
     router.refresh();
     selectPuzzle(null);
-
-    onClose?.();
   };
 
   return (
-    <Dialog>
-      <DialogTrigger
-        render={
-          <Button
-            variant="destructive"
-            size="icon-sm"
-            aria-label="Delete puzzle"
-          />
-        }
-      >
-        <Trash />
-      </DialogTrigger>
-
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogTitle>Delete puzzle?</DialogTitle>
         <DialogDescription className="min-w-0">
