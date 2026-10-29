@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-type TimerState = 'idle' | 'preparing' | 'ready' | 'running';
+type TimerState = 'idle' | 'preparing' | 'ready' | 'inspection' | 'running';
 
 interface TimerStateStore {
   timerState: TimerState;

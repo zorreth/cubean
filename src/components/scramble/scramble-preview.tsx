@@ -47,7 +47,11 @@ export function ScramblePreview({ puzzles }: ScramblePreviewProps) {
   return (
     <div
       ref={scramblePreview}
-      className={timerState === 'running' || isLoading ? 'hidden' : undefined}
+      className={
+        timerState === 'running' || timerState === 'inspection' || isLoading
+          ? 'hidden'
+          : undefined
+      }
     ></div>
   );
 }

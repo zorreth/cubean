@@ -18,6 +18,7 @@ import { Trophy } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { authClient } from '@/lib/auth-client';
 import { useSettingsStore } from '@/store/settings';
+import { Penalty } from '@/lib/solve';
 
 // Time (in ms) the user has to hold the spacebar before the timer starts
 const READY_TIME = 600;
@@ -30,6 +31,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
   const [elapsedMs, setElapsedMs] = useState(0);
   const [isSaving, setIsSaving] = useState(false);
   const [showBestBadge, setShowBestBadge] = useState(false);
+  const [penalty, setPenalty] = useState<Penalty>(null);
 
   const startedAt = useRef<Date | null>(null);
   const pressedAt = useRef<Date | null>(null);
@@ -61,28 +63,61 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
   const startTimer = useCallback(() => {
     if (!pressedAt.current) return;
 
+    // Cancel short hold.
     if (
       timerState === 'preparing' &&
       Date.now() - pressedAt.current.getTime() < READY_TIME &&
       pressTimeout.current
     ) {
       clearTimeout(pressTimeout.current);
+      pressTimeout.current = null;
       setTimerState('idle');
+      return;
     }
 
-    if (timerState === 'ready') {
-      startedAt.current = new Date();
+    if (timerState !== 'ready' && timerState !== 'inspection') {
+      return;
+    }
+
+    // Clear any previous interval.
+    if (timerInterval.current) {
+      clearInterval(timerInterval.current);
+      timerInterval.current = null;
+    }
+
+    const inspectionStartedAt = startedAt.current;
+
+    startedAt.current = new Date();
+    setElapsedMs(0);
+    setDisabled(true);
+    setPenalty(null);
+
+    if (settings.isInspectionEnabled) {
+      if (timerState === 'inspection') {
+        const inspectionMs = inspectionStartedAt
+          ? Date.now() - inspectionStartedAt.getTime()
+          : 0;
+
+        setPenalty(
+          inspectionMs > 17_000
+            ? 'dnf'
+            : inspectionMs > 15_000
+              ? 'plus_two'
+              : null,
+        );
+        setTimerState('running');
+      } else {
+        setTimerState('inspection');
+      }
+    } else {
       setTimerState('running');
-
-      setDisabled(true);
-
-      timerInterval.current = setInterval(() => {
-        if (startedAt.current) {
-          setElapsedMs(Date.now() - startedAt.current.getTime());
-        }
-      }, 10);
     }
-  }, [setDisabled, setTimerState, timerState]);
+
+    timerInterval.current = setInterval(() => {
+      if (!startedAt.current) return;
+      setElapsedMs(Date.now() - startedAt.current.getTime());
+    }, 10);
+  }, [setDisabled, setTimerState, timerState, settings.isInspectionEnabled]);
 
   const stopTimer = useCallback(async () => {
     if (!timerInterval.current || !startedAt.current) return;
@@ -115,6 +150,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
           time,
           scramble,
           puzzleId: selectedPuzzleId,
+          penalty,
         });
 
         addSolve(newSolve);
@@ -141,6 +177,8 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
         setIsSaving(false);
       }
     }
+
+    pressedAt.current = null;
   }, [
     solves,
     addSolve,
@@ -152,6 +190,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
     updateScramble,
     session,
     settings.isPBEffectDisabled,
+    penalty,
   ]);
 
   useEffect(() => {
@@ -159,6 +198,10 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
       if (e.code === 'Space') e.preventDefault();
 
       if (e.repeat || e.altKey || e.metaKey || e.ctrlKey) return;
+
+      if (e.code === 'Space' && timerState === 'inspection') {
+        startTimer();
+      }
 
       if (timerState === 'running') {
         stopTimer();
@@ -183,15 +226,18 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
       window.removeEventListener('keydown', onKeydown);
       window.removeEventListener('keyup', onKeyup);
     };
-  }, [
-    timerState,
-    pressedAt,
-    startedAt,
-    pressTimeout,
-    prepareTimer,
-    startTimer,
-    stopTimer,
-  ]);
+  }, [timerState, prepareTimer, startTimer, stopTimer]);
+
+  useEffect(() => {
+    return () => {
+      if (timerInterval.current) {
+        clearInterval(timerInterval.current);
+      }
+      if (pressTimeout.current) {
+        clearTimeout(pressTimeout.current);
+      }
+    };
+  }, []);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -218,8 +264,9 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
   const onPointerCancel = () => {
     if (pressTimeout.current) {
       clearTimeout(pressTimeout.current);
+      pressTimeout.current = null;
     }
-
+    pressedAt.current = null;
     setTimerState('idle');
   };
 

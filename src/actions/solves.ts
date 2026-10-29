@@ -5,7 +5,7 @@ import { db } from '@/db';
 import { headers } from 'next/headers';
 import { auth } from '@/lib/auth';
 import { and, desc, eq } from 'drizzle-orm';
-import { Penalty } from '@/lib/solve';
+import { penalties, Penalty } from '@/lib/solve';
 import { type Solve, solve } from '@/db/schema';
 
 const newestSolvesFirst = [desc(solve.createdAt), desc(solve.id)] as const;
@@ -14,6 +14,7 @@ const createSolveSchema = z.object({
   time: z.number().int().positive(),
   scramble: z.string().nullable(),
   puzzleId: z.number().int().positive(),
+  penalty: z.enum(penalties).nullable(),
 });
 
 type CreateSolveInputs = z.infer<typeof createSolveSchema>;

@@ -10,20 +10,11 @@ export function TimerSettings() {
   return (
     <div className="grid gap-2 max-w-fit">
       <div className="flex justify-between items-center gap-6">
-        <Label htmlFor="zen-mode">Enable Zen mode</Label>
+        <Label htmlFor="inspection-timer">Enable inspection timer</Label>
         <Switch
-          id="zen-mode"
-          checked={settings.isZenModeEnabled}
-          onCheckedChange={settings.setIsZenModeEnabled}
-        />
-      </div>
-
-      <div className="flex justify-between items-center gap-6">
-        <Label htmlFor="pb-confetti">Disable PB confetti effect</Label>
-        <Switch
-          id="pb-confetti"
-          checked={settings.isPBEffectDisabled}
-          onCheckedChange={settings.setIsPBEffectDisabled}
+          id="inspection-timer"
+          checked={settings.isInspectionEnabled}
+          onCheckedChange={settings.setIsInspectionEnabled}
         />
       </div>
 
@@ -37,11 +28,11 @@ export function TimerSettings() {
       </div>
 
       <div className="flex justify-between items-center gap-6">
-        <Label htmlFor="inspection-timer">Enable inspection timer</Label>
+        <Label htmlFor="pb-confetti">Disable PB confetti effect</Label>
         <Switch
-          id="inspection-timer"
-          checked={settings.isInspectionEnabled}
-          onCheckedChange={settings.setIsInspectionEnabled}
+          id="pb-confetti"
+          checked={settings.isPBEffectDisabled}
+          onCheckedChange={settings.setIsPBEffectDisabled}
         />
       </div>
     </div>
