@@ -17,6 +17,7 @@ import { getBestTime, getTimes } from '@/lib/stats';
 import { Trophy } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { authClient } from '@/lib/auth-client';
+import { useSettingsStore } from '@/store/settings';
 
 // Time (in ms) the user has to hold the spacebar before the timer starts
 const READY_TIME = 600;
@@ -42,6 +43,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
   const { solves, addSolve } = useSolvesStore();
+  const settings = useSettingsStore();
 
   const { data: session, isPending } = authClient.useSession();
 
@@ -121,12 +123,14 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
         const previousBest = getBestTime(previousTimes) || Infinity;
 
         if (time < previousBest) {
-          confetti({
-            particleCount: 100,
-            spread: 100,
-            startVelocity: 35,
-            disableForReducedMotion: true,
-          });
+          if (!settings.isPBEffectDisabled) {
+            confetti({
+              particleCount: 100,
+              spread: 100,
+              startVelocity: 35,
+              disableForReducedMotion: true,
+            });
+          }
 
           setShowBestBadge(true);
           setTimeout(() => setShowBestBadge(false), 1000);
@@ -147,6 +151,7 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
     setTimerState,
     updateScramble,
     session,
+    settings.isPBEffectDisabled,
   ]);
 
   useEffect(() => {

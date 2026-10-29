@@ -2,6 +2,7 @@
 
 import { formatSolveTime, getPenaltyAdjustedTime } from '@/lib/solve';
 import { cn } from '@/lib/utils';
+import { useSettingsStore } from '@/store/settings';
 import { useSolvesStore } from '@/store/solves';
 import { useTimerStateStore } from '@/store/timer-state';
 
@@ -13,6 +14,8 @@ interface TimerProps {
 export function Timer({ elapsedMs, isSaving }: TimerProps) {
   const timerState = useTimerStateStore((s) => s.timerState);
   const solves = useSolvesStore((s) => s.solves);
+
+  const isTimeHidden = useSettingsStore((s) => s.isTimeHidden);
 
   const latestSolve = solves[0] ?? null;
   const adjustedLatestTime = latestSolve
@@ -28,7 +31,11 @@ export function Timer({ elapsedMs, isSaving }: TimerProps) {
       )}
     >
       {timerState === 'running' || isSaving ? (
-        formatSolveTime(elapsedMs)
+        isTimeHidden ? (
+          'Solve!'
+        ) : (
+          formatSolveTime(elapsedMs)
+        )
       ) : latestSolve ? (
         adjustedLatestTime === null ? (
           <s>DNF</s>
