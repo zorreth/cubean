@@ -6,7 +6,7 @@ import { AppSidebar } from '@/components/layout/app-sidebar';
 import { SidebarTrigger } from '@/components/layout/sidebar-trigger';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { cn } from '@/lib/utils';
-import NextTopLoader from 'nextjs-toploader';
+import HolyLoader from 'holy-loader';
 
 const hankenGrotesk = Hanken_Grotesk({
   subsets: ['latin'],
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <NextTopLoader color="#4DB26F" showSpinner={false} />
+          <HolyLoader color="#4db26f" showSpinner={false} />
 
           <SidebarProvider>
             <AppSidebar />
