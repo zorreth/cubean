@@ -151,15 +151,15 @@ export function TimerArea({ puzzles }: TimerAreaProps) {
 
   useEffect(() => {
     const onKeydown = (e: KeyboardEvent) => {
+      if (e.code === 'Space') e.preventDefault();
+
       if (e.repeat || e.altKey || e.metaKey || e.ctrlKey) return;
 
       if (timerState === 'running') {
-        e.preventDefault();
         stopTimer();
       }
 
       if (e.code === 'Space' && timerState === 'idle') {
-        e.preventDefault();
         prepareTimer();
       }
     };
