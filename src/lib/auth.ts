@@ -10,6 +10,8 @@ const {
   DISCORD_CLIENT_SECRET,
   GOOGLE_CLIENT_ID,
   GOOGLE_CLIENT_SECRET,
+  GITHUB_CLIENT_ID,
+  GITHUB_CLIENT_SECRET,
 } = process.env;
 
 const socialProviders: SocialProviders = {};
@@ -25,6 +27,13 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
   socialProviders.google = {
     clientId: GOOGLE_CLIENT_ID,
     clientSecret: GOOGLE_CLIENT_SECRET,
+  };
+}
+
+if (GITHUB_CLIENT_ID && GITHUB_CLIENT_SECRET) {
+  socialProviders.github = {
+    clientId: GITHUB_CLIENT_ID,
+    clientSecret: GITHUB_CLIENT_SECRET,
   };
 }
 
@@ -57,11 +66,8 @@ export const auth = betterAuth({
 
 export function getEnabledProviders(): Record<string, boolean> {
   return {
-    discord: Boolean(
-      process.env.DISCORD_CLIENT_ID && process.env.DISCORD_CLIENT_SECRET,
-    ),
-    google: Boolean(
-      process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET,
-    ),
+    discord: Boolean(DISCORD_CLIENT_ID && DISCORD_CLIENT_SECRET),
+    google: Boolean(GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET),
+    github: Boolean(GITHUB_CLIENT_ID && GITHUB_CLIENT_SECRET),
   };
 }

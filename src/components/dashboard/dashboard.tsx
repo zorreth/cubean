@@ -92,35 +92,39 @@ export function Dashboard({
         </Select>
       </div>
 
-      {activePuzzleId === null ? (
-        <>
-          <PuzzlesCards puzzles={puzzles} solves={visibleSolves} />
+      {visibleSolves.length > 0 ? (
+        activePuzzleId === null ? (
+          <>
+            <PuzzlesCards puzzles={puzzles} solves={visibleSolves} />
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <SolvesPerPuzzleChart solves={visibleSolves} puzzles={puzzles} />
-            <ActivityHeatmap solves={solves} />
-          </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <SolvesPerPuzzleChart solves={visibleSolves} puzzles={puzzles} />
+              <ActivityHeatmap solves={solves} />
+            </div>
 
-          <AllPuzzleSolvesChart
-            solves={solves}
-            puzzles={puzzles}
-            sliceEnd={rangeSize}
-          />
-        </>
+            <AllPuzzleSolvesChart
+              solves={solves}
+              puzzles={puzzles}
+              sliceEnd={rangeSize}
+            />
+          </>
+        ) : (
+          <>
+            <StatsCards solves={visibleSolves} />
+            <SolvesChart
+              solves={selectedSolves}
+              puzzles={puzzles}
+              sliceEnd={rangeSize}
+            />
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <TimeDistributionChart solves={visibleSolves} />
+              <ActivityHeatmap solves={selectedSolves} />
+            </div>
+          </>
+        )
       ) : (
-        <>
-          <StatsCards solves={visibleSolves} />
-          <SolvesChart
-            solves={selectedSolves}
-            puzzles={puzzles}
-            sliceEnd={rangeSize}
-          />
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <TimeDistributionChart solves={visibleSolves} />
-            <ActivityHeatmap solves={selectedSolves} />
-          </div>
-        </>
+        <strong className="text-center">No solves found</strong>
       )}
     </div>
   );

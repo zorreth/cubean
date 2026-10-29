@@ -4,7 +4,9 @@ import { Hanken_Grotesk, JetBrains_Mono } from 'next/font/google';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { SidebarTrigger } from '@/components/layout/sidebar-trigger';
+import { ThemeProvider } from '@/components/theme/theme-provider';
 import { cn } from '@/lib/utils';
+import HolyLoader from 'holy-loader';
 
 const hankenGrotesk = Hanken_Grotesk({
   subsets: ['latin'],
@@ -31,15 +33,20 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         hankenGrotesk.variable,
         jetbrainsMono.variable,
       )}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <SidebarProvider>
-          <AppSidebar />
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <HolyLoader color="#4db26f" showSpinner={false} />
 
-          <SidebarInset>{children}</SidebarInset>
+          <SidebarProvider>
+            <AppSidebar />
 
-          <SidebarTrigger />
-        </SidebarProvider>
+            <SidebarInset>{children}</SidebarInset>
+
+            <SidebarTrigger />
+          </SidebarProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

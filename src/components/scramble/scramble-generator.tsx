@@ -36,7 +36,7 @@ export function ScrambleGenerator({ puzzles }: ScrambleGeneratorProps) {
     <div
       className={cn(
         'flex flex-col items-center gap-4',
-        timerState === 'running' && 'hidden',
+        (timerState === 'running' || timerState === 'inspection') && 'hidden',
       )}
     >
       {isLoading ? (

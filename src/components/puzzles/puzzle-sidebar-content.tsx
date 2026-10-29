@@ -7,31 +7,33 @@ import { toggleFavoritePuzzle } from '@/actions/puzzles';
 import type { Puzzle } from '@/db/schema';
 import { useRouter } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
-import { PuzzleDeleteButton } from './puzzle-delete-button';
-import { PuzzleEditButton } from './puzzle-edit-button';
 import { SolvesList } from '../solves/solves-list';
 import { useSolvesStore } from '@/store/solves';
 import { getAverageOf, getBestTime, getMeanTime, getTimes } from '@/lib/stats';
 import { formatSolveTime } from '@/lib/solve';
+import { PuzzleSelect } from './puzzle-select';
+import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
+import { PuzzleActions } from './puzzle-actions';
 
 interface PuzzleSidebarContentProps {
-  puzzle: Puzzle;
   puzzles: Puzzle[];
-  isFavorite: boolean;
-  onClose?: () => void;
+  favoritePuzzleIds: Set<number>;
 }
 
 export function PuzzleSidebarContent({
-  puzzle,
   puzzles,
-  isFavorite,
-  onClose,
+  favoritePuzzleIds,
 }: PuzzleSidebarContentProps) {
   const router = useRouter();
 
   const { data: session } = authClient.useSession();
 
   const solves = useSolvesStore((s) => s.solves);
+  const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
+
+  const puzzle = puzzles.find((puzzle) => puzzle.id === selectedPuzzleId);
+
+  const isFavorite = puzzle ? favoritePuzzleIds.has(puzzle.id) : false;
 
   const times = getTimes(solves);
 
@@ -72,43 +74,49 @@ export function PuzzleSidebarContent({
         ))}
       </div>
 
-      <Separator />
+      <div className="grid gap-2 px-4 pb-4">
+        <div className="flex gap-1">
+          <PuzzleSelect
+            puzzles={puzzles}
+            favoritePuzzleIds={favoritePuzzleIds}
+          />
 
-      <SolvesList bestTime={bestTime} puzzles={puzzles} />
-
-      <div className="flex items-center justify-between border-t px-4 h-12">
-        <span className="text-xs text-muted-foreground">
-          {solves.length} solve
-          {(solves.length === 0 || solves.length > 1) && 's'}
-        </span>
-
-        <div className="flex gap-2">
-          {session && !session.user.isAnonymous && (
-            <Button
-              variant="outline"
-              size="icon-sm"
-              onClick={async () => {
-                await toggleFavoritePuzzle(puzzle.id);
-                router.refresh();
-              }}
-              aria-label={
-                isFavorite ? 'Remove from favorites' : 'Mark puzzle as favorite'
-              }
-            >
-              <Star
-                className={isFavorite ? 'text-yellow-400 fill-yellow-400' : ''}
-              />
-            </Button>
-          )}
-
-          {puzzle.userId && (
+          {puzzle && session && !session.user.isAnonymous && (
             <>
-              <PuzzleEditButton puzzle={puzzle} />
-              <PuzzleDeleteButton puzzle={puzzle} onClose={onClose} />
+              <Button
+                variant="secondary"
+                size="icon"
+                onClick={async () => {
+                  await toggleFavoritePuzzle(puzzle.id);
+                  router.refresh();
+                }}
+                aria-label={
+                  isFavorite
+                    ? 'Remove from favorites'
+                    : 'Mark puzzle as favorite'
+                }
+              >
+                <Star
+                  className={
+                    isFavorite ? 'text-yellow-400 fill-yellow-400' : ''
+                  }
+                />
+              </Button>
+
+              <PuzzleActions puzzle={puzzle} />
             </>
           )}
         </div>
       </div>
+
+      <Separator />
+
+      <SolvesList bestTime={bestTime} puzzles={puzzles} />
+
+      <span className="p-3 border-t text-xs text-muted-foreground">
+        {solves.length} solve
+        {(solves.length === 0 || solves.length > 1) && 's'}
+      </span>
     </div>
   );
 }

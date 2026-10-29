@@ -12,12 +12,9 @@ import {
 import { PuzzleSidebarContent } from './puzzle-sidebar-content';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import type { Puzzle } from '@/db/schema';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { authClient } from '@/lib/auth-client';
 import { useSolvesStore } from '@/store/solves';
-import { PuzzleSelect } from './puzzle-select';
-import { AddPuzzleButton } from './add-puzzle-button';
-import { Separator } from '../ui/separator';
 
 interface PuzzleSidebarProps {
   puzzles: Puzzle[];
@@ -28,11 +25,7 @@ export function PuzzleSidebar({
   puzzles,
   favoritePuzzleIds,
 }: PuzzleSidebarProps) {
-  const [open, setOpen] = useState(false);
-
   const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
-  const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
-
   const { loadSolves, clearSolves } = useSolvesStore();
 
   const { data: session } = authClient.useSession();
@@ -47,33 +40,17 @@ export function PuzzleSidebar({
     }
   }, [selectedPuzzleId, session, loadSolves, clearSolves]);
 
-  const isFavorite =
-    selectedPuzzleId !== null ? favoritePuzzleIds.has(selectedPuzzleId) : false;
-
   return (
     <>
       <div className="hidden lg:flex flex-col bg-sidebar h-full min-h-0 w-80 border-l">
-        <div className="grid gap-2 px-4 pt-4">
-          <PuzzleSelect
-            puzzles={puzzles}
-            favoritePuzzleIds={favoritePuzzleIds}
-          />
-
-          {session && !session.user.isAnonymous && <AddPuzzleButton />}
-        </div>
-
-        {selectedPuzzle && (
-          <PuzzleSidebarContent
-            puzzle={selectedPuzzle}
-            puzzles={puzzles}
-            isFavorite={isFavorite}
-            onClose={() => setOpen(false)}
-          />
-        )}
+        <PuzzleSidebarContent
+          puzzles={puzzles}
+          favoritePuzzleIds={favoritePuzzleIds}
+        />
       </div>
 
       <div className="block lg:hidden">
-        <Sheet open={open} onOpenChange={setOpen}>
+        <Sheet>
           <SheetTrigger
             render={
               <Button
@@ -88,29 +65,14 @@ export function PuzzleSidebar({
           </SheetTrigger>
 
           <SheetContent>
-            <SheetHeader className="pb-0">
+            <SheetHeader className="pt-4 pb-0">
               <SheetTitle>Puzzle</SheetTitle>
             </SheetHeader>
 
-            <div className="grid gap-2 p-4">
-              <PuzzleSelect
-                puzzles={puzzles}
-                favoritePuzzleIds={favoritePuzzleIds}
-              />
-
-              {session && <AddPuzzleButton />}
-            </div>
-
-            <Separator />
-
-            {selectedPuzzle && (
-              <PuzzleSidebarContent
-                puzzle={selectedPuzzle}
-                puzzles={puzzles}
-                isFavorite={isFavorite}
-                onClose={() => setOpen(false)}
-              />
-            )}
+            <PuzzleSidebarContent
+              puzzles={puzzles}
+              favoritePuzzleIds={favoritePuzzleIds}
+            />
           </SheetContent>
         </Sheet>
       </div>
