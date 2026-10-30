@@ -11,27 +11,29 @@ import {
 import { Button } from '../ui/button';
 import { authClient } from '@/lib/auth-client';
 import { LogIn } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 interface SignInButtonProps {
   enabledProviders: Record<string, boolean>;
 }
 
 export function SignInButton({ enabledProviders }: SignInButtonProps) {
+  const t = useTranslations('SignInDialog');
+
   return (
     <Dialog>
       <DialogTrigger render={<Button size="lg" className="flex-1" />}>
-        <LogIn /> Sign In
+        <LogIn /> {t('button')}
       </DialogTrigger>
 
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="text-center text-xl font-semibold">
-            Sign into Cubean
+            {t('title')}
           </DialogTitle>
 
           <DialogDescription className="text-center">
-            Sync your sessions across devices, build your public profile, track
-            your progress & more!
+            {t('description')}
           </DialogDescription>
         </DialogHeader>
 
@@ -43,7 +45,7 @@ export function SignInButton({ enabledProviders }: SignInButtonProps) {
               onClick={() => authClient.signIn.social({ provider: 'discord' })}
             >
               <DiscordIcon />
-              Sign In with Discord
+              {t('discord')}
             </Button>
           )}
 
@@ -54,7 +56,7 @@ export function SignInButton({ enabledProviders }: SignInButtonProps) {
               onClick={() => authClient.signIn.social({ provider: 'google' })}
             >
               <GoogleIcon />
-              Sign In with Google
+              {t('google')}
             </Button>
           )}
 
@@ -65,13 +67,13 @@ export function SignInButton({ enabledProviders }: SignInButtonProps) {
               onClick={() => authClient.signIn.social({ provider: 'github' })}
             >
               <GitHubIcon />
-              Sign In with GitHub
+              {t('github')}
             </Button>
           )}
         </div>
 
         <span className="text-center text-xs text-muted-foreground">
-          We only read your profile name, avatar and email.
+          {t('footer')}
         </span>
       </DialogContent>
     </Dialog>

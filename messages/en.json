@@ -2,6 +2,21 @@
   "Sidebar": {
     "timer": "Timer",
     "dashboard": "Dashboard",
-    "profile": "Profile"
+    "profile": "Profile",
+    "settingsLabel": "Open settings"
+  },
+  "CTA": {
+    "title": "Enjoying Cubean?",
+    "description": "Sign up to sync your solves, get a public profile, and track your progress.",
+    "closeLabel": "Dismiss sign-up prompt"
+  },
+  "SignInDialog": {
+    "button": "Sign In",
+    "title": "Sign into Cubean",
+    "description": "Sync your sessions across devices, build your public profile, track your progress & more!",
+    "discord": "Sign In with Discord",
+    "google": "Sign In with Google",
+    "github": "Sign In with GitHub",
+    "footer": "We only read your profile name, avatar and email."
   }
 }

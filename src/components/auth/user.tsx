@@ -6,6 +6,7 @@ import { authClient } from '@/lib/auth-client';
 import { buttonVariants } from '../ui/button';
 import { Settings } from 'lucide-react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 
 interface UserProps {
   enabledProviders: Record<string, boolean>;
@@ -13,6 +14,8 @@ interface UserProps {
 
 export function User({ enabledProviders }: UserProps) {
   const { data: session, isPending } = authClient.useSession();
+
+  const t = useTranslations('Sidebar');
 
   if (isPending) return null;
 
@@ -24,7 +27,7 @@ export function User({ enabledProviders }: UserProps) {
         <Link
           href="/settings"
           className={buttonVariants({ variant: 'outline', size: 'icon-lg' })}
-          aria-label="Open settings"
+          aria-label={t('settingsLabel')}
         >
           <Settings />
         </Link>
@@ -48,7 +51,7 @@ export function User({ enabledProviders }: UserProps) {
       <Link
         href="/settings"
         className={buttonVariants({ variant: 'outline', size: 'icon' })}
-        aria-label="Open settings"
+        aria-label={t('settingsLabel')}
       >
         <Settings />
       </Link>
