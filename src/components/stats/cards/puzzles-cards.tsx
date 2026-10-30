@@ -12,7 +12,7 @@ interface PuzzlesCardsProps {
 }
 
 export function PuzzlesCards({ puzzles, solves }: PuzzlesCardsProps) {
-  const t = useTranslations('Progress.statsCards');
+  const t = useTranslations('Stats.statsCards');
   const locale = useLocale();
 
   const solveCounts = solves.reduce<Record<string, number>>((counts, solve) => {

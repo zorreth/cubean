@@ -18,7 +18,7 @@ interface StatsCardsProps {
 }
 
 export function StatsCards({ solves }: StatsCardsProps) {
-  const t = useTranslations('Progress.statsCards');
+  const t = useTranslations('Stats.statsCards');
   const locale = useLocale();
 
   const times = getTimes(solves);

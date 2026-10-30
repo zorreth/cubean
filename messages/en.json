@@ -1,7 +1,7 @@
 {
   "Sidebar": {
     "timer": "Timer",
-    "progress": "Progress",
+    "stats": "Statistics",
     "profile": "Profile",
     "settingsLabel": "Open settings"
   },
@@ -51,8 +51,8 @@
       }
     }
   },
-  "Progress": {
-    "title": "Progress",
+  "Stats": {
+    "title": "Statistics",
     "description": "Track your puzzle-solving progress with charts that show how your solve times change over time.",
     "noSolves": "No solves found.",
     "all": "All",

@@ -16,7 +16,7 @@ export function PuzzleSelect({
   selectedPuzzleId,
   onPuzzleChange,
 }: PuzzleSelectProps) {
-  const t = useTranslations('Progress');
+  const t = useTranslations('Stats');
 
   return (
     <ToggleGroup

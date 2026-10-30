@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { getAvailablePuzzles } from '@/actions/puzzles';
 import { getAllSolves } from '@/actions/solves';
-import { MyProgress } from './my-progress';
+import { MyStats } from './my-stats';
 import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
@@ -20,7 +20,7 @@ export default async function Page() {
   const puzzles = await getAvailablePuzzles();
   const solves = await getAllSolves();
 
-  const t = await getTranslations('Progress');
+  const t = await getTranslations('Stats');
 
   return (
     <main className="px-6 py-8">
@@ -28,7 +28,7 @@ export default async function Page() {
 
       <p className="text-muted-foreground text-sm mb-6">{t('description')}</p>
 
-      <MyProgress puzzles={puzzles} solves={solves} />
+      <MyStats puzzles={puzzles} solves={solves} />
     </main>
   );
 }

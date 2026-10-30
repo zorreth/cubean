@@ -28,7 +28,7 @@ interface ProgressProps {
   onPuzzleChange: (puzzleId: number | null) => void;
 }
 
-export function Progress({
+export function Stats({
   puzzles,
   solves,
   selectedPuzzleId,
@@ -36,7 +36,7 @@ export function Progress({
 }: ProgressProps) {
   const [timeRange, setTimeRange] = useState('all');
 
-  const t = useTranslations('Progress');
+  const t = useTranslations('Stats');
 
   const activePuzzleId = puzzles.some(
     (puzzle) => puzzle.id === selectedPuzzleId,
