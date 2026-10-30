@@ -9,7 +9,7 @@ import {
   SelectValue,
   SelectGroup,
   SelectItem,
-} from '../ui/select';
+} from '@/components/ui/select';
 
 const items = [
   { label: 'System', value: 'system' },
@@ -21,7 +21,7 @@ const emptySubscribe = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-export function ThemeSelect() {
+export function ThemeSelector() {
   const mounted = useSyncExternalStore(
     emptySubscribe,
     getClientSnapshot,
@@ -40,7 +40,7 @@ export function ThemeSelect() {
       onValueChange={(v) => setTheme(v ?? 'system')}
       disabled={!mounted}
     >
-      <SelectTrigger className="w-full max-w-48">
+      <SelectTrigger>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

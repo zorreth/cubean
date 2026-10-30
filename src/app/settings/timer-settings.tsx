@@ -8,8 +8,8 @@ export function TimerSettings() {
   const settings = useSettingsStore();
 
   return (
-    <div className="grid gap-2 max-w-fit">
-      <div className="flex justify-between items-center gap-6">
+    <div className="grid gap-2 max-w-80">
+      <div className="flex justify-between items-center">
         <Label htmlFor="inspection-timer">Enable inspection timer</Label>
         <Switch
           id="inspection-timer"
@@ -18,7 +18,7 @@ export function TimerSettings() {
         />
       </div>
 
-      <div className="flex justify-between items-center gap-6">
+      <div className="flex justify-between items-center">
         <Label htmlFor="hide-time">Hide time during solve</Label>
         <Switch
           id="hide-time"
@@ -27,7 +27,7 @@ export function TimerSettings() {
         />
       </div>
 
-      <div className="flex justify-between items-center gap-6">
+      <div className="flex justify-between items-center">
         <Label htmlFor="pb-confetti">Disable PB confetti effect</Label>
         <Switch
           id="pb-confetti"

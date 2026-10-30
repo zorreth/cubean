@@ -3,8 +3,8 @@ import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { SignOutButton } from '@/components/auth/signout-button';
-import { ThemeSelect } from '@/components/theme/theme-select';
 import { TimerSettings } from './timer-settings';
+import { AppearanceSettings } from './appearance-settings';
 
 export const metadata: Metadata = {
   title: 'Settings – Cubean',
@@ -23,20 +23,22 @@ export default async function Page() {
         Update user settings and set up your Cubean experience.
       </p>
 
-      <section className="mb-4">
-        <h2 className="font-bold text-xl mb-2">Timer</h2>
-        <TimerSettings />
-      </section>
+      <div className="space-y-8">
+        <section>
+          <h2 className="font-bold text-xl mb-2">Timer</h2>
+          <TimerSettings />
+        </section>
 
-      <section className="mb-4">
-        <h2 className="font-bold text-xl mb-2">Theme</h2>
-        <ThemeSelect />
-      </section>
+        <section>
+          <h2 className="font-bold text-xl mb-2">Appearance & Language</h2>
+          <AppearanceSettings />
+        </section>
 
-      <section>
-        <h2 className="font-bold text-xl mb-2">Danger Zone</h2>
-        <SignOutButton />
-      </section>
+        <section>
+          <h2 className="font-bold text-xl mb-2">Danger Zone</h2>
+          <SignOutButton />
+        </section>
+      </div>
     </main>
   );
 }

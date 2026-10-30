@@ -1,1 +1,7 @@
-{}
+{
+  "Sidebar": {
+    "timer": "Timer",
+    "dashboard": "Dashboard",
+    "profile": "Profile"
+  }
+}

@@ -10,8 +10,10 @@ import Link from 'next/link';
 import { Timer, ChartNoAxesColumn, User } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
+import { useTranslations } from 'next-intl';
 
 export function NavButtons() {
+  const t = useTranslations('Sidebar');
   const pathname = usePathname();
 
   const { data: session } = authClient.useSession();
@@ -26,7 +28,7 @@ export function NavButtons() {
             isActive={pathname === '/'}
           >
             <Timer />
-            <span>Timer</span>
+            <span>{t('timer')}</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
 
@@ -39,7 +41,7 @@ export function NavButtons() {
                 isActive={pathname === '/dashboard'}
               >
                 <ChartNoAxesColumn />
-                <span>Dashboard</span>
+                <span>{t('dashboard')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
 
@@ -57,7 +59,7 @@ export function NavButtons() {
                 }
               >
                 <User />
-                <span>Profile</span>
+                <span>{t('profile')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </>
