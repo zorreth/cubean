@@ -1,9 +1,7 @@
 'use server';
 
+import { Locale } from '@/i18n/request';
 import { cookies } from 'next/headers';
-import { locales } from './request';
-
-export type Locale = (typeof locales)[number];
 
 export async function setUserLocale(locale: Locale) {
   const cookieStore = await cookies();

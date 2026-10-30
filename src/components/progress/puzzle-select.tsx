@@ -3,6 +3,7 @@
 import type { Puzzle } from '@/db/schema';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Separator } from '../ui/separator';
+import { useTranslations } from 'next-intl';
 
 interface PuzzleSelectProps {
   puzzles: Puzzle[];
@@ -15,6 +16,8 @@ export function PuzzleSelect({
   selectedPuzzleId,
   onPuzzleChange,
 }: PuzzleSelectProps) {
+  const t = useTranslations('Progress');
+
   return (
     <ToggleGroup
       value={[selectedPuzzleId === null ? 'all' : String(selectedPuzzleId)]}
@@ -25,7 +28,7 @@ export function PuzzleSelect({
       variant="outline"
       className="w-full min-w-0 max-w-full overflow-x-auto scrollbar-none overflow-y-hidden md:flex-1"
     >
-      <ToggleGroupItem value="all">All</ToggleGroupItem>
+      <ToggleGroupItem value="all">{t('all')}</ToggleGroupItem>
 
       <Separator orientation="vertical" />
 

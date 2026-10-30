@@ -1,7 +1,7 @@
 'use client';
 
 import type { Solve } from '@/db/schema';
-import { formatSolveTime, formatTotalTime } from '@/lib/solve';
+import { formatSolveTime, formatRelativeTime } from '@/lib/solve';
 import {
   getAverageOf,
   getBestAverageOf,
@@ -10,12 +10,17 @@ import {
   getTimes,
 } from '@/lib/stats';
 import { DashboardCard, DashboardCards } from './dashboard-cards';
+import { useLocale, useTranslations } from 'next-intl';
+import { Locale } from '@/i18n/request';
 
 interface StatsCardsProps {
   solves: Solve[];
 }
 
 export function StatsCards({ solves }: StatsCardsProps) {
+  const t = useTranslations('Progress.statsCards');
+  const locale = useLocale();
+
   const times = getTimes(solves);
 
   const best = getBestTime(times);
@@ -27,40 +32,40 @@ export function StatsCards({ solves }: StatsCardsProps) {
   const dnfs = solves.filter((solve) => solve.penalty === 'dnf').length;
 
   const totalTimeMs = solves.reduce((total, solve) => total + solve.time, 0);
-  const totalTime = formatTotalTime(totalTimeMs);
+  const totalTime = formatRelativeTime(totalTimeMs, locale as Locale);
 
   const cards: DashboardCard[] = [
     {
-      label: 'BEST SINGLE',
+      label: t('bestSingle'),
       value: best ? formatSolveTime(best) : '—',
       valueSize: 'lg',
       valueFont: 'mono',
     },
     {
-      label: 'BEST AO5',
+      label: t('bestAo5'),
       value: bestAo5 ? formatSolveTime(bestAo5) : '—',
       valueFont: 'mono',
     },
     {
-      label: 'BEST AO12',
+      label: t('bestAo12'),
       value: bestAo12 ? formatSolveTime(bestAo12) : '—',
       valueFont: 'mono',
     },
     {
-      label: 'MEAN',
+      label: t('mean'),
       value: mean ? formatSolveTime(mean) : '—',
       valueFont: 'mono',
     },
     {
-      label: 'CURRENT AO100',
+      label: t('currentAo100'),
       value: ao100 ? formatSolveTime(ao100) : '—',
       valueFont: 'mono',
     },
     {
-      label: 'TOTAL SOLVES',
+      label: t('totalSolves'),
       value: String(solves.length),
       valueFont: 'mono',
-      subvalue: `${dnfs} DNF • ${totalTime} total`,
+      subvalue: t('totalSolvesDescription', { dnfs, totalTime }),
     },
   ];
 

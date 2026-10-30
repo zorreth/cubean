@@ -3,14 +3,20 @@ import { cookies, headers } from 'next/headers';
 import { match } from '@formatjs/intl-localematcher';
 import Negotiator from 'negotiator';
 
-export const locales = ['en', 'ru'];
-const defaultLocale = 'en';
+export const locales = ['en', 'ru'] as const;
+export type Locale = (typeof locales)[number];
+
+const defaultLocale: Locale = 'en';
+
+function isLocale(value: string): value is Locale {
+  return locales.includes(value as Locale);
+}
 
 export default getRequestConfig(async () => {
   const cookieStore = await cookies();
   let locale = cookieStore.get('locale')?.value;
 
-  if (!locale || !locales.includes(locale)) {
+  if (!locale || !isLocale(locale)) {
     const headersList = await headers();
     const languages = new Negotiator({
       headers: {

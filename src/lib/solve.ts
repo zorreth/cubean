@@ -1,4 +1,5 @@
 import type { Solve } from '@/db/schema';
+import { Locale } from '@/i18n/request';
 
 export const penalties = ['plus_two', 'dnf'] as const;
 
@@ -36,17 +37,29 @@ export function formatSolveTime(time: number): string {
   return `${minutesSeconds}.${formattedCentiseconds}`;
 }
 
-export function formatTotalTime(ms: number): string {
-  const units = [
-    { size: 365 * 24 * 60 * 60 * 1000, label: 'y' },
-    { size: 24 * 60 * 60 * 1000, label: 'd' },
-    { size: 60 * 60 * 1000, label: 'h' },
-    { size: 60 * 1000, label: 'm' },
-    { size: 1000, label: 's' },
-  ];
+const units = {
+  en: [
+    { value: 31_536_000_000, label: 'y' },
+    { value: 2_592_000_000, label: 'mo' },
+    { value: 86_400_000, label: 'd' },
+    { value: 3_600_000, label: 'h' },
+    { value: 60_000, label: 'm' },
+    { value: 1_000, label: 's' },
+  ],
+  ru: [
+    { value: 31_536_000_000, label: 'г' },
+    { value: 2_592_000_000, label: 'мес' },
+    { value: 86_400_000, label: 'д' },
+    { value: 3_600_000, label: 'ч' },
+    { value: 60_000, label: 'мин' },
+    { value: 1_000, label: 'с' },
+  ],
+} as const;
 
-  const unit = units.find(({ size }) => ms >= size);
-  if (!unit) return '0s';
+export function formatRelativeTime(ms: number, locale: Locale): string {
+  const unit = units[locale].find((unit) => ms >= unit.value);
 
-  return `${Math.floor(ms / unit.size)}${unit.label}`;
+  if (!unit) return locale === 'ru' ? '0с' : '0s';
+
+  return `${Math.floor(ms / unit.value)}${unit.label}`;
 }

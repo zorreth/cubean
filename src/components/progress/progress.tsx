@@ -19,15 +19,7 @@ import {
 import { compareSolvesByCreation } from '@/lib/solve';
 import { AllPuzzleSolvesChart } from './charts/all-puzzle-solves-chart';
 import { PuzzlesCards } from './cards/puzzles-cards';
-
-const timeRangeItems = [
-  { label: 'All solves', value: 'all' },
-  { label: 'Last 100', value: 'last-100' },
-  { label: 'Last 50', value: 'last-50' },
-  { label: 'Last 20', value: 'last-20' },
-] as const;
-
-type TimeRange = (typeof timeRangeItems)[number]['value'];
+import { useTranslations } from 'next-intl';
 
 interface ProgressProps {
   puzzles: Puzzle[];
@@ -42,7 +34,9 @@ export function Progress({
   selectedPuzzleId,
   onPuzzleChange,
 }: ProgressProps) {
-  const [timeRange, setTimeRange] = useState<TimeRange>('all');
+  const [timeRange, setTimeRange] = useState('all');
+
+  const t = useTranslations('Progress');
 
   const activePuzzleId = puzzles.some(
     (puzzle) => puzzle.id === selectedPuzzleId,
@@ -63,6 +57,13 @@ export function Progress({
 
   const visibleSolves = selectedSolves.slice(-rangeSize);
 
+  const timeRangeItems = [
+    { label: t('filter.all'), value: 'all' },
+    { label: t('filter.last100'), value: 'last-100' },
+    { label: t('filter.last50'), value: 'last-50' },
+    { label: t('filter.last20'), value: 'last-20' },
+  ];
+
   return (
     <div className="flex flex-col gap-4">
       <div className="sticky top-0 z-20 -mx-6 flex min-w-0 flex-col md:flex-row gap-3 border-b bg-background/95 px-6 py-3 backdrop-blur">
@@ -74,7 +75,7 @@ export function Progress({
 
         <Select
           value={timeRange}
-          onValueChange={(v) => setTimeRange(v as TimeRange)}
+          onValueChange={(v) => setTimeRange(v || '')}
           items={timeRangeItems}
         >
           <SelectTrigger className="w-full md:max-w-48">
@@ -124,7 +125,9 @@ export function Progress({
           </>
         )
       ) : (
-        <strong className="text-center">No solves found</strong>
+        <span className="text-center text-muted-foreground text-sm font-medium py-4">
+          {t('noSolves')}
+        </span>
       )}
     </div>
   );

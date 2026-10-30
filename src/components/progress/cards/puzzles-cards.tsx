@@ -1,8 +1,10 @@
 'use client';
 
 import type { Puzzle, Solve } from '@/db/schema';
-import { formatTotalTime } from '@/lib/solve';
+import { formatRelativeTime } from '@/lib/solve';
 import { DashboardCard, DashboardCards } from './dashboard-cards';
+import { useTranslations, useLocale } from 'next-intl';
+import { Locale } from '@/i18n/request';
 
 interface PuzzlesCardsProps {
   puzzles: Puzzle[];
@@ -10,6 +12,9 @@ interface PuzzlesCardsProps {
 }
 
 export function PuzzlesCards({ puzzles, solves }: PuzzlesCardsProps) {
+  const t = useTranslations('Progress.statsCards');
+  const locale = useLocale();
+
   const solveCounts = solves.reduce<Record<string, number>>((counts, solve) => {
     counts[solve.puzzleId] = (counts[solve.puzzleId] || 0) + 1;
     return counts;
@@ -27,20 +32,22 @@ export function PuzzlesCards({ puzzles, solves }: PuzzlesCardsProps) {
   const dnfs = solves.filter((solve) => solve.penalty === 'dnf').length;
 
   const totalTimeMs = solves.reduce((total, solve) => total + solve.time, 0);
-  const totalTime = formatTotalTime(totalTimeMs);
+  const totalTime = formatRelativeTime(totalTimeMs, locale as Locale);
 
   const cards: DashboardCard[] = [
     {
-      label: 'FAVORITE PUZZLE',
+      label: t('favoritePuzzle'),
       value: favoritePuzzle?.name ?? '—',
-      subvalue: `${solveCounts[favoritePuzzleId] ?? '—'} solves`,
+      subvalue: t('favoritePuzzleSolves', {
+        count: solveCounts[favoritePuzzleId] ?? '—',
+      }),
       valueSize: 'lg',
     },
     {
-      label: 'TOTAL SOLVES',
+      label: t('totalSolves'),
       value: String(solves.length),
       valueFont: 'mono',
-      subvalue: `${dnfs} DNF • ${totalTime} total`,
+      subvalue: t('totalSolvesDescription', { dnfs, totalTime }),
     },
   ];
 

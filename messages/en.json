@@ -53,6 +53,25 @@
   },
   "Progress": {
     "title": "Progress",
-    "description": "Track your puzzle-solving progress with charts that show how your solve times change over time."
+    "description": "Track your puzzle-solving progress with charts that show how your solve times change over time.",
+    "noSolves": "No solves found.",
+    "all": "All",
+    "filter": {
+      "all": "All solves",
+      "last100": "Last 100",
+      "last50": "Last 50",
+      "last20": "Last 20"
+    },
+    "statsCards": {
+      "bestSingle": "BEST SINGLE",
+      "bestAo5": "BEST AO5",
+      "bestAo12": "BEST AO12",
+      "mean": "MEAN",
+      "currentAo100": "CURRENT AO100",
+      "totalSolves": "TOTAL SOLVES",
+      "totalSolvesDescription": "{dnfs, plural, one {# DNF} other {# DNFs}} • {totalTime} total",
+      "favoritePuzzle": "FAVORITE PUZZLE",
+      "favoritePuzzleSolves": "{count, plural, one {# solve} other {# solves}}"
+    }
   }
 }

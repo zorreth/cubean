@@ -53,6 +53,25 @@
   },
   "Progress": {
     "title": "Прогресс",
-    "description": "Отслеживайте свой прогресс в спидкубинге с помощью графиков, показывающих, как меняется время ваших сборок."
+    "description": "Отслеживайте свой прогресс в спидкубинге с помощью графиков, показывающих, как меняется время ваших сборок.",
+    "noSolves": "Сборок не найдено.",
+    "all": "Все",
+    "filter": {
+      "all": "Все сборки",
+      "last100": "Последние 100",
+      "last50": "Последние 50",
+      "last20": "Последние 20"
+    },
+    "statsCards": {
+      "bestSingle": "ЛУЧШИЙ РЕЗУЛЬТАТ",
+      "bestAo5": "ЛУЧШИЙ AO5",
+      "bestAo12": "ЛУЧШИЙ AO12",
+      "mean": "СРЕДНЕЕ ВРЕМЯ",
+      "currentAo100": "ТЕКУЩИЙ AO100",
+      "totalSolves": "ВСЕГО СБОРОК",
+      "totalSolvesDescription": "{dnfs, plural, one {# DNF} other {# DNFs}} • {totalTime} всего",
+      "favoritePuzzle": "ЛЮБИМАЯ ГОЛОВОЛОМКА",
+      "favoritePuzzleSolves": "{count, plural, one {# сборка} few {# сборки} many {# сборок} other {# сборки}}"
+    }
   }
 }

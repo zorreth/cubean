@@ -9,7 +9,8 @@ import {
 } from '@/components/ui/select';
 import { useLocale } from 'next-intl';
 import { useTransition } from 'react';
-import { setUserLocale, type Locale } from '@/i18n/locale';
+import { setUserLocale } from '@/actions/locale';
+import type { Locale } from '@/i18n/request';
 
 const locales = [
   { value: 'en', label: '🇬🇧 English' },
