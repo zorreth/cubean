@@ -10,12 +10,7 @@ import {
   SelectGroup,
   SelectItem,
 } from '@/components/ui/select';
-
-const items = [
-  { label: 'System', value: 'system' },
-  { label: 'Dark Mode', value: 'dark' },
-  { label: 'Light Mode', value: 'light' },
-] as const;
+import { useTranslations } from 'next-intl';
 
 const emptySubscribe = () => () => {};
 const getClientSnapshot = () => true;
@@ -28,6 +23,14 @@ export function ThemeSelector() {
     getServerSnapshot,
   );
   const { setTheme, theme } = useTheme();
+
+  const t = useTranslations('Settings.appearance.theme');
+
+  const items = [
+    { label: t('system'), value: 'system' },
+    { label: t('dark'), value: 'dark' },
+    { label: t('light'), value: 'light' },
+  ];
 
   // Always pass a defined string so the Select stays controlled.
   // Before mount we fall back to the same defaultTheme you use in ThemeProvider.

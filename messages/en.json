@@ -13,10 +13,42 @@
   "SignInDialog": {
     "button": "Sign In",
     "title": "Sign into Cubean",
-    "description": "Sync your sessions across devices, build your public profile, track your progress & more!",
+    "description": "Sync your solves across devices, build your public profile, track your progress & more!",
     "discord": "Sign In with Discord",
     "google": "Sign In with Google",
     "github": "Sign In with GitHub",
     "footer": "We only read your profile name, avatar and email."
+  },
+  "Settings": {
+    "title": "Settings",
+    "description": "Update user settings and set up your Cubean experience.",
+    "timer": {
+      "title": "Timer",
+      "inspection": "Enable inspection timer",
+      "hideTime": "Hide time during the solve",
+      "disableConfetti": "Disable PB confetti effect"
+    },
+    "appearance": {
+      "title": "Appearance & Language",
+      "theme": {
+        "title": "Color theme",
+        "system": "System",
+        "dark": "Dark",
+        "light": "Light"
+      },
+      "language": "Language"
+    },
+    "account": {
+      "title": "Account",
+      "signOut": {
+        "button": "Sign out",
+        "dialog": {
+          "title": "Sign out?",
+          "description": "Your solves, progress and other data is saved and will be loaded the next time you sign in.",
+          "cancel": "Cancel",
+          "submit": "Sign out"
+        }
+      }
+    }
   }
 }

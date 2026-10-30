@@ -13,28 +13,28 @@ import {
   DialogTrigger,
 } from '../ui/dialog';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
 export function SignOutButton() {
   const router = useRouter();
 
+  const t = useTranslations('Settings.account.signOut');
+
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="destructive" />}>
-        Sign out
+        {t('button')}
       </DialogTrigger>
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Sign out?</DialogTitle>
-          <DialogDescription>
-            Your solves, progress and other data is saved and will be loaded the
-            next time you sign in.
-          </DialogDescription>
+          <DialogTitle>{t('dialog.title')}</DialogTitle>
+          <DialogDescription>{t('dialog.description')}</DialogDescription>
         </DialogHeader>
 
         <DialogFooter>
           <DialogClose render={<Button variant="outline" />}>
-            Cancel
+            {t('dialog.cancel')}
           </DialogClose>
           <DialogClose
             render={
@@ -48,7 +48,7 @@ export function SignOutButton() {
               />
             }
           >
-            Sign out
+            {t('dialog.submit')}
           </DialogClose>
         </DialogFooter>
       </DialogContent>
