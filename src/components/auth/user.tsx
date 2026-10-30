@@ -17,7 +17,19 @@ export function User({ enabledProviders }: UserProps) {
   if (isPending) return null;
 
   if (!session || session.user.isAnonymous) {
-    return <SignInButton enabledProviders={enabledProviders} />;
+    return (
+      <div className="flex gap-2">
+        <SignInButton enabledProviders={enabledProviders} />
+
+        <Link
+          href="/settings"
+          className={buttonVariants({ variant: 'outline', size: 'icon-lg' })}
+          aria-label="Open settings"
+        >
+          <Settings />
+        </Link>
+      </div>
+    );
   }
 
   return (

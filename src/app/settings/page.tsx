@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session || session.user.isAnonymous) notFound();
+
+  const isAuthorized = session && !session.user.isAnonymous;
 
   return (
     <main className="px-6 py-8">
@@ -34,10 +35,12 @@ export default async function Page() {
           <AppearanceSettings />
         </section>
 
-        <section>
-          <h2 className="font-bold text-xl mb-2">Danger Zone</h2>
-          <SignOutButton />
-        </section>
+        {isAuthorized && (
+          <section>
+            <h2 className="font-bold text-xl mb-2">Danger Zone</h2>
+            <SignOutButton />
+          </section>
+        )}
       </div>
     </main>
   );

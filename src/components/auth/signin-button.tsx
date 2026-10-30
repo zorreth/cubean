@@ -10,6 +10,7 @@ import {
 } from '../ui/dialog';
 import { Button } from '../ui/button';
 import { authClient } from '@/lib/auth-client';
+import { LogIn } from 'lucide-react';
 
 interface SignInButtonProps {
   enabledProviders: Record<string, boolean>;
@@ -18,7 +19,9 @@ interface SignInButtonProps {
 export function SignInButton({ enabledProviders }: SignInButtonProps) {
   return (
     <Dialog>
-      <DialogTrigger render={<Button size="lg" />}>Sign In</DialogTrigger>
+      <DialogTrigger render={<Button size="lg" className="flex-1" />}>
+        <LogIn /> Sign In
+      </DialogTrigger>
 
       <DialogContent>
         <DialogHeader>
