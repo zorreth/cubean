@@ -2,21 +2,21 @@
 
 import { useState } from 'react';
 import { Puzzle, Solve } from '@/db/schema';
-import { Dashboard } from '@/components/dashboard/dashboard';
+import { Progress } from '@/components/progress/progress';
 
-interface ProfileDashboardProps {
+interface ProfileProgressProps {
   puzzles: Puzzle[];
   solves: Solve[];
   username: string;
   isOwnProfile: boolean;
 }
 
-export function ProfileDashboard({
+export function ProfileProgress({
   puzzles,
   solves,
   username,
   isOwnProfile,
-}: ProfileDashboardProps) {
+}: ProfileProgressProps) {
   const [selectedPuzzleId, setSelectedPuzzleId] = useState<number | null>(
     puzzles[0]?.id ?? null,
   );
@@ -41,7 +41,7 @@ export function ProfileDashboard({
   }
 
   return (
-    <Dashboard
+    <Progress
       puzzles={puzzles}
       solves={solves}
       selectedPuzzleId={selectedPuzzleId}

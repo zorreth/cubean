@@ -7,7 +7,7 @@ import { EditProfile } from './edit-profile';
 import { ProfileInputs } from '@/lib/schemas';
 import { Metadata } from 'next';
 import { db } from '@/db';
-import { ProfileDashboard } from './profile-dashboard';
+import { ProfileProgress } from './profile-progress';
 import { getAvailablePuzzles } from '@/actions/puzzles';
 import { puzzle, profilePuzzle } from '@/db/schema';
 import { eq, asc } from 'drizzle-orm';
@@ -94,7 +94,7 @@ export default async function Page({ params }: Props) {
         </div>
       </div>
 
-      <ProfileDashboard
+      <ProfileProgress
         key={profilePuzzles.map((puzzle) => puzzle.id).join(',')}
         puzzles={profilePuzzles}
         solves={user.solves}

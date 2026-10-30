@@ -20,13 +20,6 @@ import { compareSolvesByCreation } from '@/lib/solve';
 import { AllPuzzleSolvesChart } from './charts/all-puzzle-solves-chart';
 import { PuzzlesCards } from './cards/puzzles-cards';
 
-interface DashboardProps {
-  puzzles: Puzzle[];
-  solves: Solve[];
-  selectedPuzzleId: number | null;
-  onPuzzleChange: (puzzleId: number | null) => void;
-}
-
 const timeRangeItems = [
   { label: 'All solves', value: 'all' },
   { label: 'Last 100', value: 'last-100' },
@@ -36,12 +29,19 @@ const timeRangeItems = [
 
 type TimeRange = (typeof timeRangeItems)[number]['value'];
 
-export function Dashboard({
+interface ProgressProps {
+  puzzles: Puzzle[];
+  solves: Solve[];
+  selectedPuzzleId: number | null;
+  onPuzzleChange: (puzzleId: number | null) => void;
+}
+
+export function Progress({
   puzzles,
   solves,
   selectedPuzzleId,
   onPuzzleChange,
-}: DashboardProps) {
+}: ProgressProps) {
   const [timeRange, setTimeRange] = useState<TimeRange>('all');
 
   const activePuzzleId = puzzles.some(
