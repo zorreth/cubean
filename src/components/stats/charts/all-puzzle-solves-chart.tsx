@@ -22,6 +22,7 @@ import {
   formatSolveTime,
   getPenaltyAdjustedTime,
 } from '@/lib/solve';
+import { useTranslations } from 'next-intl';
 
 interface SolvesChartProps {
   solves: Solve[];
@@ -34,6 +35,8 @@ export function AllPuzzleSolvesChart({
   puzzles,
   sliceEnd = 0,
 }: SolvesChartProps) {
+  const t = useTranslations('Stats.allPuzzleSolvesChart');
+
   const sortedSolves = [...solves].sort(compareSolvesByCreation);
 
   const chartConfig = Object.fromEntries(
@@ -78,11 +81,8 @@ export function AllPuzzleSolvesChart({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Solve times over time across all puzzles</CardTitle>
-        <CardDescription>
-          Each puzzle is shown in its own color. Hover over a point to compare
-          the times for all puzzles on that specific solve attempt.
-        </CardDescription>
+        <CardTitle>{t('title')}</CardTitle>
+        <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
 
       <CardContent>
@@ -97,7 +97,11 @@ export function AllPuzzleSolvesChart({
               allowDecimals={false}
               tickCount={6}
               minTickGap={24}
-              label={{ value: 'Solve #', position: 'insideBottom', dy: 8 }}
+              label={{
+                value: t('xAxisLabel'),
+                position: 'insideBottom',
+                dy: 8,
+              }}
             />
             <YAxis
               tickFormatter={(value) => formatSolveTime(value)}
@@ -110,7 +114,9 @@ export function AllPuzzleSolvesChart({
                     const point = payload?.[0]?.payload;
                     if (!point) return '';
 
-                    return `Solve #${point.solveNumber}`;
+                    return t('tooltipTitle', {
+                      solveNumber: point.solveNumber,
+                    });
                   }}
                   formatter={(value, name) => (
                     <>

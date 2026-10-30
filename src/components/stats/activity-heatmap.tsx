@@ -21,6 +21,7 @@ import {
   TooltipTrigger,
   TooltipProvider,
 } from '@/components/ui/tooltip';
+import { useFormatter, useTranslations } from 'next-intl';
 
 function dateKey(date: Date) {
   const year = date.getFullYear();
@@ -30,6 +31,9 @@ function dateKey(date: Date) {
 }
 
 export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
+  const t = useTranslations('Stats.activityHeatmap');
+  const format = useFormatter();
+
   const counts = new Map<string, number>();
 
   for (const solve of solves) {
@@ -52,10 +56,8 @@ export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
   return (
     <Card className="md:col-span-2">
       <CardHeader>
-        <CardTitle>Daily solve activity (across all solves)</CardTitle>
-        <CardDescription>
-          Each square show how many solves were completed that day.
-        </CardDescription>
+        <CardTitle>{t('title')}</CardTitle>
+        <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
 
       <CardContent>
@@ -64,14 +66,9 @@ export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
             <CalendarHeatmapBody hideYearLabels>
               {({ activity, dayIndex, weekIndex }) => {
                 const [year, month, day] = activity.date.split('-').map(Number);
-                const dateString = new Date(
-                  year,
-                  month - 1,
-                  day,
-                ).toLocaleDateString(undefined, {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
+                const date = new Date(year, month - 1, day);
+                const formattedDate = format.dateTime(date, {
+                  dateStyle: 'medium',
                 });
 
                 return (
@@ -88,14 +85,11 @@ export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
 
                     <TooltipContent
                       side="top"
-                      className="pointer-events-none text-xs"
+                      className="flex flex-col justify-center gap-0 pointer-events-none text-xs"
                       sideOffset={6}
                     >
-                      <p className="font-medium">{dateString}</p>
-                      <p>
-                        {activity.value} solve
-                        {activity.value !== 1 ? 's' : ''}
-                      </p>
+                      <p>{formattedDate}</p>
+                      <p>{t('tooltipSolves', { count: activity.value })}</p>
                     </TooltipContent>
                   </Tooltip>
                 );

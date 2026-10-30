@@ -18,6 +18,7 @@ import {
 import { BarChart, CartesianGrid, XAxis, YAxis, Bar } from 'recharts';
 import { Solve } from '@/db/schema';
 import { getPenaltyAdjustedTime } from '@/lib/solve';
+import { useLocale, useTranslations } from 'next-intl';
 
 const chartConfig = {
   count: {
@@ -29,6 +30,9 @@ const chartConfig = {
 const BUCKET_SECONDS = 5;
 
 export function TimeDistributionChart({ solves }: { solves: Solve[] }) {
+  const t = useTranslations('Stats.timeDistributionChart');
+  const locale = useLocale();
+
   const counts = new Map<number, number>();
 
   for (const solve of solves) {
@@ -41,20 +45,20 @@ export function TimeDistributionChart({ solves }: { solves: Solve[] }) {
     counts.set(bucketStart, (counts.get(bucketStart) ?? 0) + 1);
   }
 
+  const suffix = locale === 'en' ? 's' : 'с';
+
   const data = [...counts.entries()]
     .sort(([a], [b]) => a - b)
     .map(([start, count]) => ({
-      range: `${start}–${start + BUCKET_SECONDS}s`,
+      range: `${start}–${start + BUCKET_SECONDS}${suffix}`,
       count,
     }));
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Solve time distribution</CardTitle>
-        <CardDescription>
-          Number of solves in each 5-second range.
-        </CardDescription>
+        <CardTitle>{t('title')}</CardTitle>
+        <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
 
       <CardContent>
@@ -64,7 +68,7 @@ export function TimeDistributionChart({ solves }: { solves: Solve[] }) {
             <XAxis dataKey="range" />
             <YAxis allowDecimals={false} width={24} />
             <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-            <Bar dataKey="count" name="Solves" fill="var(--color-count)" />
+            <Bar dataKey="count" name={t('solves')} fill="var(--color-count)" />
           </BarChart>
           <ChartLegend content={<ChartLegendContent />} />
         </ChartContainer>

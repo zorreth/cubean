@@ -25,6 +25,7 @@ import {
 } from '@/lib/solve';
 import { useState } from 'react';
 import { SolveDetails } from '@/components/solves/solve-details';
+import { useFormatter, useTranslations } from 'next-intl';
 
 const chartConfig = {
   single: { label: 'single', color: 'var(--chart-2)' },
@@ -44,6 +45,9 @@ export function SolvesChart({
   sliceEnd = 0,
 }: SolvesChartProps) {
   const [selectedSolve, setSelectedSolve] = useState<Solve | null>(null);
+
+  const t = useTranslations('Stats.solvesChart');
+  const format = useFormatter();
 
   const sortedSolves = [...solves].sort(compareSolvesByCreation);
 
@@ -77,11 +81,8 @@ export function SolvesChart({
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Solve times over time</CardTitle>
-          <CardDescription>
-            Single solve times with rolling Ao12 and Ao100 averages. Click a
-            point to view that solve.
-          </CardDescription>
+          <CardTitle>{t('title')}</CardTitle>
+          <CardDescription>{t('description')}</CardDescription>
         </CardHeader>
 
         <CardContent>
@@ -105,7 +106,11 @@ export function SolvesChart({
                 allowDecimals={false}
                 tickCount={6}
                 minTickGap={24}
-                label={{ value: 'Solve #', position: 'insideBottom', dy: 8 }}
+                label={{
+                  value: t('xAxisLabel'),
+                  position: 'insideBottom',
+                  dy: 8,
+                }}
               />
               <YAxis
                 tickFormatter={(value) => formatSolveTime(value)}
@@ -118,7 +123,15 @@ export function SolvesChart({
                       const point = payload?.[0]?.payload;
                       if (!point) return '';
 
-                      return `Solve #${point.solveNumber} · ${new Date(point.date).toLocaleString()}`;
+                      const { solveNumber, date } = point;
+
+                      return t('tooltipTitle', {
+                        solveNumber,
+                        date: format.dateTime(date, {
+                          dateStyle: 'medium',
+                          timeStyle: 'short',
+                        }),
+                      });
                     }}
                     formatter={(value, name) => (
                       <>

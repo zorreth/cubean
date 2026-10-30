@@ -11,6 +11,7 @@ import {
 import { Button } from '../ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog';
 import { Badge } from '../ui/badge';
+import { useFormatter, useTranslations } from 'next-intl';
 
 interface SolveDetailsProps {
   solves: Solve[];
@@ -30,6 +31,9 @@ export function SolveDetails({
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>(
     'idle',
   );
+
+  const t = useTranslations('SolveDetails');
+  const format = useFormatter();
 
   const hasSolve = solve != null;
 
@@ -65,8 +69,7 @@ export function SolveDetails({
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              Solve #
-              {solveNumber !== null && solveNumber > 0 ? solveNumber : '—'}
+              {t('title', { solveNumber: solveNumber ?? '—' })}
             </DialogTitle>
           </DialogHeader>
 
@@ -85,13 +88,13 @@ export function SolveDetails({
             <div className="flex flex-col gap-2 items-center justify-center text-base">
               {isBestTime && (
                 <Badge>
-                  <PartyPopper /> Personal Best
+                  <PartyPopper /> {t('personalBest')}
                 </Badge>
               )}
 
               <span>
                 {puzzle && <span>{puzzle.name}</span>} &bull;{' '}
-                {solve.createdAt.toLocaleString(undefined, {
+                {format.dateTime(solve.createdAt, {
                   dateStyle: 'medium',
                   timeStyle: 'short',
                 })}
@@ -100,10 +103,10 @@ export function SolveDetails({
           </div>
 
           <div className="grid gap-2">
-            <span>Scramble</span>
+            <span>{t('scramble')}</span>
 
-            <div className="min-w-0 flex-1 rounded-md bg-muted p-3 font-mono text-sm break-words select-all">
-              {solve.scramble ?? 'No scramble recorded.'}
+            <div className="min-w-0 flex-1 rounded-md bg-muted p-3 font-mono text-sm wrap-break-word select-all">
+              {solve.scramble ?? t('noScramble')}
             </div>
 
             {solve.scramble && (
@@ -113,14 +116,14 @@ export function SolveDetails({
                 size="sm"
                 onClick={copyScramble}
                 disabled={!solve.scramble}
-                aria-label="Copy scramble"
+                aria-label={t('copyLabel')}
               >
                 {copyStatus === 'copied' ? <Check /> : <Copy />}
                 {copyStatus === 'copied'
-                  ? 'Copied'
+                  ? t('copyDone')
                   : copyStatus === 'error'
-                    ? 'Copy failed'
-                    : 'Copy'}
+                    ? t('copyError')
+                    : t('copyButton')}
               </Button>
             )}
           </div>

@@ -17,6 +17,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
+import { useTranslations } from 'next-intl';
 
 const chartConfig = {
   count: { label: 'Solves', color: 'var(--chart-1)' },
@@ -31,6 +32,8 @@ export function SolvesPerPuzzleChart({
   solves,
   puzzles,
 }: SolvesPerPuzzleChartProps) {
+  const t = useTranslations('Stats.solvesPerPuzzleChart');
+
   const data = puzzles
     .map((puzzle) => ({
       name: puzzle.name,
@@ -42,10 +45,8 @@ export function SolvesPerPuzzleChart({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Solves per puzzle</CardTitle>
-        <CardDescription>
-          Compare practice volume across puzzles.
-        </CardDescription>
+        <CardTitle>{t('title')}</CardTitle>
+        <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
 
       <CardContent>
@@ -55,7 +56,7 @@ export function SolvesPerPuzzleChart({
             <XAxis dataKey="name" />
             <YAxis allowDecimals={false} width={24} />
             <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-            <Bar dataKey="count" name="Solves" fill="var(--color-count)" />
+            <Bar dataKey="count" name={t('solves')} fill="var(--color-count)" />
           </BarChart>
           <ChartLegend content={<ChartLegendContent />} />
         </ChartContainer>

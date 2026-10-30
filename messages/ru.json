@@ -21,10 +21,10 @@
   },
   "Settings": {
     "title": "Настройки",
-    "description": "Настройте параметры и персонализируйте Cubean под себя.",
+    "description": "Настройте Cubean под себя.",
     "timer": {
       "title": "Таймер",
-      "inspection": "Включить время инспекции",
+      "inspection": "Включить таймер инспекции",
       "hideTime": "Скрывать время во время сборки",
       "disableConfetti": "Отключить конфетти при новом рекорде"
     },
@@ -33,7 +33,7 @@
       "theme": {
         "title": "Цветовая тема",
         "system": "Системная",
-        "dark": "Темная",
+        "dark": "Тёмная",
         "light": "Светлая"
       },
       "language": "Язык"
@@ -63,7 +63,7 @@
       "last20": "Последние 20"
     },
     "statsCards": {
-      "bestSingle": "ЛУЧШИЙ РЕЗУЛЬТАТ",
+      "bestSingle": "ЛУЧШИЙ СИНГЛ",
       "bestAo5": "ЛУЧШИЙ AO5",
       "bestAo12": "ЛУЧШИЙ AO12",
       "mean": "СРЕДНЕЕ ВРЕМЯ",
@@ -72,6 +72,43 @@
       "totalSolvesDescription": "{dnfs, plural, one {# DNF} other {# DNFs}} • {totalTime} всего",
       "favoritePuzzle": "ЛЮБИМАЯ ГОЛОВОЛОМКА",
       "favoritePuzzleSolves": "{count, plural, one {# сборка} few {# сборки} many {# сборок} other {# сборки}}"
+    },
+    "solvesChart": {
+      "title": "Динамика времени сборок",
+      "description": "Время отдельных сборок и скользящие средние Ao12 и Ao100. Нажмите на точку, чтобы посмотреть подробности сборки.",
+      "xAxisLabel": "№ сборки",
+      "tooltipTitle": "Сборка №{solveNumber} · {date}"
+    },
+    "timeDistributionChart": {
+      "title": "Распределение времени сборок",
+      "description": "Количество сборок в каждом 5-секундном диапазоне.",
+      "solves": "Сборки"
+    },
+    "solvesPerPuzzleChart": {
+      "title": "Количество сборок по головоломкам",
+      "description": "Сравните количество сборок для разных головоломок.",
+      "solves": "Сборки"
+    },
+    "allPuzzleSolvesChart": {
+      "title": "Динамика времени сборок для всех головоломок",
+      "description": "Каждая головоломка обозначена своим цветом. Наведите курсор на точку, чтобы сравнить время сборок всех головоломок на этом этапе.",
+      "xAxisLabel": "№ сборки",
+      "tooltipTitle": "Сборка №{solveNumber}"
+    },
+    "activityHeatmap": {
+      "title": "Ежедневная активность",
+      "description": "Каждый квадрат показывает, сколько сборок было выполнено за этот день.",
+      "tooltipSolves": "{count, plural, one {# сборка} few {# сборки} many {# сборок} other {# сборки}}"
     }
+  },
+  "SolveDetails": {
+    "title": "Сборка №{solveNumber}",
+    "personalBest": "Личный рекорд",
+    "scramble": "Скрамбл",
+    "noScramble": "Для этой сборки нет скрамбла.",
+    "copyButton": "Скопировать",
+    "copyLabel": "Скопировать скрамбл",
+    "copyDone": "Скопировано!",
+    "copyError": "Не удалось скопировать"
   }
 }
