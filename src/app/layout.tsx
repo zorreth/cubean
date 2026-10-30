@@ -1,5 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
 import { Hanken_Grotesk, JetBrains_Mono } from 'next/font/google';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
@@ -36,17 +37,19 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <HolyLoader color="#4db26f" showSpinner={false} />
+        <NextIntlClientProvider>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            <HolyLoader color="#4db26f" showSpinner={false} />
 
-          <SidebarProvider>
-            <AppSidebar />
+            <SidebarProvider>
+              <AppSidebar />
 
-            <SidebarInset>{children}</SidebarInset>
+              <SidebarInset>{children}</SidebarInset>
 
-            <SidebarTrigger />
-          </SidebarProvider>
-        </ThemeProvider>
+              <SidebarTrigger />
+            </SidebarProvider>
+          </ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
