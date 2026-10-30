@@ -14,6 +14,7 @@ import { formatSolveTime } from '@/lib/solve';
 import { PuzzleSelect } from './puzzle-select';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { PuzzleActions } from './puzzle-actions';
+import { useTranslations } from 'next-intl';
 
 interface PuzzleSidebarContentProps {
   puzzles: Puzzle[];
@@ -25,6 +26,8 @@ export function PuzzleSidebarContent({
   favoritePuzzleIds,
 }: PuzzleSidebarContentProps) {
   const router = useRouter();
+
+  const t = useTranslations('PuzzleSidebar');
 
   const { data: session } = authClient.useSession();
 
@@ -44,11 +47,11 @@ export function PuzzleSidebarContent({
 
   const stats = [
     {
-      label: 'BEST',
+      label: t('best'),
       value: bestTime === null ? '—' : formatSolveTime(bestTime),
     },
     {
-      label: 'MEAN',
+      label: t('mean'),
       value: meanTime === null ? '—' : formatSolveTime(meanTime),
     },
     { label: 'AO5', value: ao5Time === null ? '—' : formatSolveTime(ao5Time) },
@@ -91,9 +94,7 @@ export function PuzzleSidebarContent({
                   router.refresh();
                 }}
                 aria-label={
-                  isFavorite
-                    ? 'Remove from favorites'
-                    : 'Mark puzzle as favorite'
+                  isFavorite ? t('removeFavorites') : t('addFavorites')
                 }
               >
                 <Star
@@ -114,8 +115,7 @@ export function PuzzleSidebarContent({
       <SolvesList bestTime={bestTime} puzzles={puzzles} />
 
       <span className="p-3 border-t text-xs text-muted-foreground">
-        {solves.length} solve
-        {(solves.length === 0 || solves.length > 1) && 's'}
+        {t('solves', { count: solves.length })}
       </span>
     </div>
   );

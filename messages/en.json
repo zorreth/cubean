@@ -109,5 +109,27 @@
     "copyLabel": "Copy scramble",
     "copyDone": "Copied!",
     "copyError": "Failed to copy"
+  },
+  "Timer": {
+    "newScramble": "New scramble",
+    "state": {
+      "idle": "hold SPACE / tap & hold to start",
+      "inspection": "inspection...",
+      "preparing": "keep holding...",
+      "ready": "release!"
+    }
+  },
+  "PuzzleSidebar": {
+    "best": "BEST",
+    "mean": "MEAN",
+    "addFavorites": "Mark puzzle as favorite",
+    "removeFavorites": "Remove from favorites",
+    "solves": "{count, plural, one {# solve} other {# solves}}",
+    "selector": {
+      "placeholder": "Puzzle",
+      "favorites": "Favorites",
+      "global": "Global",
+      "custom": "Custom"
+    }
   }
 }

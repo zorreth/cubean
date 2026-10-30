@@ -9,6 +9,7 @@ import type { Puzzle } from '@/db/schema';
 import { useScrambleStore } from '@/store/scramble';
 import { useTimerStateStore } from '@/store/timer-state';
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 
 interface ScrambleGeneratorProps {
   puzzles: Puzzle[];
@@ -21,6 +22,8 @@ export function ScrambleGenerator({ puzzles }: ScrambleGeneratorProps) {
 
   const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
+
+  const t = useTranslations('Timer');
 
   useEffect(() => {
     updateScramble(selectedPuzzle?.scrambleType ?? null).catch((error) =>
@@ -52,7 +55,7 @@ export function ScrambleGenerator({ puzzles }: ScrambleGeneratorProps) {
         onClick={() => updateScramble(selectedPuzzle.scrambleType)}
         onPointerDown={(e) => e.stopPropagation()}
       >
-        <Shuffle /> New scramble
+        <Shuffle /> {t('newScramble')}
       </Button>
     </div>
   );

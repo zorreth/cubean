@@ -13,6 +13,7 @@ import {
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import { useEffect, useSyncExternalStore } from 'react';
 import { PuzzleItem } from './puzzle-item';
+import { useTranslations } from 'next-intl';
 
 interface PuzzleSelectProps {
   puzzles: Puzzle[];
@@ -37,6 +38,8 @@ export function PuzzleSelect({
       selectPuzzle(puzzles[0].id);
     }
   }, [hasHydrated, selectedPuzzleId, puzzles, selectPuzzle]);
+
+  const t = useTranslations('PuzzleSidebar.selector');
 
   const favoritePuzzles = puzzles.filter((p) => favoritePuzzleIds.has(p.id));
 
@@ -63,7 +66,7 @@ export function PuzzleSelect({
           style={{ backgroundColor: selectedPuzzle?.color }}
         ></div>
         <SelectValue
-          placeholder="Puzzle"
+          placeholder={t('placeholder')}
           className="min-w-0 flex-1 overflow-hidden truncate"
         />
       </SelectTrigger>
@@ -71,7 +74,7 @@ export function PuzzleSelect({
       <SelectContent alignItemWithTrigger={false}>
         {favoritePuzzles.length > 0 && (
           <SelectGroup>
-            <SelectLabel>Favorites</SelectLabel>
+            <SelectLabel>{t('favorites')}</SelectLabel>
             {favoritePuzzles.map((p) => (
               <SelectItem key={p.id} value={String(p.id)}>
                 <PuzzleItem color={p.color} name={p.name} />
@@ -81,7 +84,7 @@ export function PuzzleSelect({
         )}
 
         <SelectGroup>
-          <SelectLabel>Global</SelectLabel>
+          <SelectLabel>{t('global')}</SelectLabel>
           {globalPuzzles.map((p) => (
             <SelectItem key={p.id} value={String(p.id)}>
               <PuzzleItem color={p.color} name={p.name} />
@@ -91,7 +94,7 @@ export function PuzzleSelect({
 
         {customPuzzles.length > 0 && (
           <SelectGroup>
-            <SelectLabel>Custom</SelectLabel>
+            <SelectLabel>{t('custom')}</SelectLabel>
             {customPuzzles.map((p) => (
               <SelectItem key={p.id} value={String(p.id)}>
                 <PuzzleItem color={p.color} name={p.name} />

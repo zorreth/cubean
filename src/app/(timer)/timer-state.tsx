@@ -2,26 +2,12 @@
 
 import { useTimerStateStore } from '@/store/timer-state';
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 
 export function TimerState() {
   const timerState = useTimerStateStore((s) => s.timerState);
 
-  let state = '';
-
-  switch (timerState) {
-    case 'idle':
-      state = 'hold SPACE / tap & hold to start';
-      break;
-    case 'inspection':
-      state = 'inspection...';
-      break;
-    case 'preparing':
-      state = 'keep holding...';
-      break;
-    case 'ready':
-      state = 'release!';
-      break;
-  }
+  const t = useTranslations('Timer.state');
 
   return (
     <span
@@ -30,7 +16,7 @@ export function TimerState() {
         timerState === 'running' && 'hidden',
       )}
     >
-      {state}
+      {timerState !== 'running' && t(timerState)}
     </span>
   );
 }

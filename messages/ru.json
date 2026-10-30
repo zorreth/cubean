@@ -63,7 +63,7 @@
       "last20": "Последние 20"
     },
     "statsCards": {
-      "bestSingle": "ЛУЧШИЙ СИНГЛ",
+      "bestSingle": "ЛУЧШЕЕ ВРЕМЯ",
       "bestAo5": "ЛУЧШИЙ AO5",
       "bestAo12": "ЛУЧШИЙ AO12",
       "mean": "СРЕДНЕЕ ВРЕМЯ",
@@ -110,5 +110,27 @@
     "copyLabel": "Скопировать скрамбл",
     "copyDone": "Скопировано!",
     "copyError": "Не удалось скопировать"
+  },
+  "Timer": {
+    "newScramble": "Новый скрамбл",
+    "state": {
+      "idle": "зажмите ПРОБЕЛ / нажмите и удерживайте",
+      "inspection": "инспекция...",
+      "preparing": "продолжайте удерживать...",
+      "ready": "отпустите!"
+    }
+  },
+  "PuzzleSidebar": {
+    "best": "ЛУЧШЕЕ",
+    "mean": "СРЕДНЕЕ",
+    "addFavorites": "Добавить в избранное",
+    "removeFavorites": "Убрать из избранного",
+    "solves": "{count, plural, one {# сборка} few {# сборки} many {# сборок} other {# сборки}}",
+    "selector": {
+      "placeholder": "Головоломка",
+      "favorites": "Избранное",
+      "global": "Стандартные",
+      "custom": "Свои"
+    }
   }
 }
