@@ -1,14 +1,16 @@
+import Link from 'next/link';
+
+import { getEnabledProviders } from '@/features/auth/auth';
+import { User } from '@/features/auth/components/user';
+import { SignUpCTA } from '@/features/auth/components/signup-cta';
+
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
 } from '../ui/sidebar';
-import Link from 'next/link';
 import { NavButtons } from './nav-buttons';
-import { User } from '../auth/user';
-import { getEnabledProviders } from '@/lib/auth';
-import { SignUpCTA } from '../auth/signup-cta';
 import { Logo } from './logo';
 
 export async function AppSidebar() {

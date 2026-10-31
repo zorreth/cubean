@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
-import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
-import { SignOutButton } from '@/components/auth/signout-button';
-import { TimerSettings } from './timer-settings';
-import { AppearanceSettings } from './appearance-settings';
 import { getTranslations } from 'next-intl/server';
+
+import { auth } from '@/features/auth/auth';
+import { SignOutButton } from '@/features/auth/components/signout-button';
+import { TimerSettings } from '@/features/settings/components/timer-settings';
+import { AppearanceSettings } from '@/features/settings/components/appearance-settings';
 
 export const metadata: Metadata = {
   title: 'Settings – Cubean',

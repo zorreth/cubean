@@ -120,7 +120,8 @@
       "ready": "release!"
     }
   },
-  "PuzzleSidebar": {
+  "SolvesSidebar": {
+    "title": "Solves",
     "best": "BEST",
     "mean": "MEAN",
     "addFavorites": "Mark puzzle as favorite",
