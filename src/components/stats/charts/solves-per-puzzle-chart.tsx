@@ -20,7 +20,7 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import { useTranslations } from 'next-intl';
 
 const chartConfig = {
-  count: { label: 'Solves', color: 'var(--chart-1)' },
+  count: { label: 'solves', color: 'var(--chart-1)' },
 } satisfies ChartConfig;
 
 interface SolvesPerPuzzleChartProps {

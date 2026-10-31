@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 
-export interface ProgressCard {
+export interface Card {
   label?: string;
   value?: string;
   valueSize?: 'default' | 'lg';
@@ -8,7 +8,7 @@ export interface ProgressCard {
   subvalue?: string;
 }
 
-export function ProgressCards({ cards }: { cards: DashboardCard[] }) {
+export function ProgressCards({ cards }: { cards: Card[] }) {
   return (
     <div className="flex gap-4 overflow-x-auto scrollbar-none">
       {cards.map((card) => (

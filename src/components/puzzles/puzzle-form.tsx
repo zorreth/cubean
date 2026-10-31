@@ -26,6 +26,7 @@ import { useRouter } from 'next/navigation';
 import { ScrambleType, mapScramblerName, scrambleTypes } from '@/lib/scramble';
 import { useSelectedPuzzleStore } from '@/store/selected-puzzle';
 import type { Puzzle } from '@/db/schema';
+import { useTranslations } from 'next-intl';
 
 interface PuzzleFormProps {
   puzzle?: Puzzle;
@@ -47,6 +48,8 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
       color: puzzle?.color ?? '#ffffff',
     },
   });
+
+  const t = useTranslations('PuzzleForm');
 
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -95,14 +98,14 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
             name="scrambleType"
             render={({ field, fieldState }) => (
               <Field>
-                <FieldLabel>Scramble Type</FieldLabel>
+                <FieldLabel>{t('scrambleType')}</FieldLabel>
                 <Select
                   items={scrambleGenerators}
                   value={field.value}
                   onValueChange={field.onChange}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Scramble Type" />
+                    <SelectValue placeholder={t('scrambleType')} />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
@@ -120,10 +123,10 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
           />
 
           <Field>
-            <FieldLabel htmlFor="name">Name</FieldLabel>
+            <FieldLabel htmlFor="name">{t('name')}</FieldLabel>
             <Input
               id="name"
-              placeholder="e.g. Cube 4x4"
+              placeholder={t('namePlaceholder')}
               autoComplete="off"
               {...register('name')}
             />
@@ -131,7 +134,7 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
           </Field>
 
           <Field>
-            <FieldLabel htmlFor="color">Color</FieldLabel>
+            <FieldLabel htmlFor="color">{t('color')}</FieldLabel>
             <Controller
               control={control}
               name="color"
@@ -154,7 +157,11 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
 
           <Field>
             <Button type="submit" disabled={isPending}>
-              {isPending ? (puzzle ? 'Updating...' : 'Creating...') : 'Submit'}
+              {isPending
+                ? puzzle
+                  ? t('updating')
+                  : t('creating')
+                : t('submit')}
             </Button>
           </Field>
         </FieldGroup>

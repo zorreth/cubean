@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import {
   Dialog,
   DialogContent,
@@ -15,15 +16,14 @@ interface AddPuzzleDialogProps {
 }
 
 export function AddPuzzleDialog({ open, onOpenChange }: AddPuzzleDialogProps) {
+  const t = useTranslations('AddPuzzleDialog');
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add puzzle</DialogTitle>
-          <DialogDescription>
-            Add custom puzzle to the puzzle list. Only you will be able to use
-            it, but others will see it on your public profile.
-          </DialogDescription>
+          <DialogTitle>{t('title')}</DialogTitle>
+          <DialogDescription>{t('description')}</DialogDescription>
         </DialogHeader>
 
         <PuzzleForm onSuccess={() => onOpenChange(false)} />

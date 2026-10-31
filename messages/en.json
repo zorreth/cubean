@@ -86,7 +86,8 @@
     },
     "solvesPerPuzzleChart": {
       "title": "Solves per puzzle",
-      "description": "Compare practice volume across puzzles."
+      "description": "Compare practice volume across puzzles.",
+      "solves": "Solves"
     },
     "allPuzzleSolvesChart": {
       "title": "Solve times over time across all puzzles",
@@ -130,6 +131,31 @@
       "favorites": "Favorites",
       "global": "Global",
       "custom": "Custom"
-    }
+    },
+    "addPuzzle": "Add puzzle",
+    "editPuzzle": "Edit puzzle",
+    "deletePuzzle": "Delete puzzle"
+  },
+  "AddPuzzleDialog": {
+    "title": "Add puzzle",
+    "description": "Add custom puzzle to the puzzle list. Only you will be able to use it, but others will see it on your public profile."
+  },
+  "EditPuzzleDialog": {
+    "title": "Edit puzzle"
+  },
+  "DeletePuzzleDialog": {
+    "title": "Delete puzzle?",
+    "description": "All results for this puzzle will be permanently removed. You cannot revert this action",
+    "delete": "Delete",
+    "cancel": "Cancel"
+  },
+  "PuzzleForm": {
+    "scrambleType": "Scramble Type",
+    "name": "Name",
+    "namePlaceholder": "e.g. Cube 4x4x4",
+    "color": "Color",
+    "submit": "Submit",
+    "creating": "Creating...",
+    "updating": "Updating..."
   }
 }

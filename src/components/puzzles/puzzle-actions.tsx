@@ -14,11 +14,14 @@ import { Puzzle } from '@/db/schema';
 import { Button } from '../ui/button';
 import { DeletePuzzleDialog } from './delete-puzzle-dialog';
 import { EditPuzzleDialog } from './edit-puzzle-dialog';
+import { useTranslations } from 'next-intl';
 
 export function PuzzleActions({ puzzle }: { puzzle: Puzzle }) {
   const [addPuzzleDialogOpen, setAddPuzzleDialogOpen] = useState(false);
   const [editPuzzleDialogOpen, setEditPuzzleDialogOpen] = useState(false);
   const [deletePuzzleDialogOpen, setDeletePuzzleDialogOpen] = useState(false);
+
+  const t = useTranslations('PuzzleSidebar');
 
   return (
     <>
@@ -32,16 +35,16 @@ export function PuzzleActions({ puzzle }: { puzzle: Puzzle }) {
           <DropdownMenuContent>
             <DropdownMenuGroup>
               <DropdownMenuItem onClick={() => setAddPuzzleDialogOpen(true)}>
-                <Plus /> Add puzzle
+                <Plus /> {t('addPuzzle')}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setEditPuzzleDialogOpen(true)}>
-                <Pencil /> Edit puzzle
+                <Pencil /> {t('editPuzzle')}
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => setDeletePuzzleDialogOpen(true)}
                 variant="destructive"
               >
-                <Trash /> Delete puzzle
+                <Trash /> {t('deletePuzzle')}
               </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>

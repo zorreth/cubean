@@ -78,7 +78,7 @@ export function PuzzleSidebarContent({
       </div>
 
       <div className="grid gap-2 px-4 pb-4">
-        <div className="flex gap-1">
+        <div className="flex gap-1 min-w-0">
           <PuzzleSelect
             puzzles={puzzles}
             favoritePuzzleIds={favoritePuzzleIds}
