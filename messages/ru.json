@@ -120,7 +120,8 @@
       "ready": "отпустите!"
     }
   },
-  "PuzzleSidebar": {
+  "SolvesSidebar": {
+    "title": "Сборки",
     "best": "ЛУЧШЕЕ",
     "mean": "СРЕДНЕЕ",
     "addFavorites": "Добавить в избранное",

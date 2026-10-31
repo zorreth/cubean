@@ -1,16 +1,18 @@
 'use client';
 
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { ChartNoAxesColumn, Timer, User } from 'lucide-react';
+
+import { authClient } from '@/features/auth/auth-client';
+
 import {
   SidebarGroup,
   SidebarMenu,
-  SidebarMenuItem,
   SidebarMenuButton,
+  SidebarMenuItem,
 } from '../ui/sidebar';
-import Link from 'next/link';
-import { Timer, ChartNoAxesColumn, User } from 'lucide-react';
-import { usePathname } from 'next/navigation';
-import { authClient } from '@/lib/auth-client';
-import { useTranslations } from 'next-intl';
 
 export function NavButtons() {
   const t = useTranslations('Sidebar');

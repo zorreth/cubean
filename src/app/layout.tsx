@@ -1,13 +1,15 @@
-import './globals.css';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { JetBrains_Mono, Open_Sans } from 'next/font/google';
+import HolyLoader from 'holy-loader';
+
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { SidebarTrigger } from '@/components/layout/sidebar-trigger';
-import { ThemeProvider } from '@/components/theme/theme-provider';
-import { cn } from '@/lib/utils';
-import HolyLoader from 'holy-loader';
+import { ThemeProvider } from '@/providers/theme-provider';
+import { cn } from '@/lib/cn';
+
+import './globals.css';
 
 const openSans = Open_Sans({
   subsets: ['latin', 'cyrillic'],

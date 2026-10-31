@@ -1,16 +1,17 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { auth } from '@/lib/auth';
+import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
-import { ShareButton } from './share-button';
-import { EditProfile } from './edit-profile';
-import { ProfileInputs } from '@/lib/schemas';
-import { Metadata } from 'next';
+import { asc, eq } from 'drizzle-orm';
+
 import { db } from '@/db';
-import { ProfileStats } from './profile-stats';
-import { getAvailablePuzzles } from '@/actions/puzzles';
-import { puzzle, profilePuzzle } from '@/db/schema';
-import { eq, asc } from 'drizzle-orm';
+import { profilePuzzle, puzzle } from '@/db/schema';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { ShareButton } from '@/features/profile/components/share-button';
+import { EditProfile } from '@/features/profile/components/edit-profile';
+import { ProfileStats } from '@/features/profile/components/profile-stats';
+import { ProfileInputs } from '@/features/profile/schema';
+import { getAvailablePuzzles } from '@/features/puzzles/queries';
+import { auth } from '@/features/auth/auth';
 
 interface Props {
   params: Promise<{ id: string }>;

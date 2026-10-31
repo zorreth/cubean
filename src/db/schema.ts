@@ -1,16 +1,17 @@
-import { scrambleTypes } from '@/lib/scramble';
-import { penalties } from '@/lib/solve';
 import { defineRelations } from 'drizzle-orm';
 import {
-  integer,
-  timestamp,
-  pgTable,
-  text,
   boolean,
   index,
-  primaryKey,
+  integer,
   pgEnum,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
 } from 'drizzle-orm/pg-core';
+
+import { scrambleTypes } from '@/features/scramble/scramble-types';
+import { penalties } from '@/features/solves/utils';
 
 const timestamps = {
   createdAt: timestamp('created_at').defaultNow().notNull(),

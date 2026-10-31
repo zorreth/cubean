@@ -1,14 +1,17 @@
-import { Metadata } from 'next';
-import { getAvailablePuzzles } from '@/actions/puzzles';
-import { getAllSolves } from '@/actions/solves';
-import { MyStats } from './my-stats';
-import { auth } from '@/lib/auth';
+import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
+import { desc, eq } from 'drizzle-orm';
+
+import { db } from '@/db';
+import { solve } from '@/db/schema';
+import { getAvailablePuzzles } from '@/features/puzzles/queries';
+import { MyStats } from '@/features/statistics/components/my-stats';
+import { auth } from '@/features/auth/auth';
 
 export const metadata: Metadata = {
-  title: 'Progress – Cubean',
+  title: 'Statistics – Cubean',
   description:
     'Track your puzzle-solving progress with charts that show how your solve times change over time.',
 };
@@ -18,7 +21,12 @@ export default async function Page() {
   if (!session || session.user.isAnonymous) notFound();
 
   const puzzles = await getAvailablePuzzles();
-  const solves = await getAllSolves();
+
+  const solves = await db
+    .select()
+    .from(solve)
+    .where(eq(solve.userId, session.user.id))
+    .orderBy(desc(solve.createdAt), desc(solve.id));
 
   const t = await getTranslations('Stats');
 
