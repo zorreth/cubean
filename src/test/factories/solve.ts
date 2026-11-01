@@ -1,6 +1,6 @@
 import type { Solve } from '@/db/schema';
 
-export function createSolve(overrides: Partial<Solve> = {}): Solve {
+export function createSolveFixture(overrides: Partial<Solve> = {}): Solve {
   return {
     id: 1,
     time: 10000,
