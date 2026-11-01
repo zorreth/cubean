@@ -1,0 +1,198 @@
+'use client';
+
+import { useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { Edit } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldSet,
+} from '@/components/ui/field';
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxValue,
+  useComboboxAnchor,
+} from '@/components/ui/combobox';
+import { authClient } from '@/features/auth/auth-client';
+import type { Puzzle } from '@/db/schema';
+
+import { updateProfile } from '../actions';
+import { type ProfileInputs, profileSchema } from '../schema';
+
+export function EditProfile({
+  profile,
+  puzzles,
+}: {
+  profile: ProfileInputs;
+  puzzles: Puzzle[];
+}) {
+  const [open, setOpen] = useState(false);
+  const { refetch } = authClient.useSession();
+
+  const router = useRouter();
+  const puzzleNames = new Map(
+    puzzles.map((puzzle) => [String(puzzle.id), puzzle.name]),
+  );
+
+  const anchor = useComboboxAnchor();
+
+  const {
+    handleSubmit,
+    register,
+    setError,
+    control,
+    formState: { errors },
+  } = useForm<ProfileInputs>({
+    resolver: zodResolver(profileSchema),
+    defaultValues: profile,
+  });
+
+  const onSubmit = handleSubmit(async (data) => {
+    try {
+      const result = await updateProfile(data);
+
+      if (!result.ok) {
+        setError(result.field, { type: 'server', message: result.message });
+        return;
+      }
+
+      setOpen(false);
+      router.replace(`/profile/${result.user.username || result.user.id}`);
+      router.refresh();
+      refetch();
+    } catch (error) {
+      console.error(error);
+    }
+  });
+
+  const t = useTranslations('EditProfile');
+
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger
+        render={<Button size="lg" variant="outline" className="flex-1" />}
+      >
+        <Edit /> {t('button')}
+      </SheetTrigger>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>{t('title')}</SheetTitle>
+          <SheetDescription>{t('description')}</SheetDescription>
+        </SheetHeader>
+
+        <form onSubmit={onSubmit} className="flex flex-col flex-1">
+          <FieldSet className="px-6">
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="name">{t('nameLabel')}</FieldLabel>
+                <Input id="name" autoComplete="off" {...register('name')} />
+                {errors.name && <FieldError errors={[errors.name]} />}
+              </Field>
+
+              <Field>
+                <FieldLabel htmlFor="username">{t('usernameLabel')}</FieldLabel>
+                <Input
+                  id="username"
+                  autoComplete="off"
+                  {...register('username')}
+                />
+                <FieldDescription>{t('usernameDescription')}</FieldDescription>
+                {errors.username && <FieldError errors={[errors.username]} />}
+              </Field>
+
+              <Field>
+                <FieldLabel htmlFor="bio">{t('bioLabel')}</FieldLabel>
+                <Input id="bio" autoComplete="off" {...register('bio')} />
+                {errors.bio && <FieldError errors={[errors.bio]} />}
+              </Field>
+
+              <Controller
+                name="puzzles"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <Field>
+                    <FieldLabel>{t('puzzlesLabel')}</FieldLabel>
+                    <Combobox
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      items={puzzles}
+                      multiple
+                    >
+                      <ComboboxChips ref={anchor}>
+                        <ComboboxValue>
+                          {(values) => (
+                            <>
+                              {values.map((value: string) => (
+                                <ComboboxChip key={value}>
+                                  {puzzleNames.get(value) ?? value}
+                                </ComboboxChip>
+                              ))}
+                              <ComboboxChipsInput />
+                            </>
+                          )}
+                        </ComboboxValue>
+                      </ComboboxChips>
+                      <ComboboxContent anchor={anchor}>
+                        <ComboboxEmpty>{t('noPuzzles')}</ComboboxEmpty>
+                        <ComboboxList>
+                          {(item: Puzzle) => (
+                            <ComboboxItem key={item.id} value={String(item.id)}>
+                              <div
+                                className="size-2 rounded-xs"
+                                style={{ backgroundColor: item.color }}
+                              ></div>
+                              {item.name}
+                            </ComboboxItem>
+                          )}
+                        </ComboboxList>
+                      </ComboboxContent>
+                    </Combobox>
+                    <FieldDescription>
+                      {t('puzzlesDescription')}
+                    </FieldDescription>
+                    {fieldState.error && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+            </FieldGroup>
+          </FieldSet>
+
+          <SheetFooter>
+            <Button type="submit">{t('save')}</Button>
+            <SheetClose
+              render={<Button variant="outline">{t('close')}</Button>}
+            />
+          </SheetFooter>
+        </form>
+      </SheetContent>
+    </Sheet>
+  );
+}

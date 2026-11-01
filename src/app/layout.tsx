@@ -1,15 +1,18 @@
-import './globals.css';
 import type { Metadata } from 'next';
-import { Hanken_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { NextIntlClientProvider } from 'next-intl';
+import { JetBrains_Mono, Open_Sans } from 'next/font/google';
+import HolyLoader from 'holy-loader';
+
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { SidebarTrigger } from '@/components/layout/sidebar-trigger';
-import { ThemeProvider } from '@/components/theme/theme-provider';
-import { cn } from '@/lib/utils';
-import HolyLoader from 'holy-loader';
+import { ThemeProvider } from '@/providers/theme-provider';
+import { cn } from '@/lib/cn';
 
-const hankenGrotesk = Hanken_Grotesk({
-  subsets: ['latin'],
+import './globals.css';
+
+const openSans = Open_Sans({
+  subsets: ['latin', 'cyrillic'],
   variable: '--font-sans',
 });
 
@@ -22,6 +25,7 @@ export const metadata: Metadata = {
   title: 'Cubean',
   description:
     'Cubean is a speedcubing timer, progress tracker, and social network for speedcubers. Sync solves, get a public profile, and see your speedcubing analytics on Cubean.',
+  metadataBase: new URL('https://cubean.net'),
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
@@ -30,23 +34,25 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="en"
       className={cn(
         'h-full antialiased font-sans dark',
-        hankenGrotesk.variable,
+        openSans.variable,
         jetbrainsMono.variable,
       )}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <HolyLoader color="#4db26f" showSpinner={false} />
+        <NextIntlClientProvider>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            <HolyLoader color="#4db26f" showSpinner={false} />
 
-          <SidebarProvider>
-            <AppSidebar />
+            <SidebarProvider>
+              <AppSidebar />
 
-            <SidebarInset>{children}</SidebarInset>
+              <SidebarInset>{children}</SidebarInset>
 
-            <SidebarTrigger />
-          </SidebarProvider>
-        </ThemeProvider>
+              <SidebarTrigger />
+            </SidebarProvider>
+          </ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

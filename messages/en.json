@@ -1,0 +1,184 @@
+{
+  "Sidebar": {
+    "timer": "Timer",
+    "stats": "Statistics",
+    "profile": "Profile",
+    "settingsLabel": "Open settings"
+  },
+  "CTA": {
+    "title": "Enjoying Cubean?",
+    "description": "Sign up to sync your solves, get a public profile, and track your progress.",
+    "closeLabel": "Dismiss sign-up prompt"
+  },
+  "SignInDialog": {
+    "button": "Sign In",
+    "title": "Sign in to Cubean",
+    "description": "Sync your solves across devices, build your public profile, track your progress & more!",
+    "discord": "Sign In with Discord",
+    "google": "Sign In with Google",
+    "github": "Sign In with GitHub",
+    "footer": "We only read your profile name, avatar and email."
+  },
+  "Settings": {
+    "title": "Settings",
+    "description": "Customize your Cubean experience.",
+    "timer": {
+      "title": "Timer",
+      "inspection": "Enable inspection timer",
+      "hideTime": "Hide time during the solve",
+      "disableConfetti": "Disable PB confetti effect"
+    },
+    "appearance": {
+      "title": "Appearance & Language",
+      "theme": {
+        "title": "Color theme",
+        "system": "System",
+        "dark": "Dark",
+        "light": "Light"
+      },
+      "language": "Language"
+    },
+    "account": {
+      "title": "Account",
+      "signOut": {
+        "button": "Sign out",
+        "dialog": {
+          "title": "Sign out?",
+          "description": "Your solves, progress, and other data are saved and will be loaded the next time you sign in.",
+          "cancel": "Cancel",
+          "submit": "Sign out"
+        }
+      }
+    }
+  },
+  "Stats": {
+    "title": "Statistics",
+    "description": "Track your puzzle-solving progress with charts that show how your solve times change over time.",
+    "noSolves": "No solves found.",
+    "all": "All",
+    "filter": {
+      "all": "All solves",
+      "last100": "Last 100",
+      "last50": "Last 50",
+      "last20": "Last 20"
+    },
+    "statsCards": {
+      "bestSingle": "BEST SINGLE",
+      "bestAo5": "BEST AO5",
+      "bestAo12": "BEST AO12",
+      "mean": "MEAN",
+      "currentAo100": "CURRENT AO100",
+      "totalSolves": "TOTAL SOLVES",
+      "totalSolvesDescription": "{dnfs, plural, one {# DNF} other {# DNFs}} • {totalTime} total",
+      "favoritePuzzle": "FAVORITE PUZZLE",
+      "favoritePuzzleSolves": "{count, plural, one {# solve} other {# solves}}"
+    },
+    "solvesChart": {
+      "title": "Solve times over time",
+      "description": "Single solve times with rolling Ao12 and Ao100 averages. Click a point to view that solve.",
+      "xAxisLabel": "Solve #",
+      "tooltipTitle": "Solve #{solveNumber} · {date}"
+    },
+    "timeDistributionChart": {
+      "title": "Solve time distribution",
+      "description": "Number of solves in each 5-second range.",
+      "solves": "Solves"
+    },
+    "solvesPerPuzzleChart": {
+      "title": "Solves per puzzle",
+      "description": "Compare practice volume across puzzles.",
+      "solves": "Solves"
+    },
+    "allPuzzleSolvesChart": {
+      "title": "Solve times over time across all puzzles",
+      "description": "Each puzzle is shown in its own color. Hover over a point to compare the times for all puzzles on that specific solve attempt.",
+      "xAxisLabel": "Solve #",
+      "tooltipTitle": "Solve #{solveNumber}"
+    },
+    "activityHeatmap": {
+      "title": "Daily solve activity (across all solves)",
+      "description": "Each square shows how many solves were completed that day.",
+      "tooltipSolves": "{count, plural, one {# solve} other {# solves}}"
+    }
+  },
+  "SolveDetails": {
+    "title": "Solve #{solveNumber}",
+    "personalBest": "Personal best",
+    "scramble": "Scramble",
+    "noScramble": "No scramble is available for this solve.",
+    "copyButton": "Copy",
+    "copyLabel": "Copy scramble",
+    "copyDone": "Copied!",
+    "copyError": "Failed to copy"
+  },
+  "Timer": {
+    "newScramble": "New scramble",
+    "state": {
+      "idle": "hold SPACE / tap & hold to start",
+      "inspection": "inspection...",
+      "preparing": "keep holding...",
+      "ready": "release!"
+    }
+  },
+  "SolvesSidebar": {
+    "title": "Solves",
+    "best": "BEST",
+    "mean": "MEAN",
+    "addFavorites": "Mark puzzle as favorite",
+    "removeFavorites": "Remove from favorites",
+    "solves": "{count, plural, one {# solve} other {# solves}}",
+    "selector": {
+      "placeholder": "Puzzle",
+      "favorites": "Favorites",
+      "global": "Global",
+      "custom": "Custom"
+    },
+    "addPuzzle": "Add puzzle",
+    "editPuzzle": "Edit puzzle",
+    "deletePuzzle": "Delete puzzle"
+  },
+  "AddPuzzleDialog": {
+    "title": "Add puzzle",
+    "description": "Add a custom puzzle to your puzzle list. Only you will be able to use it, but others will see it on your public profile."
+  },
+  "EditPuzzleDialog": {
+    "title": "Edit puzzle"
+  },
+  "DeletePuzzleDialog": {
+    "title": "Delete puzzle?",
+    "description": "All results for this puzzle will be permanently removed. This action cannot be undone.",
+    "delete": "Delete",
+    "cancel": "Cancel"
+  },
+  "PuzzleForm": {
+    "scrambleType": "Scramble Type",
+    "name": "Name",
+    "namePlaceholder": "e.g. Cube 4x4x4",
+    "color": "Color",
+    "submit": "Submit",
+    "creating": "Creating...",
+    "updating": "Updating..."
+  },
+  "Profile": {
+    "joinDate": "joined {date}"
+  },
+  "EditProfile": {
+    "button": "Edit profile",
+    "title": "Edit profile",
+    "description": "Make changes to your profile here. Click save when you're done.",
+    "nameLabel": "Name *",
+    "usernameLabel": "Username",
+    "usernameDescription": "Displayed in the public URL of your profile.",
+    "bioLabel": "Bio",
+    "puzzlesLabel": "Puzzles",
+    "puzzlesDescription": "Select puzzles that will be displayed on your profile.",
+    "noPuzzles": "No puzzles found.",
+    "save": "Save changes",
+    "close": "Close"
+  },
+  "ShareButton": {
+    "share": "Share",
+    "copied": "Copied!",
+    "error": "Failed to copy!"
+  }
+}

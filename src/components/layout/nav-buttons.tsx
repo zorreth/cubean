@@ -1,17 +1,21 @@
 'use client';
 
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { ChartNoAxesColumn, Timer, User } from 'lucide-react';
+
+import { authClient } from '@/features/auth/auth-client';
+
 import {
   SidebarGroup,
   SidebarMenu,
-  SidebarMenuItem,
   SidebarMenuButton,
+  SidebarMenuItem,
 } from '../ui/sidebar';
-import Link from 'next/link';
-import { Timer, ChartNoAxesColumn, User } from 'lucide-react';
-import { usePathname } from 'next/navigation';
-import { authClient } from '@/lib/auth-client';
 
 export function NavButtons() {
+  const t = useTranslations('Sidebar');
   const pathname = usePathname();
 
   const { data: session } = authClient.useSession();
@@ -26,7 +30,7 @@ export function NavButtons() {
             isActive={pathname === '/'}
           >
             <Timer />
-            <span>Timer</span>
+            <span>{t('timer')}</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
 
@@ -35,11 +39,11 @@ export function NavButtons() {
             <SidebarMenuItem>
               <SidebarMenuButton
                 size="lg"
-                render={<Link href="/dashboard" />}
-                isActive={pathname === '/dashboard'}
+                render={<Link href="/stats" />}
+                isActive={pathname === '/stats'}
               >
                 <ChartNoAxesColumn />
-                <span>Dashboard</span>
+                <span>{t('stats')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
 
@@ -57,7 +61,7 @@ export function NavButtons() {
                 }
               >
                 <User />
-                <span>Profile</span>
+                <span>{t('profile')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </>

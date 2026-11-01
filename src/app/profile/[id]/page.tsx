@@ -1,16 +1,18 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { auth } from '@/lib/auth';
+import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
-import { ShareButton } from './share-button';
-import { EditProfile } from './edit-profile';
-import { ProfileInputs } from '@/lib/schemas';
-import { Metadata } from 'next';
+import { getFormatter, getTranslations } from 'next-intl/server';
+import { asc, eq } from 'drizzle-orm';
+
 import { db } from '@/db';
-import { ProfileDashboard } from './profile-dashboard';
-import { getAvailablePuzzles } from '@/actions/puzzles';
-import { puzzle, profilePuzzle } from '@/db/schema';
-import { eq, asc } from 'drizzle-orm';
+import { profilePuzzle, puzzle } from '@/db/schema';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { ShareButton } from '@/features/profile/components/share-button';
+import { EditProfile } from '@/features/profile/components/edit-profile';
+import { ProfileStats } from '@/features/profile/components/profile-stats';
+import { ProfileInputs } from '@/features/profile/schema';
+import { getAvailablePuzzles } from '@/features/puzzles/queries';
+import { auth } from '@/features/auth/auth';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -66,6 +68,9 @@ export default async function Page({ params }: Props) {
     puzzles: profilePuzzles.map((puzzle) => String(puzzle.id)),
   };
 
+  const t = await getTranslations('Profile');
+  const format = await getFormatter();
+
   return (
     <main className="px-6 py-8">
       <div className="flex flex-col md:flex-row gap-4 items-center p-4 md:p-8 bg-card rounded-2xl border mb-4">
@@ -78,10 +83,12 @@ export default async function Page({ params }: Props) {
           <div>
             <h1 className="font-bold text-3xl">{user.name}</h1>
             <p className="text-muted-foreground mb-2">
-              {user.username && `@${user.username} •`} joined{' '}
-              {user.createdAt.toLocaleDateString(undefined, {
-                month: 'short',
-                year: 'numeric',
+              {user.username && `@${user.username} •`}{' '}
+              {t('joinDate', {
+                date: format.dateTime(user.createdAt, {
+                  month: 'short',
+                  year: 'numeric',
+                }),
               })}
             </p>
             <p>{user.bio}</p>
@@ -94,7 +101,7 @@ export default async function Page({ params }: Props) {
         </div>
       </div>
 
-      <ProfileDashboard
+      <ProfileStats
         key={profilePuzzles.map((puzzle) => puzzle.id).join(',')}
         puzzles={profilePuzzles}
         solves={user.solves}
