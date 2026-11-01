@@ -131,9 +131,9 @@
       "placeholder": "Puzzle",
       "favorites": "Favorites",
       "global": "Global",
-      "custom": "Custom"
+      "custom": "Custom",
+      "addPuzzle": "Add puzzle"
     },
-    "addPuzzle": "Add puzzle",
     "editPuzzle": "Edit puzzle",
     "deletePuzzle": "Delete puzzle"
   },
