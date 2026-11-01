@@ -1,13 +1,19 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Check, Forward } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
+import { Check, Forward } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
 
 export function ShareButton() {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
 
+  const t = useTranslations('ShareButton');
+
   const onClick = async () => {
+    if (state !== 'idle') return;
+
     try {
       await navigator.clipboard.writeText(window.location.href);
       setState('copied');
@@ -22,15 +28,15 @@ export function ShareButton() {
     <Button onClick={onClick} size="lg" className="flex flex-1">
       {state === 'idle' ? (
         <>
-          <Forward /> Share
+          <Forward /> {t('share')}
         </>
       ) : state === 'copied' ? (
         <>
-          <Check /> Copied!
+          <Check /> {t('copied')}
         </>
       ) : (
         <>
-          <Forward /> Failed to copy!
+          <Forward /> {t('error')}
         </>
       )}
     </Button>

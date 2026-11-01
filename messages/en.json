@@ -44,7 +44,7 @@
         "button": "Sign out",
         "dialog": {
           "title": "Sign out?",
-          "description": "Your solves, progress and other data is saved and will be loaded the next time you sign in.",
+          "description": "Your solves, progress, and other data are saved and will be loaded the next time you sign in.",
           "cancel": "Cancel",
           "submit": "Sign out"
         }
@@ -105,7 +105,7 @@
     "title": "Solve #{solveNumber}",
     "personalBest": "Personal best",
     "scramble": "Scramble",
-    "noScramble": "This solve has no scramble.",
+    "noScramble": "No scramble is available for this solve.",
     "copyButton": "Copy",
     "copyLabel": "Copy scramble",
     "copyDone": "Copied!",
@@ -139,14 +139,14 @@
   },
   "AddPuzzleDialog": {
     "title": "Add puzzle",
-    "description": "Add custom puzzle to the puzzle list. Only you will be able to use it, but others will see it on your public profile."
+    "description": "Add a custom puzzle to your puzzle list. Only you will be able to use it, but others will see it on your public profile."
   },
   "EditPuzzleDialog": {
     "title": "Edit puzzle"
   },
   "DeletePuzzleDialog": {
     "title": "Delete puzzle?",
-    "description": "All results for this puzzle will be permanently removed. You cannot revert this action",
+    "description": "All results for this puzzle will be permanently removed. This action cannot be undone.",
     "delete": "Delete",
     "cancel": "Cancel"
   },
@@ -158,5 +158,27 @@
     "submit": "Submit",
     "creating": "Creating...",
     "updating": "Updating..."
+  },
+  "Profile": {
+    "joinDate": "joined {date}"
+  },
+  "EditProfile": {
+    "button": "Edit profile",
+    "title": "Edit profile",
+    "description": "Make changes to your profile here. Click save when you're done.",
+    "nameLabel": "Name *",
+    "usernameLabel": "Username",
+    "usernameDescription": "Displayed in the public URL of your profile.",
+    "bioLabel": "Bio",
+    "puzzlesLabel": "Puzzles",
+    "puzzlesDescription": "Select puzzles that will be displayed on your profile.",
+    "noPuzzles": "No puzzles found.",
+    "save": "Save changes",
+    "close": "Close"
+  },
+  "ShareButton": {
+    "share": "Share",
+    "copied": "Copied!",
+    "error": "Failed to copy!"
   }
 }

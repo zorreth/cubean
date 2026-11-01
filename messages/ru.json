@@ -69,7 +69,7 @@
       "mean": "СРЕДНЕЕ ВРЕМЯ",
       "currentAo100": "ТЕКУЩИЙ AO100",
       "totalSolves": "ВСЕГО СБОРОК",
-      "totalSolvesDescription": "{dnfs, plural, one {# DNF} other {# DNFs}} • {totalTime} всего",
+      "totalSolvesDescription": "{dnfs} DNF • {totalTime} всего",
       "favoritePuzzle": "ЛЮБИМАЯ ГОЛОВОЛОМКА",
       "favoritePuzzleSolves": "{count, plural, one {# сборка} few {# сборки} many {# сборок} other {# сборки}}"
     },
@@ -158,5 +158,27 @@
     "submit": "Сохранить",
     "creating": "Создание...",
     "updating": "Сохранение..."
+  },
+  "Profile": {
+    "joinDate": "присоединился в {date}"
+  },
+  "EditProfile": {
+    "button": "Редактировать",
+    "title": "Редактировать профиль",
+    "description": "Здесь вы можете изменить информацию профиля. Не забудьте сохранить изменения.",
+    "nameLabel": "Имя *",
+    "usernameLabel": "Имя пользователя",
+    "usernameDescription": "Отображается в публичной ссылке на ваш профиль.",
+    "bioLabel": "О себе",
+    "puzzlesLabel": "Головоломки",
+    "puzzlesDescription": "Выберите головоломки, которые будут отображаться в вашем профиле.",
+    "noPuzzles": "Головоломок не найдено.",
+    "save": "Сохранить изменения",
+    "close": "Закрыть"
+  },
+  "ShareButton": {
+    "share": "Поделиться",
+    "copied": "Скопировано!",
+    "error": "Не удалось скопировать!"
   }
 }

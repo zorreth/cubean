@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { Edit } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -90,57 +91,44 @@ export function EditProfile({
     }
   });
 
+  const t = useTranslations('EditProfile');
+
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         render={<Button size="lg" variant="outline" className="flex-1" />}
       >
-        <Edit /> Edit profile
+        <Edit /> {t('button')}
       </SheetTrigger>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>Edit profile</SheetTitle>
-          <SheetDescription>
-            Make changes to your profile here. Click save when you&apos;re done.
-          </SheetDescription>
+          <SheetTitle>{t('title')}</SheetTitle>
+          <SheetDescription>{t('description')}</SheetDescription>
         </SheetHeader>
 
         <form onSubmit={onSubmit} className="flex flex-col flex-1">
           <FieldSet className="px-6">
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="name">Name*</FieldLabel>
-                <Input
-                  id="name"
-                  placeholder="Name"
-                  autoComplete="off"
-                  {...register('name')}
-                />
+                <FieldLabel htmlFor="name">{t('nameLabel')}</FieldLabel>
+                <Input id="name" autoComplete="off" {...register('name')} />
                 {errors.name && <FieldError errors={[errors.name]} />}
               </Field>
 
               <Field>
-                <FieldLabel htmlFor="username">Username</FieldLabel>
+                <FieldLabel htmlFor="username">{t('usernameLabel')}</FieldLabel>
                 <Input
                   id="username"
-                  placeholder="Username"
                   autoComplete="off"
                   {...register('username')}
                 />
-                <FieldDescription>
-                  Displayed in the public URL of your profile
-                </FieldDescription>
+                <FieldDescription>{t('usernameDescription')}</FieldDescription>
                 {errors.username && <FieldError errors={[errors.username]} />}
               </Field>
 
               <Field>
-                <FieldLabel htmlFor="bio">Bio</FieldLabel>
-                <Input
-                  id="bio"
-                  placeholder="Bio"
-                  autoComplete="off"
-                  {...register('bio')}
-                />
+                <FieldLabel htmlFor="bio">{t('bioLabel')}</FieldLabel>
+                <Input id="bio" autoComplete="off" {...register('bio')} />
                 {errors.bio && <FieldError errors={[errors.bio]} />}
               </Field>
 
@@ -149,7 +137,7 @@ export function EditProfile({
                 control={control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Puzzles</FieldLabel>
+                    <FieldLabel>{t('puzzlesLabel')}</FieldLabel>
                     <Combobox
                       value={field.value}
                       onValueChange={field.onChange}
@@ -171,7 +159,7 @@ export function EditProfile({
                         </ComboboxValue>
                       </ComboboxChips>
                       <ComboboxContent anchor={anchor}>
-                        <ComboboxEmpty>No puzzles found.</ComboboxEmpty>
+                        <ComboboxEmpty>{t('noPuzzles')}</ComboboxEmpty>
                         <ComboboxList>
                           {(item: Puzzle) => (
                             <ComboboxItem key={item.id} value={String(item.id)}>
@@ -186,7 +174,7 @@ export function EditProfile({
                       </ComboboxContent>
                     </Combobox>
                     <FieldDescription>
-                      Select puzzles that will be displayed on your profile.
+                      {t('puzzlesDescription')}
                     </FieldDescription>
                     {fieldState.error && (
                       <FieldError errors={[fieldState.error]} />
@@ -198,8 +186,10 @@ export function EditProfile({
           </FieldSet>
 
           <SheetFooter>
-            <Button type="submit">Save changes</Button>
-            <SheetClose render={<Button variant="outline">Close</Button>} />
+            <Button type="submit">{t('save')}</Button>
+            <SheetClose
+              render={<Button variant="outline">{t('close')}</Button>}
+            />
           </SheetFooter>
         </form>
       </SheetContent>

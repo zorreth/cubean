@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
+import { getFormatter, getTranslations } from 'next-intl/server';
 import { asc, eq } from 'drizzle-orm';
 
 import { db } from '@/db';
@@ -67,6 +68,9 @@ export default async function Page({ params }: Props) {
     puzzles: profilePuzzles.map((puzzle) => String(puzzle.id)),
   };
 
+  const t = await getTranslations('Profile');
+  const format = await getFormatter();
+
   return (
     <main className="px-6 py-8">
       <div className="flex flex-col md:flex-row gap-4 items-center p-4 md:p-8 bg-card rounded-2xl border mb-4">
@@ -79,10 +83,12 @@ export default async function Page({ params }: Props) {
           <div>
             <h1 className="font-bold text-3xl">{user.name}</h1>
             <p className="text-muted-foreground mb-2">
-              {user.username && `@${user.username} •`} joined{' '}
-              {user.createdAt.toLocaleDateString(undefined, {
-                month: 'short',
-                year: 'numeric',
+              {user.username && `@${user.username} •`}{' '}
+              {t('joinDate', {
+                date: format.dateTime(user.createdAt, {
+                  month: 'short',
+                  year: 'numeric',
+                }),
               })}
             </p>
             <p>{user.bio}</p>

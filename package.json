@@ -15,9 +15,9 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@formatjs/intl-localematcher": "^0.10.0",
-    "@hookform/resolvers": "^7.0.0",
-    "better-auth": "^1.7.14",
+    "@formatjs/intl-localematcher": "^0.10.1",
+    "@hookform/resolvers": "^7.0.1",
+    "better-auth": "^1.7.15",
     "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -43,6 +43,7 @@
     "zustand": "^5.0.16"
   },
   "devDependencies": {
+    "@eloqnt/cli": "^0.6.33",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/bun": "^1.4.4",
     "@types/canvas-confetti": "^1.9.0",
