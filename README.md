@@ -25,7 +25,7 @@ cp .env.example .env
 
 Set `DATABASE_URL` to the connection URL for your PostgreSQL database. Set `BETTER_AUTH_SECRET` to a secure, randomly generated secret and `BETTER_AUTH_URL` to the URL where Cubean will run (use `http://localhost:3000` for local development).
 
-Discord and Google sign-in credentials are optional. Add the corresponding client ID and secret to `.env` if you want to enable either provider.
+Discord, Google, and/or other sign-in credentials are optional. Add the corresponding client ID and secret to `.env` if you want to enable either provider.
 
 ## Run in development
 
