@@ -1,5 +1,8 @@
 'use client';
 
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
+import { useTranslations } from 'next-intl';
+
 import type { Puzzle, Solve } from '@/db/schema';
 import {
   type ChartConfig,
@@ -16,8 +19,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
-import { useTranslations } from 'next-intl';
 
 const chartConfig = {
   count: { label: 'solves', color: 'var(--chart-1)' },
@@ -40,7 +41,8 @@ export function SolvesPerPuzzleChart({
       count: solves.filter((solve) => solve.puzzleId === puzzle.id).length,
       fill: puzzle.color,
     }))
-    .filter((puzzle) => puzzle.count > 0);
+    .filter((puzzle) => puzzle.count > 0)
+    .sort((a, b) => b.count - a.count);
 
   return (
     <Card>

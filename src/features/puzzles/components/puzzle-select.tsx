@@ -72,7 +72,6 @@ export function PuzzleSelect({
             setAddPuzzleDialogOpen(true);
             return;
           }
-
           selectPuzzle(Number(v));
         }}
         items={items}
@@ -89,7 +88,7 @@ export function PuzzleSelect({
           />
         </SelectTrigger>
 
-        <SelectContent alignItemWithTrigger={false}>
+        <SelectContent alignItemWithTrigger={false} finalFocus={false}>
           {favoritePuzzles.length > 0 && (
             <SelectGroup>
               <SelectLabel>{t('favorites')}</SelectLabel>
@@ -110,22 +109,22 @@ export function PuzzleSelect({
             ))}
           </SelectGroup>
 
-          <SelectGroup>
-            <SelectLabel>{t('custom')}</SelectLabel>
-            {customPuzzles.map((p) => (
-              <SelectItem key={p.id} value={String(p.id)}>
-                <PuzzleItem color={p.color} name={p.name} />
-              </SelectItem>
-            ))}
+          {session && !session.user.isAnonymous && (
+            <SelectGroup>
+              <SelectLabel>{t('custom')}</SelectLabel>
+              {customPuzzles.map((p) => (
+                <SelectItem key={p.id} value={String(p.id)}>
+                  <PuzzleItem color={p.color} name={p.name} />
+                </SelectItem>
+              ))}
 
-            {!session?.user.isAnonymous && (
               <SelectItem value="new" className="flex items-center gap-1">
                 <div className="flex flex-1 items-center gap-2">
                   <Plus className="size-4" /> {t('addPuzzle')}
                 </div>
               </SelectItem>
-            )}
-          </SelectGroup>
+            </SelectGroup>
+          )}
         </SelectContent>
       </Select>
 
