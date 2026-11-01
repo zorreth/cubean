@@ -6,9 +6,9 @@ import { desc, eq } from 'drizzle-orm';
 
 import { db } from '@/db';
 import { solve } from '@/db/schema';
-import { getAvailablePuzzles } from '@/features/puzzles/queries';
 import { MyStats } from '@/features/statistics/components/my-stats';
 import { auth } from '@/features/auth/auth';
+import { getUserPuzzles } from '@/features/puzzles/queries';
 
 export const metadata: Metadata = {
   title: 'Statistics – Cubean',
@@ -20,15 +20,17 @@ export default async function Page() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session || session.user.isAnonymous) notFound();
 
-  const puzzles = await getAvailablePuzzles();
+  const [puzzles, solves, t] = await Promise.all([
+    getUserPuzzles(session.user.id),
 
-  const solves = await db
-    .select()
-    .from(solve)
-    .where(eq(solve.userId, session.user.id))
-    .orderBy(desc(solve.createdAt), desc(solve.id));
+    db
+      .select()
+      .from(solve)
+      .where(eq(solve.userId, session.user.id))
+      .orderBy(desc(solve.createdAt), desc(solve.id)),
 
-  const t = await getTranslations('Stats');
+    getTranslations('Stats'),
+  ]);
 
   return (
     <main className="px-6 py-8">

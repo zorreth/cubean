@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Puzzle, Solve } from '@/db/schema';
+
+import type { Puzzle, Solve } from '@/db/schema';
+
 import { Statistics } from './statistics';
 
 export function MyStats({

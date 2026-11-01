@@ -55,7 +55,7 @@ export function SolvesPerPuzzleChart({
             <CartesianGrid vertical={false} />
             <XAxis dataKey="name" />
             <YAxis allowDecimals={false} width={24} />
-            <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+            <ChartTooltip content={<ChartTooltipContent />} />
             <Bar dataKey="count" name={t('solves')} fill="var(--color-count)" />
           </BarChart>
           <ChartLegend content={<ChartLegendContent />} />
