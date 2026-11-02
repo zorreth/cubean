@@ -256,6 +256,8 @@ export function TimerArea({ puzzles }: { puzzles: Puzzle[] }) {
   }, []);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+
     e.currentTarget.setPointerCapture(e.pointerId);
 
     switch (timerState) {
@@ -270,6 +272,8 @@ export function TimerArea({ puzzles }: { puzzles: Puzzle[] }) {
   };
 
   const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
