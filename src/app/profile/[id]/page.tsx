@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
@@ -11,8 +11,8 @@ import { ShareButton } from '@/features/profile/components/share-button';
 import { EditProfile } from '@/features/profile/components/edit-profile';
 import { ProfileStats } from '@/features/profile/components/profile-stats';
 import { ProfileInputs } from '@/features/profile/schema';
-import { getAvailablePuzzles } from '@/features/puzzles/queries';
 import { auth } from '@/features/auth/auth';
+import { getUserPuzzles } from '@/features/puzzles/queries';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -47,19 +47,24 @@ export default async function Page({ params }: Props) {
 
   if (!user) notFound();
 
-  const profilePuzzles = await db
-    .select({ puzzle })
-    .from(profilePuzzle)
-    .innerJoin(puzzle, eq(profilePuzzle.puzzleId, puzzle.id))
-    .where(eq(profilePuzzle.userId, user.id))
-    .orderBy(asc(profilePuzzle.position))
-    .then((puzzles) => puzzles.map(({ puzzle }) => puzzle));
+  const [profilePuzzles, session, t, format] = await Promise.all([
+    db
+      .select({ puzzle })
+      .from(profilePuzzle)
+      .innerJoin(puzzle, eq(profilePuzzle.puzzleId, puzzle.id))
+      .where(eq(profilePuzzle.userId, user.id))
+      .orderBy(asc(profilePuzzle.position))
+      .then((rows) => rows.map(({ puzzle }) => puzzle)),
 
-  const session = await auth.api.getSession({ headers: await headers() });
+    auth.api.getSession({ headers: await headers() }),
+
+    getTranslations('Profile'),
+    getFormatter(),
+  ]);
 
   const isOwner = user.id === session?.user.id;
 
-  const puzzles = isOwner ? await getAvailablePuzzles() : [];
+  const puzzles = isOwner ? await getUserPuzzles(session.user.id) : [];
 
   const profile: ProfileInputs = {
     name: user.name,
@@ -67,9 +72,6 @@ export default async function Page({ params }: Props) {
     bio: user.bio || '',
     puzzles: profilePuzzles.map((puzzle) => String(puzzle.id)),
   };
-
-  const t = await getTranslations('Profile');
-  const format = await getFormatter();
 
   return (
     <main className="px-6 py-8">

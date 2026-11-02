@@ -11,12 +11,12 @@ const units = {
     { value: 1_000, label: 's' },
   ],
   ru: [
-    { value: 31_536_000_000, label: 'г' },
-    { value: 2_592_000_000, label: 'мес' },
-    { value: 86_400_000, label: 'д' },
-    { value: 3_600_000, label: 'ч' },
-    { value: 60_000, label: 'мин' },
-    { value: 1_000, label: 'с' },
+    { value: 31_536_000_000, label: ' г' },
+    { value: 2_592_000_000, label: ' мес' },
+    { value: 86_400_000, label: ' д' },
+    { value: 3_600_000, label: ' ч' },
+    { value: 60_000, label: ' мин' },
+    { value: 1_000, label: ' с' },
   ],
 } as const;
 
@@ -58,7 +58,7 @@ export function formatSolveTime(time: number): string {
 export function formatRelativeTime(ms: number, locale: Locale): string {
   const unit = units[locale].find((unit) => ms >= unit.value);
 
-  if (!unit) return locale === 'ru' ? '0с' : '0s';
+  if (!unit) return locale === 'ru' ? '0 с' : '0s';
 
   return `${Math.floor(ms / unit.value)}${unit.label}`;
 }

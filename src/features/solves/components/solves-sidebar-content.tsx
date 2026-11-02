@@ -91,7 +91,7 @@ export function SolvesSidebarContent({
             favoritePuzzleIds={favoritePuzzleIds}
           />
 
-          {puzzle && session && !session.user.isAnonymous && (
+          {puzzle && !session?.user.isAnonymous && (
             <>
               <Button
                 variant="secondary"

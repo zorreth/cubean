@@ -68,7 +68,7 @@ export function TimeDistributionChart({ solves }: { solves: Solve[] }) {
             <CartesianGrid vertical={false} />
             <XAxis dataKey="range" />
             <YAxis allowDecimals={false} width={24} />
-            <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+            <ChartTooltip content={<ChartTooltipContent />} />
             <Bar dataKey="count" name={t('solves')} fill="var(--color-count)" />
           </BarChart>
           <ChartLegend content={<ChartLegendContent />} />
