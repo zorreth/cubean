@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { LogIn } from 'lucide-react';
 
@@ -10,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogClose,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 
@@ -74,9 +76,15 @@ export function SignInButton({ enabledProviders }: SignInButtonProps) {
           )}
         </div>
 
-        <span className="text-center text-xs text-muted-foreground">
-          {t('footer')}
-        </span>
+        <div className="grid gap-2 text-center text-xs text-muted-foreground">
+          <span>{t('footer')}</span>
+
+          <DialogClose>
+            <Link href="/privacy" className="hover:underline">
+              {t('privacy')}
+            </Link>
+          </DialogClose>
+        </div>
       </DialogContent>
     </Dialog>
   );

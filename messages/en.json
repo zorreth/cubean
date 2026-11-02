@@ -17,6 +17,8 @@
     "discord": "Sign In with Discord",
     "google": "Sign In with Google",
     "github": "Sign In with GitHub",
+    "privacy": "Privacy Policy",
+
     "footer": "We only read your profile name, avatar and email."
   },
   "Settings": {
