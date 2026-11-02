@@ -76,7 +76,7 @@ export function SignInButton({ enabledProviders }: SignInButtonProps) {
           )}
         </div>
 
-        <div className="grid gap-2 text-center text-xs text-muted-foreground">
+        <div className="grid gap-4 text-center text-xs text-muted-foreground">
           <span>{t('footer')}</span>
 
           <DialogClose>
