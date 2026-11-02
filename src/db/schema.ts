@@ -88,6 +88,7 @@ export const scrambleTypeEnum = pgEnum('scramble_type', scrambleTypes);
 export const puzzle = pgTable('puzzle', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   name: text('name').notNull(),
+  nameKey: text('name_key'),
   color: text('color').notNull(),
   scrambleType: scrambleTypeEnum('scramble_type'),
   userId: text('user_id').references(() => user.id, { onDelete: 'cascade' }),

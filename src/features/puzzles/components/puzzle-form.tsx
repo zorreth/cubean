@@ -23,10 +23,7 @@ import {
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import {
-  mapScramblerName,
-  scrambleTypes,
-} from '@/features/scramble/scramble-types';
+import { scrambleTypes } from '@/features/scramble/scramble-types';
 import type { Puzzle } from '@/db/schema';
 
 import { createPuzzle, updatePuzzle } from '../actions';
@@ -82,8 +79,11 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
   });
 
   const scrambleGenerators = [
-    { label: 'None', value: 'none' },
-    ...scrambleTypes.map((t) => ({ label: mapScramblerName[t], value: t })),
+    { label: t('scrambleTypes.none'), value: 'none' },
+    ...scrambleTypes.map((type) => ({
+      label: t(`scrambleTypes.${type}`),
+      value: type,
+    })),
   ];
 
   return (
@@ -102,7 +102,7 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
                   onValueChange={(value) => {
                     field.onChange(value);
                     if (value && value !== 'none') {
-                      setValue('name', mapScramblerName[value]);
+                      setValue('name', t(`scrambleTypes.${value}`));
                     }
                   }}
                 >
