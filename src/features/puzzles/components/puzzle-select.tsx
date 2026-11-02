@@ -67,7 +67,9 @@ export function PuzzleSelect({
     <>
       <Select
         value={selectedPuzzleId ? String(selectedPuzzleId) : ''}
-        onValueChange={(v) => {
+        onValueChange={(v, event) => {
+          if (event.reason !== 'item-press') return;
+
           if (v === 'new') {
             setAddPuzzleDialogOpen(true);
             return;

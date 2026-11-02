@@ -235,12 +235,12 @@ export function TimerArea({ puzzles }: { puzzles: Puzzle[] }) {
       }
     };
 
-    window.addEventListener('keydown', onKeydown);
-    window.addEventListener('keyup', onKeyup);
+    window.addEventListener('keydown', onKeydown, true);
+    window.addEventListener('keyup', onKeyup, true);
 
     return () => {
-      window.removeEventListener('keydown', onKeydown);
-      window.removeEventListener('keyup', onKeyup);
+      window.removeEventListener('keydown', onKeydown, true);
+      window.removeEventListener('keyup', onKeyup, true);
     };
   }, [timerState, prepareTimer, startTimer, stopTimer]);
 
