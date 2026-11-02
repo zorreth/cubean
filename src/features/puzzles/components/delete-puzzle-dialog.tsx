@@ -32,6 +32,9 @@ export function DeletePuzzleDialog({
   const router = useRouter();
 
   const t = useTranslations('DeletePuzzleDialog');
+  const puzzleT = useTranslations('Puzzles');
+
+  const name = puzzle.name ?? puzzleT(puzzle.puzzleType!);
 
   const selectPuzzle = useSelectedPuzzleStore((s) => s.selectPuzzle);
 
@@ -50,9 +53,9 @@ export function DeletePuzzleDialog({
           <DialogDescription className="min-w-0">
             <b
               className="block w-full truncate text-foreground mb-2"
-              title={puzzle.name}
+              title={name}
             >
-              {puzzle.name}
+              {name}
             </b>
             <span>{t('description')}</span>
           </DialogDescription>

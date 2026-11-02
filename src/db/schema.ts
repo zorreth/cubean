@@ -12,6 +12,7 @@ import {
 
 import { scrambleTypes } from '@/features/scramble/scramble-types';
 import { penalties } from '@/features/solves/utils';
+import { puzzleTypes } from '@/features/puzzles/schema';
 
 const timestamps = {
   createdAt: timestamp('created_at').defaultNow().notNull(),
@@ -84,11 +85,12 @@ export const verification = pgTable(
 );
 
 export const scrambleTypeEnum = pgEnum('scramble_type', scrambleTypes);
+export const puzzleTypeEnum = pgEnum('puzzle_type', puzzleTypes);
 
 export const puzzle = pgTable('puzzle', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
-  name: text('name').notNull(),
-  nameKey: text('name_key'),
+  puzzleType: puzzleTypeEnum('puzzle_type'),
+  name: text('name'),
   color: text('color').notNull(),
   scrambleType: scrambleTypeEnum('scramble_type'),
   userId: text('user_id').references(() => user.id, { onDelete: 'cascade' }),

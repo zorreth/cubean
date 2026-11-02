@@ -37,6 +37,7 @@ export function AllPuzzleSolvesChart({
   sliceEnd = 0,
 }: SolvesChartProps) {
   const t = useTranslations('Stats.allPuzzleSolvesChart');
+  const puzzleT = useTranslations('Puzzles');
 
   const sortedSolves = [...solves].sort(compareSolvesByCreation);
 
@@ -136,7 +137,7 @@ export function AllPuzzleSolvesChart({
               <Line
                 key={puzzle.id}
                 dataKey={`puzzle-${puzzle.id}`}
-                name={puzzle.name}
+                name={puzzle.name ?? puzzleT(puzzle.puzzleType!)}
                 type="monotone"
                 stroke={`var(--color-puzzle-${puzzle.id})`}
                 strokeWidth={2}

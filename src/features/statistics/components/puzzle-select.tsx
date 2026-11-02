@@ -18,6 +18,7 @@ export function PuzzleSelect({
   onPuzzleChange,
 }: PuzzleSelectProps) {
   const t = useTranslations('Stats');
+  const puzzleT = useTranslations('Puzzles');
 
   return (
     <ToggleGroup
@@ -33,21 +34,25 @@ export function PuzzleSelect({
 
       <Separator orientation="vertical" />
 
-      {puzzles.map((puzzle) => (
-        <ToggleGroupItem
-          key={puzzle.id}
-          value={String(puzzle.id)}
-          className="gap-2 max-w-48 min-w-0 overflow-hidden"
-        >
-          <div
-            className="min-h-2 min-w-2 rounded-xs"
-            style={{ backgroundColor: puzzle.color }}
-          ></div>
-          <span className="truncate" title={puzzle.name}>
-            {puzzle.name}
-          </span>
-        </ToggleGroupItem>
-      ))}
+      {puzzles.map((puzzle) => {
+        const name = puzzle.name ?? puzzleT(puzzle.puzzleType!);
+
+        return (
+          <ToggleGroupItem
+            key={puzzle.id}
+            value={String(puzzle.id)}
+            className="gap-2 max-w-48 min-w-0 overflow-hidden"
+          >
+            <div
+              className="min-h-2 min-w-2 rounded-xs"
+              style={{ backgroundColor: puzzle.color }}
+            ></div>
+            <span className="truncate" title={name}>
+              {name}
+            </span>
+          </ToggleGroupItem>
+        );
+      })}
     </ToggleGroup>
   );
 }
