@@ -42,7 +42,7 @@ import {
 import { authClient } from '@/features/auth/auth-client';
 import type { Puzzle } from '@/db/schema';
 
-import { updateProfile } from '../actions';
+import { updateProfile, updateProfilePrivacy } from '../actions';
 import { type ProfileInputs, profileSchema } from '../schema';
 
 export function EditProfile({
@@ -182,6 +182,18 @@ export function EditProfile({
                   </Field>
                 )}
               />
+            </FieldGroup>
+
+            <FieldGroup>
+              <Button
+                variant="destructive"
+                onClick={async () => {
+                  await updateProfilePrivacy(false);
+                  router.refresh();
+                }}
+              >
+                {t('disablePublicProfile')}
+              </Button>
             </FieldGroup>
           </FieldSet>
 
