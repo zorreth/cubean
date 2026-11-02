@@ -30,6 +30,7 @@ export const user = pgTable('user', {
   username: text('username').unique(),
   bio: text('bio'),
   isAnonymous: boolean('is_anonymous').default(false).notNull(),
+  isProfilePublic: boolean('is_profile_public').default(false).notNull(),
   ...timestamps,
 });
 

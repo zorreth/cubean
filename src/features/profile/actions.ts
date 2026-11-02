@@ -13,6 +13,19 @@ type UpdateProfileResult =
   | { ok: true; user: { id: string; username: string | null } }
   | { ok: false; field: 'username'; message: string };
 
+export async function updateProfilePrivacy(isProfilePublic: boolean) {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session || session.user.isAnonymous) {
+    throw new Error('Unauthorized');
+  }
+
+  await db
+    .update(user)
+    .set({ isProfilePublic })
+    .where(eq(user.id, session.user.id));
+}
+
 export async function updateProfile(
   data: unknown,
 ): Promise<UpdateProfileResult> {

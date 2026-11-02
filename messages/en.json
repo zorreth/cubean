@@ -175,6 +175,7 @@
     "puzzlesLabel": "Puzzles",
     "puzzlesDescription": "Select puzzles that will be displayed on your profile.",
     "noPuzzles": "No puzzles found.",
+    "disablePublicProfile": "Disable public profile",
     "save": "Save changes",
     "close": "Close"
   },
@@ -182,5 +183,11 @@
     "share": "Share",
     "copied": "Copied!",
     "error": "Failed to copy!"
+  },
+  "ProfileDisabledState": {
+    "title": "Public profile",
+    "description": "Share your cubing journey! A public profile allows other users to view your statistics, solves, and profile information.",
+    "enableButton": "Turn on public profile",
+    "privacy": "Privacy Policy"
   }
 }

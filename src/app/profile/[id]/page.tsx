@@ -13,6 +13,7 @@ import { ProfileStats } from '@/features/profile/components/profile-stats';
 import { ProfileInputs } from '@/features/profile/schema';
 import { auth } from '@/features/auth/auth';
 import { getUserPuzzles } from '@/features/puzzles/queries';
+import { ProfileDisabledState } from '@/features/profile/components/profile-disabled-state';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -26,28 +27,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     where: { OR: [{ id }, { username: id }], isAnonymous: false },
   });
 
-  if (!user) notFound();
-
   return {
-    title: `${user.name} – Cubean`,
-    description: `${user.name}'s profile on Cubean – speedcubing timer and progress tracker.`,
+    title: `${user?.name ?? 'Profile'} – Cubean`,
+    description: `${user?.name ?? 'User'}'s profile on Cubean – speedcubing timer and progress tracker.`,
   };
 }
 
 export default async function Page({ params }: Props) {
   const { id } = await params;
 
-  const user = await db.query.user.findFirst({
-    where: {
-      OR: [{ id }, { username: id }],
-      isAnonymous: false,
-    },
-    with: { solves: true },
-  });
+  const [session, user] = await Promise.all([
+    auth.api.getSession({ headers: await headers() }),
+
+    db.query.user.findFirst({
+      where: {
+        OR: [{ id }, { username: id }],
+        isAnonymous: false,
+      },
+      with: { solves: true },
+    }),
+  ]);
 
   if (!user) notFound();
 
-  const [profilePuzzles, session, t, format] = await Promise.all([
+  const isOwner = user.id === session?.user.id;
+
+  if (!user.isProfilePublic) {
+    return isOwner ? <ProfileDisabledState /> : notFound();
+  }
+
+  const [profilePuzzles, puzzles, t, format] = await Promise.all([
     db
       .select({ puzzle })
       .from(profilePuzzle)
@@ -56,15 +65,11 @@ export default async function Page({ params }: Props) {
       .orderBy(asc(profilePuzzle.position))
       .then((rows) => rows.map(({ puzzle }) => puzzle)),
 
-    auth.api.getSession({ headers: await headers() }),
+    isOwner ? getUserPuzzles(session.user.id) : Promise.resolve([]),
 
     getTranslations('Profile'),
     getFormatter(),
   ]);
-
-  const isOwner = user.id === session?.user.id;
-
-  const puzzles = isOwner ? await getUserPuzzles(session.user.id) : [];
 
   const profile: ProfileInputs = {
     name: user.name,
