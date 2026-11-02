@@ -1,7 +1,5 @@
 'use client';
 
-import { TimerIcon } from 'lucide-react';
-
 import {
   formatSolveTime,
   getPenaltyAdjustedTime,
@@ -11,6 +9,7 @@ import { useSolvesStore } from '@/features/solves/store';
 import { cn } from '@/lib/cn';
 
 import { useTimerStateStore } from '../store';
+import { ClockIcon } from './clock-icon';
 
 export function Timer({
   elapsedMs,
@@ -42,7 +41,7 @@ export function Timer({
         Math.floor(elapsedMs / 1000)
       ) : timerState === 'running' || isSaving ? (
         isTimeHidden ? (
-          <TimerIcon size={140} />
+          <ClockIcon />
         ) : (
           formatSolveTime(elapsedMs)
         )
