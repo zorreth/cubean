@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Menu, Pencil, Plus, Trash } from 'lucide-react';
+import { Menu, Pencil, Trash } from 'lucide-react';
 
 import {
   DropdownMenu,
@@ -14,57 +14,41 @@ import {
 import { Button } from '@/components/ui/button';
 import type { Puzzle } from '@/db/schema';
 
-import { AddPuzzleDialog } from './add-puzzle-dialog';
 import { EditPuzzleDialog } from './edit-puzzle-dialog';
 import { DeletePuzzleDialog } from './delete-puzzle-dialog';
 
 export function PuzzleActions({ puzzle }: { puzzle: Puzzle }) {
-  const [addPuzzleDialogOpen, setAddPuzzleDialogOpen] = useState(false);
   const [editPuzzleDialogOpen, setEditPuzzleDialogOpen] = useState(false);
   const [deletePuzzleDialogOpen, setDeletePuzzleDialogOpen] = useState(false);
 
   const t = useTranslations('SolvesSidebar');
 
+  if (puzzle.userId === null) {
+    return null;
+  }
+
   return (
     <>
-      {puzzle.userId !== null ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={<Button variant="secondary" size="icon" />}
-          >
-            <Menu />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            <DropdownMenuGroup>
-              <DropdownMenuItem onClick={() => setAddPuzzleDialogOpen(true)}>
-                <Plus /> {t('addPuzzle')}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setEditPuzzleDialogOpen(true)}>
-                <Pencil /> {t('editPuzzle')}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => setDeletePuzzleDialogOpen(true)}
-                variant="destructive"
-              >
-                <Trash /> {t('deletePuzzle')}
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ) : (
-        <Button
-          variant="secondary"
-          size="icon"
-          onClick={() => setAddPuzzleDialogOpen(true)}
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={<Button variant="secondary" size="icon" />}
         >
-          <Plus />
-        </Button>
-      )}
-
-      <AddPuzzleDialog
-        open={addPuzzleDialogOpen}
-        onOpenChange={setAddPuzzleDialogOpen}
-      />
+          <Menu />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuGroup>
+            <DropdownMenuItem onClick={() => setEditPuzzleDialogOpen(true)}>
+              <Pencil /> {t('editPuzzle')}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => setDeletePuzzleDialogOpen(true)}
+              variant="destructive"
+            >
+              <Trash /> {t('deletePuzzle')}
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
 
       <EditPuzzleDialog
         puzzle={puzzle}

@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useTransition } from 'react';
-import { Controller, useForm, useWatch } from 'react-hook-form';
+import { useTransition } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
@@ -25,7 +25,6 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
   mapScramblerName,
-  ScrambleType,
   scrambleTypes,
 } from '@/features/scramble/scramble-types';
 import type { Puzzle } from '@/db/schema';
@@ -50,7 +49,7 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
     resolver: zodResolver(puzzleSchema),
     defaultValues: {
       name: puzzle?.name ?? '',
-      scrambleType: (puzzle?.scrambleType ?? 'none') as ScrambleType,
+      scrambleType: puzzle?.scrambleType ?? 'none',
       color: puzzle?.color ?? '#ffffff',
     },
   });
@@ -60,14 +59,6 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const selectPuzzle = useSelectedPuzzleStore((s) => s.selectPuzzle);
-
-  const scrambleType = useWatch({ control, name: 'scrambleType' });
-
-  useEffect(() => {
-    if (scrambleType && scrambleType !== 'none') {
-      setValue('name', mapScramblerName[scrambleType]);
-    }
-  }, [scrambleType, setValue]);
 
   const onSubmit = handleSubmit(async (data) => {
     startTransition(async () => {
@@ -108,7 +99,12 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
                 <Select
                   items={scrambleGenerators}
                   value={field.value}
-                  onValueChange={field.onChange}
+                  onValueChange={(value) => {
+                    field.onChange(value);
+                    if (value && value !== 'none') {
+                      setValue('name', mapScramblerName[value]);
+                    }
+                  }}
                 >
                   <SelectTrigger>
                     <SelectValue placeholder={t('scrambleType')} />

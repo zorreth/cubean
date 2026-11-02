@@ -17,6 +17,8 @@
     "discord": "Sign In with Discord",
     "google": "Sign In with Google",
     "github": "Sign In with GitHub",
+    "privacy": "Privacy Policy",
+
     "footer": "We only read your profile name, avatar and email."
   },
   "Settings": {
@@ -131,9 +133,9 @@
       "placeholder": "Puzzle",
       "favorites": "Favorites",
       "global": "Global",
-      "custom": "Custom"
+      "custom": "Custom",
+      "addPuzzle": "Add puzzle"
     },
-    "addPuzzle": "Add puzzle",
     "editPuzzle": "Edit puzzle",
     "deletePuzzle": "Delete puzzle"
   },

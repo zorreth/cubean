@@ -62,9 +62,9 @@ export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
         <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
 
-      <CardContent>
+      <CardContent className="mx-auto">
         <TooltipProvider delay={0}>
-          <CalendarHeatmap data={data} weekStart={1} blockSize={14}>
+          <CalendarHeatmap data={data} weekStart={1} blockSize={12}>
             <CalendarHeatmapBody hideYearLabels>
               {({ activity, dayIndex, weekIndex }) => {
                 const [year, month, day] = activity.date.split('-').map(Number);

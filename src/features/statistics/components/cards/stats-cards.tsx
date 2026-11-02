@@ -15,11 +15,7 @@ import {
 } from '../../calculations';
 import { DashboardCard, DashboardCards } from './dashboard-cards';
 
-interface StatsCardsProps {
-  solves: Solve[];
-}
-
-export function StatsCards({ solves }: StatsCardsProps) {
+export function StatsCards({ solves }: { solves: Solve[] }) {
   const t = useTranslations('Stats.statsCards');
   const locale = useLocale();
 
