@@ -87,8 +87,12 @@ export function SignInButton({ enabledProviders }: SignInButtonProps) {
           )}
         </div>
 
-        <div className="grid gap-4 text-center text-xs text-muted-foreground">
-          <span>{t('footer')}</span>
+        <div className="grid gap-1 text-center text-xs text-muted-foreground">
+          <DialogClose>
+            <Link href="/terms" className="hover:underline">
+              {t('terms')}
+            </Link>
+          </DialogClose>
 
           <DialogClose>
             <Link href="/privacy" className="hover:underline">
