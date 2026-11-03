@@ -25,6 +25,9 @@ export function EditPuzzleDialog({
   onOpenChange,
 }: EditPuzzleDialogProps) {
   const t = useTranslations('EditPuzzleDialog');
+  const puzzleT = useTranslations('Puzzles');
+
+  const name = puzzle.puzzleType ? puzzleT(puzzle.puzzleType) : puzzle.name;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -34,9 +37,9 @@ export function EditPuzzleDialog({
           <DialogDescription className="min-w-0">
             <b
               className="block w-full truncate text-foreground mb-2"
-              title={puzzle.name}
+              title={name}
             >
-              {puzzle.name}
+              {name}
             </b>
           </DialogDescription>
         </DialogHeader>

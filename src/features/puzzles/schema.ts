@@ -9,3 +9,19 @@ export const puzzleSchema = z.object({
 });
 
 export type PuzzleInputs = z.infer<typeof puzzleSchema>;
+
+export const puzzleTypes = [
+  '3x3x3',
+  '2x2x2',
+  '4x4x4',
+  '5x5x5',
+  '6x6x6',
+  '7x7x7',
+  'clock',
+  'megaminx',
+  'pyraminx',
+  'skewb',
+  'square1',
+] as const;
+
+export type PuzzleType = (typeof puzzleTypes)[number];

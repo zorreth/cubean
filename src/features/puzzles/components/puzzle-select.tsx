@@ -50,16 +50,16 @@ export function PuzzleSelect({
   const { data: session } = authClient.useSession();
 
   const t = useTranslations('SolvesSidebar.selector');
+  const puzzleT = useTranslations('Puzzles');
 
   const favoritePuzzles = puzzles.filter((p) => favoritePuzzleIds.has(p.id));
-
   const globalPuzzles = puzzles.filter((p) => p.userId === null);
   const customPuzzles = puzzles.filter((p) => p.userId !== null);
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
   const items = puzzles.map((p) => ({
-    label: p.name,
+    label: p.puzzleType ? puzzleT(p.puzzleType) : p.name,
     value: String(p.id),
   }));
 
@@ -96,7 +96,10 @@ export function PuzzleSelect({
               <SelectLabel>{t('favorites')}</SelectLabel>
               {favoritePuzzles.map((p) => (
                 <SelectItem key={p.id} value={String(p.id)}>
-                  <PuzzleItem color={p.color} name={p.name} />
+                  <PuzzleItem
+                    color={p.color}
+                    name={p.puzzleType ? puzzleT(p.puzzleType) : p.name}
+                  />
                 </SelectItem>
               ))}
             </SelectGroup>
@@ -106,7 +109,10 @@ export function PuzzleSelect({
             <SelectLabel>{t('global')}</SelectLabel>
             {globalPuzzles.map((p) => (
               <SelectItem key={p.id} value={String(p.id)}>
-                <PuzzleItem color={p.color} name={p.name} />
+                <PuzzleItem
+                  color={p.color}
+                  name={p.puzzleType ? puzzleT(p.puzzleType) : p.name}
+                />
               </SelectItem>
             ))}
           </SelectGroup>

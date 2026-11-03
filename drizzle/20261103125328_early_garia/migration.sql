@@ -1,0 +1,1 @@
+ALTER TABLE "puzzle" ALTER COLUMN "name" SET NOT NULL;
