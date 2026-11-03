@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
+import Link from 'next/link';
 
 import { auth } from '@/features/auth/auth';
 import { SignOutButton } from '@/features/auth/components/signout-button';
@@ -22,12 +23,12 @@ export default async function Page() {
   const isAuthorized = session && !session.user.isAnonymous;
 
   return (
-    <main className="px-6 py-8">
+    <main className="flex flex-col flex-1 px-6 py-8">
       <h1 className="font-bold text-2xl mb-2">{t('title')}</h1>
 
       <p className="text-muted-foreground text-sm mb-6">{t('description')}</p>
 
-      <div className="space-y-8">
+      <div className="flex-1 space-y-8">
         <section>
           <h2 className="font-bold text-xl mb-2">{t('timer.title')}</h2>
           <TimerSettings />
@@ -47,6 +48,16 @@ export default async function Page() {
             </div>
           </section>
         )}
+      </div>
+
+      <div className="flex flex-col items-center gap-1 text-sm text-center">
+        <span className="font-bold text-foreground">&copy; 2026 Cubean</span>
+        <Link href="/terms" className="hover:underline text-muted-foreground">
+          {t('terms')}
+        </Link>
+        <Link href="/privacy" className="hover:underline text-muted-foreground">
+          {t('privacy')}
+        </Link>
       </div>
     </main>
   );

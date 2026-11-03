@@ -25,7 +25,7 @@ export function SignOutButton() {
 
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="destructive" />}>
+      <DialogTrigger render={<Button variant="secondary" />}>
         <LogOut /> {t('button')}
       </DialogTrigger>
 

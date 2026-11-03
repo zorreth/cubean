@@ -86,14 +86,17 @@ export default async function Page({ params }: Props) {
   return (
     <main className="px-6 py-8">
       <div className="flex flex-col md:flex-row gap-4 items-center p-4 md:p-8 bg-card rounded-2xl border mb-4">
-        <div className="flex flex-1 items-center gap-6">
-          <Avatar size="xl">
+        <div className="flex w-full md:flex-1 min-w-0 items-center gap-6">
+          <Avatar size="xl" className="shrink-0">
             <AvatarImage src={user.image ?? undefined} />
             <AvatarFallback>{user.name.at(0)?.toUpperCase()}</AvatarFallback>
           </Avatar>
 
-          <div>
-            <h1 className="font-bold text-3xl">{user.name}</h1>
+          <div className="flex-1 min-w-0">
+            <h1 className="font-bold text-3xl leading-snug truncate">
+              {user.name}
+            </h1>
+
             <p className="text-muted-foreground mb-2">
               {user.username && `@${user.username} •`}{' '}
               {t('joinDate', {
@@ -103,11 +106,12 @@ export default async function Page({ params }: Props) {
                 }),
               })}
             </p>
-            <p>{user.bio}</p>
+
+            <p className="wrap-break-word">{user.bio}</p>
           </div>
         </div>
 
-        <div className="flex w-full md:w-fit gap-2">
+        <div className="flex w-full md:w-fit md:shrink-0 gap-2">
           {isOwner && <EditProfile profile={profile} puzzles={puzzles} />}
           <ShareButton />
         </div>
