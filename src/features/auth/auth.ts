@@ -14,6 +14,8 @@ const {
   GOOGLE_CLIENT_SECRET,
   GITHUB_CLIENT_ID,
   GITHUB_CLIENT_SECRET,
+  VK_CLIENT_ID,
+  VK_CLIENT_SECRET,
 } = process.env;
 
 const socialProviders: SocialProviders = {};
@@ -36,6 +38,13 @@ if (GITHUB_CLIENT_ID && GITHUB_CLIENT_SECRET) {
   socialProviders.github = {
     clientId: GITHUB_CLIENT_ID,
     clientSecret: GITHUB_CLIENT_SECRET,
+  };
+}
+
+if (VK_CLIENT_ID && VK_CLIENT_SECRET) {
+  socialProviders.vk = {
+    clientId: VK_CLIENT_ID,
+    clientSecret: VK_CLIENT_SECRET,
   };
 }
 
@@ -102,5 +111,6 @@ export function getEnabledProviders(): Record<string, boolean> {
     discord: Boolean(DISCORD_CLIENT_ID && DISCORD_CLIENT_SECRET),
     google: Boolean(GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET),
     github: Boolean(GITHUB_CLIENT_ID && GITHUB_CLIENT_SECRET),
+    vk: Boolean(VK_CLIENT_ID && VK_CLIENT_SECRET),
   };
 }

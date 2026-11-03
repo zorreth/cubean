@@ -19,6 +19,7 @@
     "discord": "Sign In with Discord",
     "google": "Sign In with Google",
     "github": "Sign In with GitHub",
+    "vk": "Sign in with VK",
     "privacy": "Privacy Policy",
     "footer": "We only read your profile name, avatar and email."
   },
