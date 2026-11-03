@@ -38,13 +38,18 @@ export async function AppSidebar() {
       <SidebarFooter>
         <SignUpCTA />
 
-        <div className="text-[10px] text-muted-foreground text-center *:hover:underline">
-          <Link href="/privacy">{t('privacy')}</Link>
-        </div>
+        <User enabledProviders={enabledProviders} />
 
         <Separator />
 
-        <User enabledProviders={enabledProviders} />
+        <div className="grid text-[10px] text-muted-foreground">
+          <Link href="/terms" className="hover:underline">
+            {t('terms')}
+          </Link>
+          <Link href="/privacy" className="hover:underline">
+            {t('privacy')}
+          </Link>
+        </div>
       </SidebarFooter>
     </Sidebar>
   );
