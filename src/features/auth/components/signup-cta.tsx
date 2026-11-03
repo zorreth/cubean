@@ -26,9 +26,9 @@ export function SignUpCTA() {
   }
 
   return (
-    <div className="relative grid gap-1 rounded-xl border bg-accent px-3 py-2">
+    <div className="relative grid gap-0.5 rounded-xl border bg-accent px-3 py-2">
       <div className="flex items-center">
-        <strong className="flex-1">{t('title')}</strong>
+        <strong className="text-sm flex-1">{t('title')}</strong>
         <Button
           size="icon-sm"
           variant="ghost"

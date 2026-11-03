@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { getEnabledProviders } from '@/features/auth/auth';
+import { User } from '@/features/auth/components/user';
 import { SignUpCTA } from '@/features/auth/components/signup-cta';
 
 import {
@@ -11,7 +12,6 @@ import {
 } from '../ui/sidebar';
 import { NavButtons } from './nav-buttons';
 import { Logo } from './logo';
-import { User } from '@/features/auth/components/user';
 
 export async function AppSidebar() {
   const enabledProviders = getEnabledProviders();
@@ -29,10 +29,10 @@ export async function AppSidebar() {
 
       <SidebarContent>
         <NavButtons />
-        <SignUpCTA />
       </SidebarContent>
 
       <SidebarFooter>
+        <SignUpCTA />
         <User enabledProviders={enabledProviders} />
       </SidebarFooter>
     </Sidebar>
