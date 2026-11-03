@@ -70,6 +70,12 @@ export function SolveDetails({
     }
   };
 
+  const puzzleT = useTranslations('Puzzles');
+
+  const puzzleName = puzzle?.puzzleType
+    ? puzzleT(puzzle.puzzleType)
+    : puzzle?.name;
+
   return (
     <Dialog open={hasSolve} onOpenChange={onOpenChange}>
       {hasSolve && (
@@ -100,7 +106,7 @@ export function SolveDetails({
               )}
 
               <span>
-                {puzzle && <span>{puzzle.name}</span>} &bull;{' '}
+                {puzzleName} &bull;{' '}
                 {format.dateTime(solve.createdAt, {
                   dateStyle: 'medium',
                   timeStyle: 'short',
