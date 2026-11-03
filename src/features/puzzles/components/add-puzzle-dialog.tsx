@@ -18,7 +18,7 @@ interface AddPuzzleDialogProps {
 }
 
 export function AddPuzzleDialog({ open, onOpenChange }: AddPuzzleDialogProps) {
-  const t = useTranslations('AddPuzzleDialog');
+  const t = useTranslations('Puzzle.add');
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

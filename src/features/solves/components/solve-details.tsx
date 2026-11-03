@@ -39,7 +39,8 @@ export function SolveDetails({
     'idle',
   );
 
-  const t = useTranslations('SolveDetails');
+  const t = useTranslations('Solve.details');
+  const puzzleT = useTranslations('Puzzle.names');
   const format = useFormatter();
 
   const hasSolve = solve != null;
@@ -69,8 +70,6 @@ export function SolveDetails({
       setTimeout(() => setCopyStatus('idle'), 2000);
     }
   };
-
-  const puzzleT = useTranslations('Puzzles');
 
   const puzzleName = puzzle?.puzzleType
     ? puzzleT(puzzle.puzzleType)

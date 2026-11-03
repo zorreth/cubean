@@ -31,8 +31,8 @@ export function DeletePuzzleDialog({
 }: DeletePuzzleDialogProps) {
   const router = useRouter();
 
-  const t = useTranslations('DeletePuzzleDialog');
-  const puzzleT = useTranslations('Puzzles');
+  const t = useTranslations('Puzzle.delete');
+  const puzzleT = useTranslations('Puzzle.names');
 
   const name = puzzle.puzzleType ? puzzleT(puzzle.puzzleType) : puzzle.name;
 

@@ -24,8 +24,8 @@ export function EditPuzzleDialog({
   open,
   onOpenChange,
 }: EditPuzzleDialogProps) {
-  const t = useTranslations('EditPuzzleDialog');
-  const puzzleT = useTranslations('Puzzles');
+  const t = useTranslations('Puzzle.edit');
+  const puzzleT = useTranslations('Puzzle.names');
 
   const name = puzzle.puzzleType ? puzzleT(puzzle.puzzleType) : puzzle.name;
 

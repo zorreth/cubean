@@ -14,7 +14,7 @@ export function SignUpCTA() {
   const solves = useSolvesStore((s) => s.solves);
   const [dismissed, setDismissed] = useState(false);
 
-  const t = useTranslations('CTA');
+  const t = useTranslations('Auth.signUpPrompt');
 
   if (
     dismissed ||

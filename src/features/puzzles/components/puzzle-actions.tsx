@@ -21,7 +21,7 @@ export function PuzzleActions({ puzzle }: { puzzle: Puzzle }) {
   const [editPuzzleDialogOpen, setEditPuzzleDialogOpen] = useState(false);
   const [deletePuzzleDialogOpen, setDeletePuzzleDialogOpen] = useState(false);
 
-  const t = useTranslations('SolvesSidebar');
+  const t = useTranslations('Solve.sidebar');
 
   if (puzzle.userId === null) {
     return null;

@@ -8,20 +8,22 @@
     "stats": "Statistics",
     "settings": "Settings"
   },
-  "CTA": {
-    "title": "Enjoying Cubean?",
-    "description": "Sign up to sync your solves, get a public profile, and track your progress.",
-    "closeLabel": "Dismiss sign-up prompt"
-  },
-  "SignInDialog": {
-    "button": "Sign In",
-    "title": "Sign in to Cubean",
-    "description": "Sync your solves across devices, build your public profile, track your progress & more!",
-    "discord": "Sign In with Discord",
-    "google": "Sign In with Google",
-    "github": "Sign In with GitHub",
-    "vk": "Sign in with VK",
-    "footer": "By creating an account, you confirm that you have read and acknowledged our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
+  "Auth": {
+    "signUpPrompt": {
+      "title": "Enjoying Cubean?",
+      "description": "Sign up to sync your solves, get a public profile, and track your progress.",
+      "closeLabel": "Dismiss sign-up prompt"
+    },
+    "signInDialog": {
+      "button": "Sign In",
+      "title": "Sign in to Cubean",
+      "description": "Sync your solves across devices, build your public profile, track your progress & more!",
+      "discord": "Sign In with Discord",
+      "google": "Sign In with Google",
+      "github": "Sign In with GitHub",
+      "vk": "Sign in with VK",
+      "footer": "By creating an account, you confirm that you have read and acknowledged our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
+    }
   },
   "Settings": {
     "title": "Settings",
@@ -114,18 +116,31 @@
       "tooltipSolves": "{count, plural, one {# solve} other {# solves}}"
     }
   },
-  "SolveDetails": {
-    "title": "Solve #{solveNumber}",
-    "personalBest": "Personal best",
-    "scramble": "Scramble",
-    "noScramble": "No scramble is available for this solve.",
-    "copyButton": "Copy",
-    "copyLabel": "Copy scramble",
-    "copyDone": "Copied!",
-    "copyError": "Failed to copy"
+  "Solve": {
+    "details": {
+      "title": "Solve #{solveNumber}",
+      "personalBest": "Personal best",
+      "scramble": "Scramble",
+      "noScramble": "No scramble is available for this solve.",
+      "copyButton": "Copy",
+      "copyLabel": "Copy scramble",
+      "copyDone": "Copied!",
+      "copyError": "Failed to copy"
+    },
+    "sidebar": {
+      "title": "Solves",
+      "best": "BEST",
+      "mean": "MEAN",
+      "addFavorites": "Mark puzzle as favorite",
+      "removeFavorites": "Remove from favorites",
+      "solves": "{count, plural, one {# solve} other {# solves}}",
+      "editPuzzle": "Edit puzzle",
+      "deletePuzzle": "Delete puzzle"
+    }
   },
   "Timer": {
     "newScramble": "New scramble",
+    "newBest": "Bew best!",
     "state": {
       "idle": "hold SPACE / tap & hold to start",
       "inspection": "inspection...",
@@ -133,13 +148,63 @@
       "ready": "release!"
     }
   },
-  "SolvesSidebar": {
-    "title": "Solves",
-    "best": "BEST",
-    "mean": "MEAN",
-    "addFavorites": "Mark puzzle as favorite",
-    "removeFavorites": "Remove from favorites",
-    "solves": "{count, plural, one {# solve} other {# solves}}",
+  "Profile": {
+    "metaDescription": "{name}'s profile on Cubean – speedcubing timer and progress tracker.",
+    "joinDate": "joined {date}",
+    "edit": {
+      "button": "Edit profile",
+      "title": "Edit profile",
+      "description": "Make changes to your profile here. Click save when you're done.",
+      "nameLabel": "Name *",
+      "usernameLabel": "Username",
+      "usernameDescription": "Displayed in the public URL of your profile.",
+      "bioLabel": "Bio",
+      "puzzlesLabel": "Puzzles",
+      "puzzlesDescription": "Select puzzles that will be displayed on your profile.",
+      "noPuzzles": "No puzzles found.",
+      "disablePublicProfile": "Disable public profile",
+      "save": "Save changes",
+      "close": "Close"
+    },
+    "share": {
+      "share": "Share",
+      "copied": "Copied!",
+      "error": "Failed to copy!"
+    },
+    "disabledState": {
+      "title": "Public profile",
+      "description": "Share your cubing journey! A public profile allows other users to view your statistics, solves, and profile information.",
+      "enableButton": "Turn on public profile",
+      "privacy": "Privacy Policy"
+    }
+  },
+  "Puzzle": {
+    "names": {
+      "3x3x3": "Cube 3x3x3",
+      "2x2x2": "Cube 2x2x2",
+      "4x4x4": "Cube 4x4x4",
+      "5x5x5": "Cube 5x5x5",
+      "6x6x6": "Cube 6x6x6",
+      "7x7x7": "Cube 7x7x7",
+      "clock": "Clock",
+      "megaminx": "Megaminx",
+      "pyraminx": "Pyraminx",
+      "skewb": "Skewb",
+      "square1": "Square-1"
+    },
+    "add": {
+      "title": "Add puzzle",
+      "description": "Add a custom puzzle to your puzzle list. Only you will be able to use it, but others will see it on your public profile."
+    },
+    "edit": {
+      "title": "Edit puzzle"
+    },
+    "delete": {
+      "title": "Delete puzzle?",
+      "description": "All results for this puzzle will be permanently removed. This action cannot be undone.",
+      "delete": "Delete",
+      "cancel": "Cancel"
+    },
     "selector": {
       "placeholder": "Puzzle",
       "favorites": "Favorites",
@@ -147,88 +212,30 @@
       "custom": "Custom",
       "addPuzzle": "Add puzzle"
     },
-    "editPuzzle": "Edit puzzle",
-    "deletePuzzle": "Delete puzzle"
-  },
-  "AddPuzzleDialog": {
-    "title": "Add puzzle",
-    "description": "Add a custom puzzle to your puzzle list. Only you will be able to use it, but others will see it on your public profile."
-  },
-  "EditPuzzleDialog": {
-    "title": "Edit puzzle"
-  },
-  "DeletePuzzleDialog": {
-    "title": "Delete puzzle?",
-    "description": "All results for this puzzle will be permanently removed. This action cannot be undone.",
-    "delete": "Delete",
-    "cancel": "Cancel"
-  },
-  "PuzzleForm": {
-    "scrambleType": "Scramble Type",
-    "name": "Name",
-    "namePlaceholder": "e.g. Cube 4x4x4",
-    "color": "Color",
-    "submit": "Submit",
-    "creating": "Creating...",
-    "updating": "Updating...",
-    "scrambleTypes": {
-      "none": "None",
-      "333": "Cube 3x3x3",
-      "222": "Cube 2x2x2",
-      "444": "Cube 4x4x4",
-      "555": "Cube 5x5x5",
-      "666": "Cube 6x6x6",
-      "777": "Cube 7x7x7",
-      "333bf": "Cube 3x3x3 Blindfolded",
-      "333oh": "Cube 3x3x3 One-Handed",
-      "clock": "Clock",
-      "minx": "Megaminx",
-      "pyram": "Pyraminx",
-      "skewb": "Skewb",
-      "sq1": "Square-1"
+    "form": {
+      "scrambleType": "Scramble Type",
+      "name": "Name",
+      "namePlaceholder": "e.g. Cube 4x4x4",
+      "color": "Color",
+      "submit": "Submit",
+      "creating": "Creating...",
+      "updating": "Updating...",
+      "scrambleTypes": {
+        "none": "None",
+        "333": "Cube 3x3x3",
+        "222": "Cube 2x2x2",
+        "444": "Cube 4x4x4",
+        "555": "Cube 5x5x5",
+        "666": "Cube 6x6x6",
+        "777": "Cube 7x7x7",
+        "333bf": "Cube 3x3x3 Blindfolded",
+        "333oh": "Cube 3x3x3 One-Handed",
+        "clock": "Clock",
+        "minx": "Megaminx",
+        "pyram": "Pyraminx",
+        "skewb": "Skewb",
+        "sq1": "Square-1"
+      }
     }
-  },
-  "Profile": {
-    "metaDescription": "{name}'s profile on Cubean – speedcubing timer and progress tracker.",
-    "joinDate": "joined {date}"
-  },
-  "EditProfile": {
-    "button": "Edit profile",
-    "title": "Edit profile",
-    "description": "Make changes to your profile here. Click save when you're done.",
-    "nameLabel": "Name *",
-    "usernameLabel": "Username",
-    "usernameDescription": "Displayed in the public URL of your profile.",
-    "bioLabel": "Bio",
-    "puzzlesLabel": "Puzzles",
-    "puzzlesDescription": "Select puzzles that will be displayed on your profile.",
-    "noPuzzles": "No puzzles found.",
-    "disablePublicProfile": "Disable public profile",
-    "save": "Save changes",
-    "close": "Close"
-  },
-  "ShareButton": {
-    "share": "Share",
-    "copied": "Copied!",
-    "error": "Failed to copy!"
-  },
-  "ProfileDisabledState": {
-    "title": "Public profile",
-    "description": "Share your cubing journey! A public profile allows other users to view your statistics, solves, and profile information.",
-    "enableButton": "Turn on public profile",
-    "privacy": "Privacy Policy"
-  },
-  "Puzzles": {
-    "3x3x3": "Cube 3x3x3",
-    "2x2x2": "Cube 2x2x2",
-    "4x4x4": "Cube 4x4x4",
-    "5x5x5": "Cube 5x5x5",
-    "6x6x6": "Cube 6x6x6",
-    "7x7x7": "Cube 7x7x7",
-    "clock": "Clock",
-    "megaminx": "Megaminx",
-    "pyraminx": "Pyraminx",
-    "skewb": "Skewb",
-    "square1": "Square-1"
   }
 }

@@ -33,7 +33,7 @@ export function SolvesSidebar({
 
   const { data: session } = authClient.useSession();
 
-  const t = useTranslations('SolvesSidebar');
+  const t = useTranslations('Solve.sidebar');
 
   useEffect(() => {
     if (selectedPuzzleId !== null && session) {

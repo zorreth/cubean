@@ -37,7 +37,7 @@ export function AllPuzzleSolvesChart({
   sliceEnd = 0,
 }: SolvesChartProps) {
   const t = useTranslations('Stats.allPuzzleSolvesChart');
-  const puzzleT = useTranslations('Puzzles');
+  const puzzleT = useTranslations('Puzzle.names');
 
   const sortedSolves = [...solves].sort(compareSolvesByCreation);
 

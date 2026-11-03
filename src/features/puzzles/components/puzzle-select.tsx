@@ -49,8 +49,7 @@ export function PuzzleSelect({
 
   const { data: session } = authClient.useSession();
 
-  const t = useTranslations('SolvesSidebar.selector');
-  const puzzleT = useTranslations('Puzzles');
+  const t = useTranslations('Puzzle');
 
   const favoritePuzzles = puzzles.filter((p) => favoritePuzzleIds.has(p.id));
   const globalPuzzles = puzzles.filter((p) => p.userId === null);
@@ -59,7 +58,7 @@ export function PuzzleSelect({
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
   const items = puzzles.map((p) => ({
-    label: p.puzzleType ? puzzleT(p.puzzleType) : p.name,
+    label: p.puzzleType ? t(`names.${p.puzzleType}`) : p.name,
     value: String(p.id),
   }));
 
@@ -85,7 +84,7 @@ export function PuzzleSelect({
             style={{ backgroundColor: selectedPuzzle?.color }}
           ></div>
           <SelectValue
-            placeholder={t('placeholder')}
+            placeholder={t('selector.placeholder')}
             className="min-w-0 flex-1 overflow-hidden truncate"
           />
         </SelectTrigger>
@@ -93,12 +92,12 @@ export function PuzzleSelect({
         <SelectContent alignItemWithTrigger={false} finalFocus={false}>
           {favoritePuzzles.length > 0 && (
             <SelectGroup>
-              <SelectLabel>{t('favorites')}</SelectLabel>
+              <SelectLabel>{t('selector.favorites')}</SelectLabel>
               {favoritePuzzles.map((p) => (
                 <SelectItem key={p.id} value={String(p.id)}>
                   <PuzzleItem
                     color={p.color}
-                    name={p.puzzleType ? puzzleT(p.puzzleType) : p.name}
+                    name={p.puzzleType ? t(`names.${p.puzzleType}`) : p.name}
                   />
                 </SelectItem>
               ))}
@@ -106,12 +105,12 @@ export function PuzzleSelect({
           )}
 
           <SelectGroup>
-            <SelectLabel>{t('global')}</SelectLabel>
+            <SelectLabel>{t('selector.global')}</SelectLabel>
             {globalPuzzles.map((p) => (
               <SelectItem key={p.id} value={String(p.id)}>
                 <PuzzleItem
                   color={p.color}
-                  name={p.puzzleType ? puzzleT(p.puzzleType) : p.name}
+                  name={p.puzzleType ? t(`names.${p.puzzleType}`) : p.name}
                 />
               </SelectItem>
             ))}
@@ -119,7 +118,7 @@ export function PuzzleSelect({
 
           {session && !session.user.isAnonymous && (
             <SelectGroup>
-              <SelectLabel>{t('custom')}</SelectLabel>
+              <SelectLabel>{t('selector.custom')}</SelectLabel>
               {customPuzzles.map((p) => (
                 <SelectItem key={p.id} value={String(p.id)}>
                   <PuzzleItem color={p.color} name={p.name} />
@@ -128,7 +127,7 @@ export function PuzzleSelect({
 
               <SelectItem value="new" className="flex items-center gap-1">
                 <div className="flex flex-1 items-center gap-2">
-                  <Plus className="size-4" /> {t('addPuzzle')}
+                  <Plus className="size-4" /> {t('selector.addPuzzle')}
                 </div>
               </SelectItem>
             </SelectGroup>

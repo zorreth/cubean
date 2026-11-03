@@ -51,7 +51,7 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
     },
   });
 
-  const t = useTranslations('PuzzleForm');
+  const t = useTranslations('Puzzle.form');
 
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
