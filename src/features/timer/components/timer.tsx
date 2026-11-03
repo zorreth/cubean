@@ -31,7 +31,7 @@ export function Timer({
   return (
     <span
       className={cn(
-        'font-semibold font-mono text-9xl xl:text-[12em] transition-colors duration-200 select-none leading-none',
+        'font-semibold font-mono text-7xl md:text-9xl lg:text-7xl xl:text-[9em] transition-colors duration-200 select-none leading-none',
         timerState === 'preparing' && 'text-orange-400',
         timerState === 'ready' && 'text-green-400',
         timerState === 'inspection' && 'text-cyan-400',
