@@ -9,15 +9,21 @@ import { TimerSettings } from '@/features/settings/components/timer-settings';
 import { AppearanceSettings } from '@/features/settings/components/appearance-settings';
 import { DeleteAccountButton } from '@/features/auth/components/delete-account-button';
 
-export const metadata: Metadata = {
-  title: 'Settings – Cubean',
-  description: 'Update user settings and set up your Cubean experience.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('Settings');
+
+  return {
+    title: t('title'),
+    description: t('description'),
+  };
+}
 
 export default async function Page() {
-  const [session, t] = await Promise.all([
+  const [session, t, commonT] = await Promise.all([
     auth.api.getSession({ headers: await headers() }),
+
     getTranslations('Settings'),
+    getTranslations('Common'),
   ]);
 
   const isAuthorized = session && !session.user.isAnonymous;
@@ -53,10 +59,10 @@ export default async function Page() {
       <div className="flex flex-col items-center gap-1 text-sm text-center">
         <span className="font-bold text-foreground">&copy; 2026 Cubean</span>
         <Link href="/terms" className="hover:underline text-muted-foreground">
-          {t('terms')}
+          {commonT('terms')}
         </Link>
         <Link href="/privacy" className="hover:underline text-muted-foreground">
-          {t('privacy')}
+          {commonT('privacy')}
         </Link>
       </div>
     </main>

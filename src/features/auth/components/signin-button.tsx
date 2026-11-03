@@ -22,7 +22,7 @@ interface SignInButtonProps {
 }
 
 export function SignInButton({ enabledProviders }: SignInButtonProps) {
-  const t = useTranslations('SignInDialog');
+  const t = useTranslations('Auth.signInDialog');
 
   return (
     <Dialog>

@@ -18,7 +18,7 @@ export function PuzzleSelect({
   onPuzzleChange,
 }: PuzzleSelectProps) {
   const t = useTranslations('Stats');
-  const puzzleT = useTranslations('Puzzles');
+  const puzzleT = useTranslations('Puzzle.names');
 
   return (
     <ToggleGroup

@@ -12,6 +12,7 @@ import { useSelectedPuzzleStore } from '@/features/puzzles/store';
 import { TimerState } from './timer-state';
 import { Timer } from './timer';
 import { useTimer } from '../use-timer';
+import { useTranslations } from 'next-intl';
 
 export function TimerArea({ puzzles }: { puzzles: Puzzle[] }) {
   const { selectedPuzzleId } = useSelectedPuzzleStore();
@@ -29,6 +30,8 @@ export function TimerArea({ puzzles }: { puzzles: Puzzle[] }) {
   } = useTimer({
     scrambleType: selectedPuzzle?.scrambleType ?? null,
   });
+
+  const t = useTranslations('Timer');
 
   return (
     <div
@@ -51,7 +54,7 @@ export function TimerArea({ puzzles }: { puzzles: Puzzle[] }) {
                 : 'pointer-events-none translate-y-2 opacity-0',
             )}
           >
-            <Trophy /> New best!
+            <Trophy /> {t('newBest')}
           </Badge>
         )}
       </div>

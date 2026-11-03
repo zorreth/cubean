@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 export function ShareButton() {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
 
-  const t = useTranslations('ShareButton');
+  const t = useTranslations('Profile.share');
 
   const onClick = async () => {
     if (state !== 'idle') return;

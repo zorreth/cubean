@@ -34,7 +34,7 @@ export function SolvesSidebarContent({
 }: SolvesSidebarContentProps) {
   const router = useRouter();
 
-  const t = useTranslations('SolvesSidebar');
+  const t = useTranslations('Solve.sidebar');
 
   const { data: session } = authClient.useSession();
 

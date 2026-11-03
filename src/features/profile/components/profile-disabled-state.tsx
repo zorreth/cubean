@@ -12,7 +12,7 @@ import { updateProfilePrivacy } from '../actions';
 export function ProfileDisabledState() {
   const router = useRouter();
 
-  const t = useTranslations('ProfileDisabledState');
+  const t = useTranslations('Profile.disabledState');
 
   return (
     <main className="flex flex-col gap-8 items-center justify-center flex-1 px-8">

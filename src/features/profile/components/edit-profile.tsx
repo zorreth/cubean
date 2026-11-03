@@ -91,7 +91,7 @@ export function EditProfile({
     }
   });
 
-  const t = useTranslations('EditProfile');
+  const t = useTranslations('Profile.edit');
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
