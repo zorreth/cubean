@@ -35,7 +35,6 @@ export default async function Page() {
   return (
     <main className="px-6 py-8">
       <h1 className="font-bold text-2xl mb-2">{t('title')}</h1>
-
       <p className="text-muted-foreground text-sm mb-6">{t('description')}</p>
 
       <MyStats puzzles={puzzles} solves={solves} />

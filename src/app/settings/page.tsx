@@ -13,9 +13,10 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-  const session = await auth.api.getSession({ headers: await headers() });
-
-  const t = await getTranslations('Settings');
+  const [session, t] = await Promise.all([
+    auth.api.getSession({ headers: await headers() }),
+    getTranslations('Settings'),
+  ]);
 
   const isAuthorized = session && !session.user.isAnonymous;
 
