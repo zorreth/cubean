@@ -6,6 +6,7 @@ import { auth } from '@/features/auth/auth';
 import { SignOutButton } from '@/features/auth/components/signout-button';
 import { TimerSettings } from '@/features/settings/components/timer-settings';
 import { AppearanceSettings } from '@/features/settings/components/appearance-settings';
+import { DeleteAccountButton } from '@/features/auth/components/delete-account-button';
 
 export const metadata: Metadata = {
   title: 'Settings – Cubean',
@@ -40,7 +41,10 @@ export default async function Page() {
         {isAuthorized && (
           <section>
             <h2 className="font-bold text-xl mb-2">{t('account.title')}</h2>
-            <SignOutButton />
+            <div className="flex gap-2">
+              <SignOutButton />
+              <DeleteAccountButton />
+            </div>
           </section>
         )}
       </div>

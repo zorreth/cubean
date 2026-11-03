@@ -1,8 +1,10 @@
-import { db } from '@/db';
 import { betterAuth, SocialProviders } from 'better-auth';
-import { anonymous } from 'better-auth/plugins';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { eq } from 'drizzle-orm';
+import { anonymous } from 'better-auth/plugins';
+import { and, eq, gt, isNotNull } from 'drizzle-orm';
+import { createAuthMiddleware } from 'better-auth/api';
+
+import { db } from '@/db';
 import * as schema from '@/db/schema';
 
 const {
@@ -59,7 +61,38 @@ export const auth = betterAuth({
         type: 'string',
         required: false,
       },
+      deletionRequestedAt: {
+        type: 'date',
+        required: false,
+        input: false,
+      },
+      scheduledDeletionAt: {
+        type: 'date',
+        required: false,
+        input: false,
+      },
     },
+  },
+  hooks: {
+    after: createAuthMiddleware(async (ctx) => {
+      const newSession = ctx.context.newSession;
+
+      if (!newSession) return;
+
+      await db
+        .update(schema.user)
+        .set({
+          deletionRequestedAt: null,
+          scheduledDeletionAt: null,
+        })
+        .where(
+          and(
+            eq(schema.user.id, newSession.user.id),
+            isNotNull(schema.user.scheduledDeletionAt),
+            gt(schema.user.scheduledDeletionAt, new Date()),
+          ),
+        );
+    }),
   },
   socialProviders,
 });
