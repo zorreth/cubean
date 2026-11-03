@@ -27,7 +27,7 @@ export function EditPuzzleDialog({
   const t = useTranslations('EditPuzzleDialog');
   const puzzleT = useTranslations('Puzzles');
 
-  const name = puzzle.name ?? puzzleT(puzzle.puzzleType!);
+  const name = puzzle.puzzleType ? puzzleT(puzzle.puzzleType) : puzzle.name;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

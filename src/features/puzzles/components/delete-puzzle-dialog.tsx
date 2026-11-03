@@ -34,7 +34,7 @@ export function DeletePuzzleDialog({
   const t = useTranslations('DeletePuzzleDialog');
   const puzzleT = useTranslations('Puzzles');
 
-  const name = puzzle.name ?? puzzleT(puzzle.puzzleType!);
+  const name = puzzle.puzzleType ? puzzleT(puzzle.puzzleType) : puzzle.name;
 
   const selectPuzzle = useSelectedPuzzleStore((s) => s.selectPuzzle);
 

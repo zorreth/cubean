@@ -53,14 +53,13 @@ export function PuzzleSelect({
   const puzzleT = useTranslations('Puzzles');
 
   const favoritePuzzles = puzzles.filter((p) => favoritePuzzleIds.has(p.id));
-
   const globalPuzzles = puzzles.filter((p) => p.userId === null);
   const customPuzzles = puzzles.filter((p) => p.userId !== null);
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
   const items = puzzles.map((p) => ({
-    label: p.name ?? puzzleT(p.puzzleType!),
+    label: p.puzzleType ? puzzleT(p.puzzleType) : p.name,
     value: String(p.id),
   }));
 
@@ -99,7 +98,7 @@ export function PuzzleSelect({
                 <SelectItem key={p.id} value={String(p.id)}>
                   <PuzzleItem
                     color={p.color}
-                    name={p.name || puzzleT(p.puzzleType!)}
+                    name={p.puzzleType ? puzzleT(p.puzzleType) : p.name}
                   />
                 </SelectItem>
               ))}
@@ -112,7 +111,7 @@ export function PuzzleSelect({
               <SelectItem key={p.id} value={String(p.id)}>
                 <PuzzleItem
                   color={p.color}
-                  name={p.name || puzzleT(p.puzzleType!)}
+                  name={p.puzzleType ? puzzleT(p.puzzleType) : p.name}
                 />
               </SelectItem>
             ))}
@@ -123,10 +122,7 @@ export function PuzzleSelect({
               <SelectLabel>{t('custom')}</SelectLabel>
               {customPuzzles.map((p) => (
                 <SelectItem key={p.id} value={String(p.id)}>
-                  <PuzzleItem
-                    color={p.color}
-                    name={p.name ?? puzzleT(p.puzzleType!)}
-                  />
+                  <PuzzleItem color={p.color} name={p.name} />
                 </SelectItem>
               ))}
 

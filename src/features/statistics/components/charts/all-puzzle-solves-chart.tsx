@@ -137,7 +137,9 @@ export function AllPuzzleSolvesChart({
               <Line
                 key={puzzle.id}
                 dataKey={`puzzle-${puzzle.id}`}
-                name={puzzle.name ?? puzzleT(puzzle.puzzleType!)}
+                name={
+                  puzzle.puzzleType ? puzzleT(puzzle.puzzleType) : puzzle.name
+                }
                 type="monotone"
                 stroke={`var(--color-puzzle-${puzzle.id})`}
                 strokeWidth={2}

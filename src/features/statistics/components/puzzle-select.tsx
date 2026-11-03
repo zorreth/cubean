@@ -35,7 +35,9 @@ export function PuzzleSelect({
       <Separator orientation="vertical" />
 
       {puzzles.map((puzzle) => {
-        const name = puzzle.name ?? puzzleT(puzzle.puzzleType!);
+        const name = puzzle.puzzleType
+          ? puzzleT(puzzle.puzzleType)
+          : puzzle.name;
 
         return (
           <ToggleGroupItem
