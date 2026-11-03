@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { User } from 'lucide-react';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
@@ -14,7 +15,9 @@ export function ProfileDisabledState() {
   const t = useTranslations('ProfileDisabledState');
 
   return (
-    <main className="flex flex-col gap-8 items-center justify-center flex-1">
+    <main className="flex flex-col gap-8 items-center justify-center flex-1 px-8">
+      <User size={80} />
+
       <div className="grid gap-4 text-center max-w-xl">
         <h1 className="font-bold text-2xl">{t('title')}</h1>
         <p>{t('description')}</p>
