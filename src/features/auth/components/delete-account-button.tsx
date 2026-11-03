@@ -26,7 +26,7 @@ export function DeleteAccountButton() {
 
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="destructive" />}>
+      <DialogTrigger render={<Button variant="secondary" />}>
         <Trash /> {t('button')}
       </DialogTrigger>
 

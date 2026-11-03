@@ -140,7 +140,7 @@
   },
   "Timer": {
     "newScramble": "New scramble",
-    "newBest": "Bew best!",
+    "newBest": "New best!",
     "state": {
       "idle": "hold SPACE / tap & hold to start",
       "inspection": "inspection...",
@@ -172,8 +172,8 @@
       "error": "Failed to copy!"
     },
     "disabledState": {
-      "title": "Public profile",
-      "description": "Share your cubing journey! A public profile allows other users to view your statistics, solves, and profile information.",
+      "title": "Share your cubing journey!",
+      "description": "A public profile allows other users to view your statistics, solves, and profile information.",
       "enableButton": "Turn on public profile",
       "privacy": "Privacy Policy"
     }
