@@ -22,7 +22,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Cubean',
+  title: {
+    template: '%s – Cubean',
+    default: 'Cubean',
+  },
   description:
     'Cubean is a speedcubing timer, progress tracker, and social network for speedcubers. Sync solves, get a public profile, and see your speedcubing analytics on Cubean.',
   metadataBase: new URL('https://cubean.net'),

@@ -23,18 +23,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
 
   const user = await db.query.user.findFirst({
-    columns: { name: true },
+    columns: { name: true, username: true },
     where: {
       OR: [{ id }, { username: id }],
       scheduledDeletionAt: { isNull: true },
+      isProfilePublic: true,
       isAnonymous: false,
     },
   });
 
-  return {
-    title: `${user?.name ?? 'Profile'} – Cubean`,
-    description: `${user?.name ?? 'User'}'s profile on Cubean – speedcubing timer and progress tracker.`,
-  };
+  const t = await getTranslations('Profile');
+
+  if (user) {
+    const name = user.username ?? user.name;
+
+    return {
+      title: name,
+      description: t('metaDescription', { name }),
+    };
+  }
+
+  return {};
 }
 
 export default async function Page({ params }: Props) {
