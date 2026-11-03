@@ -10,11 +10,14 @@ import { MyStats } from '@/features/statistics/components/my-stats';
 import { auth } from '@/features/auth/auth';
 import { getUserPuzzles } from '@/features/puzzles/queries';
 
-export const metadata: Metadata = {
-  title: 'Statistics – Cubean',
-  description:
-    'Track your puzzle-solving progress with charts that show how your solve times change over time.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('Stats');
+
+  return {
+    title: t('title'),
+    description: t('description'),
+  };
+}
 
 export default async function Page() {
   const session = await auth.api.getSession({ headers: await headers() });

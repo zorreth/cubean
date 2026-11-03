@@ -1,4 +1,8 @@
 {
+  "Common": {
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
   "Sidebar": {
     "timer": "Timer",
     "stats": "Statistics",
@@ -58,9 +62,7 @@
           "submit": "Request deletion"
         }
       }
-    },
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service"
+    }
   },
   "Stats": {
     "title": "Statistics",
@@ -187,6 +189,7 @@
     }
   },
   "Profile": {
+    "metaDescription": "{name}'s profile on Cubean – speedcubing timer and progress tracker.",
     "joinDate": "joined {date}"
   },
   "EditProfile": {
