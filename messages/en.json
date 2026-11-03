@@ -50,6 +50,15 @@
           "cancel": "Cancel",
           "submit": "Sign out"
         }
+      },
+      "deleteAccount": {
+        "button": "Delete account",
+        "dialog": {
+          "title": "Request account deletion?",
+          "description": "Your account will be scheduled for permanent deletion in 30 days. Your public profile and data will no longer be accessible during this period. You can cancel the deletion request by signing in before the scheduled deletion date.",
+          "cancel": "Cancel",
+          "submit": "Request deletion"
+        }
       }
     }
   },

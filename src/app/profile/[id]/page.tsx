@@ -24,7 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const user = await db.query.user.findFirst({
     columns: { name: true },
-    where: { OR: [{ id }, { username: id }], isAnonymous: false },
+    where: {
+      OR: [{ id }, { username: id }],
+      scheduledDeletionAt: { isNull: true },
+      isAnonymous: false,
+    },
   });
 
   return {
@@ -42,6 +46,7 @@ export default async function Page({ params }: Props) {
     db.query.user.findFirst({
       where: {
         OR: [{ id }, { username: id }],
+        scheduledDeletionAt: { isNull: true },
         isAnonymous: false,
       },
       with: { solves: true },

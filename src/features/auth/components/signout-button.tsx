@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { LogOut } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -25,7 +26,7 @@ export function SignOutButton() {
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="destructive" />}>
-        {t('button')}
+        <LogOut /> {t('button')}
       </DialogTrigger>
 
       <DialogContent>

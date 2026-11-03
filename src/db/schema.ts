@@ -32,6 +32,8 @@ export const user = pgTable('user', {
   bio: text('bio'),
   isAnonymous: boolean('is_anonymous').default(false).notNull(),
   isProfilePublic: boolean('is_profile_public').default(false).notNull(),
+  deletionRequestedAt: timestamp('deletion_requested_at'),
+  scheduledDeletionAt: timestamp('scheduled_deletion_at'),
   ...timestamps,
 });
 
