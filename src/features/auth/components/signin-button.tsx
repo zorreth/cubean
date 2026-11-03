@@ -26,7 +26,7 @@ export function SignInButton({ enabledProviders }: SignInButtonProps) {
 
   return (
     <Dialog>
-      <DialogTrigger render={<Button size="lg" className="flex-1" />}>
+      <DialogTrigger render={<Button size="lg" className="w-full" />}>
         <LogIn /> {t('button')}
       </DialogTrigger>
 
@@ -87,19 +87,36 @@ export function SignInButton({ enabledProviders }: SignInButtonProps) {
           )}
         </div>
 
-        <div className="grid gap-1 text-center text-xs text-muted-foreground">
-          <DialogClose>
-            <Link href="/terms" className="hover:underline">
-              {t('terms')}
-            </Link>
-          </DialogClose>
-
-          <DialogClose>
-            <Link href="/privacy" className="hover:underline">
-              {t('privacy')}
-            </Link>
-          </DialogClose>
-        </div>
+        <p className="text-center text-xs text-muted-foreground">
+          {t.rich('footer', {
+            terms: (chunks) => (
+              <DialogClose
+                nativeButton={false}
+                render={
+                  <Link
+                    href="/terms"
+                    className="font-semibold hover:underline"
+                  />
+                }
+              >
+                {chunks}
+              </DialogClose>
+            ),
+            privacy: (chunks) => (
+              <DialogClose
+                nativeButton={false}
+                render={
+                  <Link
+                    href="/privacy"
+                    className="font-semibold hover:underline"
+                  />
+                }
+              >
+                {chunks}
+              </DialogClose>
+            ),
+          })}
+        </p>
       </DialogContent>
     </Dialog>
   );

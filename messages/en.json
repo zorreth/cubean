@@ -2,10 +2,7 @@
   "Sidebar": {
     "timer": "Timer",
     "stats": "Statistics",
-    "profile": "Profile",
-    "settingsLabel": "Open settings",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service"
+    "settings": "Settings"
   },
   "CTA": {
     "title": "Enjoying Cubean?",
@@ -20,8 +17,7 @@
     "google": "Sign In with Google",
     "github": "Sign In with GitHub",
     "vk": "Sign in with VK",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service"
+    "footer": "By creating an account, you confirm that you have read and acknowledged our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
   },
   "Settings": {
     "title": "Settings",
@@ -62,7 +58,9 @@
           "submit": "Request deletion"
         }
       }
-    }
+    },
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
   },
   "Stats": {
     "title": "Statistics",

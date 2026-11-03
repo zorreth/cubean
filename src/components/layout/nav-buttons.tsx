@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { ChartNoAxesColumn, Timer, User } from 'lucide-react';
+import { ChartNoAxesColumn, Settings, Timer } from 'lucide-react';
 
 import { authClient } from '@/features/auth/auth-client';
 
@@ -20,6 +20,8 @@ export function NavButtons() {
 
   const { data: session } = authClient.useSession();
 
+  const isAuthorized = session !== null && !session.user.isAnonymous;
+
   return (
     <SidebarGroup>
       <SidebarMenu>
@@ -34,38 +36,29 @@ export function NavButtons() {
           </SidebarMenuButton>
         </SidebarMenuItem>
 
-        {session !== null && !session.user.isAnonymous && (
-          <>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                size="lg"
-                render={<Link href="/stats" />}
-                isActive={pathname === '/stats'}
-              >
-                <ChartNoAxesColumn />
-                <span>{t('stats')}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                size="lg"
-                render={
-                  <Link
-                    href={`/profile/${session.user.username || session.user.id}`}
-                  />
-                }
-                isActive={
-                  pathname ===
-                  `/profile/${session.user.username || session.user.id}`
-                }
-              >
-                <User />
-                <span>{t('profile')}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </>
+        {isAuthorized && (
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              size="lg"
+              render={<Link href="/stats" />}
+              isActive={pathname === '/stats'}
+            >
+              <ChartNoAxesColumn />
+              <span>{t('stats')}</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
         )}
+
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            size="lg"
+            render={<Link href="/settings" />}
+            isActive={pathname === '/settings'}
+          >
+            <Settings />
+            <span>{t('settings')}</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
       </SidebarMenu>
     </SidebarGroup>
   );
