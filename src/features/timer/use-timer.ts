@@ -1,7 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { PointerEvent } from 'react';
+import {
+  type PointerEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+import { useRouter } from 'next/navigation';
 
 import { useSaveSolve } from '@/features/solves/use-create-solve';
 import { useScrambleStore } from '@/features/scramble/store';
@@ -49,6 +55,7 @@ export function useTimer({
   const settings = useSettingsStore();
 
   const { isPending } = authClient.useSession();
+  const router = useRouter();
 
   const clearTimers = useCallback(() => {
     if (timerInterval.current) {
@@ -148,6 +155,8 @@ export function useTimer({
               scrambleType,
               penalty: 'dnf',
             });
+
+            router.refresh();
           }
         }, INSPECTION_LIMIT_MS);
 
@@ -181,6 +190,7 @@ export function useTimer({
     scramble,
     scrambleType,
     selectedPuzzleId,
+    router,
   ]);
 
   const stopTimer = useCallback(async () => {
@@ -203,6 +213,8 @@ export function useTimer({
         scrambleType,
         penalty,
       });
+
+      router.refresh();
     }
 
     pressedAt.current = null;
@@ -217,6 +229,7 @@ export function useTimer({
     clearTimers,
     isSaving,
     timerState,
+    router,
   ]);
 
   // Keyboard handling

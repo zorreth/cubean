@@ -27,7 +27,7 @@ import { scrambleTypes } from '@/features/scramble/scramble-types';
 import type { Puzzle } from '@/db/schema';
 
 import { createPuzzle, updatePuzzle } from '../actions';
-import { PuzzleInputs, puzzleSchema } from '../schema';
+import { puzzleSchema } from '../schema';
 import { useSelectedPuzzleStore } from '../store';
 
 interface PuzzleFormProps {
@@ -42,7 +42,7 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
     handleSubmit,
     setValue,
     formState: { errors },
-  } = useForm<PuzzleInputs>({
+  } = useForm({
     resolver: zodResolver(puzzleSchema),
     defaultValues: {
       name: puzzle?.name ?? '',

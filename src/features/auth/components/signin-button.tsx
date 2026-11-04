@@ -14,14 +14,16 @@ import {
   DialogClose,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
 
 import { authClient } from '../auth-client';
+import { EmailAuthForm } from './email-auth-form';
 
-interface SignInButtonProps {
+export function SignInButton({
+  enabledProviders,
+}: {
   enabledProviders: Record<string, boolean>;
-}
-
-export function SignInButton({ enabledProviders }: SignInButtonProps) {
+}) {
   const t = useTranslations('Auth.signInDialog');
 
   return (
@@ -41,11 +43,15 @@ export function SignInButton({ enabledProviders }: SignInButtonProps) {
           </DialogDescription>
         </DialogHeader>
 
+        <EmailAuthForm />
+
+        <Separator />
+
         <div className="flex flex-col gap-2 mb-2">
           {enabledProviders.discord && (
             <Button
               size="lg"
-              className="h-12 gap-3 bg-[#5865F2] text-base text-white hover:bg-[#5865F2]"
+              className="gap-3 text-white bg-[#5865F2] hover:bg-[#5865F2]"
               onClick={() => authClient.signIn.social({ provider: 'discord' })}
             >
               <DiscordIcon />
@@ -56,7 +62,7 @@ export function SignInButton({ enabledProviders }: SignInButtonProps) {
           {enabledProviders.google && (
             <Button
               size="lg"
-              className="h-12 gap-3 bg-white text-base text-gray-800 hover:bg-white"
+              className="gap-3 text-gray-800 bg-white hover:bg-white"
               onClick={() => authClient.signIn.social({ provider: 'google' })}
             >
               <GoogleIcon />
@@ -67,7 +73,7 @@ export function SignInButton({ enabledProviders }: SignInButtonProps) {
           {enabledProviders.github && (
             <Button
               size="lg"
-              className="h-12 gap-3 bg-black text-base text-white hover:bg-black"
+              className="gap-3 text-white bg-black hover:bg-black"
               onClick={() => authClient.signIn.social({ provider: 'github' })}
             >
               <GitHubIcon />
@@ -78,7 +84,7 @@ export function SignInButton({ enabledProviders }: SignInButtonProps) {
           {enabledProviders.vk && (
             <Button
               size="lg"
-              className="h-12 gap-3 bg-[#0077FF] text-base text-white hover:bg-[#0077FF]"
+              className="gap-3 text-white bg-[#0077FF] hover:bg-[#0077FF]"
               onClick={() => authClient.signIn.social({ provider: 'vk' })}
             >
               <VkIcon />

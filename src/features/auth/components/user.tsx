@@ -66,16 +66,18 @@ export function User({
         onClick={() => setOpenMobile(false)}
         aria-label="Open profile"
       >
-        <div className="flex items-center flex-1">
+        <div className="flex items-center flex-1 min-w-0">
           <div className="flex flex-1 gap-3 items-center min-w-0">
-            <Avatar>
+            <Avatar className="shrink-0">
               <AvatarImage src={session.user.image ?? undefined} />
               <AvatarFallback>
                 {session.user.name.at(0)?.toUpperCase()}
               </AvatarFallback>
             </Avatar>
 
-            <span className="font-semibold truncate">{session.user.name}</span>
+            <span className="font-semibold truncate min-w-0">
+              {session.user.name}
+            </span>
           </div>
 
           {streak && (

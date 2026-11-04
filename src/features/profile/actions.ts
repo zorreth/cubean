@@ -11,7 +11,7 @@ import { profileSchema } from './schema';
 
 type UpdateProfileResult =
   | { ok: true; user: { id: string; username: string | null } }
-  | { ok: false; field: 'username'; message: string };
+  | { ok: false; field: 'username'; code: 'USERNAME_TAKEN' };
 
 export async function updateProfilePrivacy(isProfilePublic: boolean) {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -99,7 +99,7 @@ export async function updateProfile(
       return {
         ok: false,
         field: 'username',
-        message: 'Username is already taken',
+        code: 'USERNAME_TAKEN',
       };
     } else {
       throw error;

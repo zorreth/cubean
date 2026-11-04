@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Trash } from 'lucide-react';
 
 import type { Puzzle, Solve } from '@/db/schema';
@@ -24,10 +25,14 @@ export function SolvesList({ puzzles, bestTime }: SolvesListProps) {
 
   const [selectedSolve, setSelectedSolve] = useState<Solve | null>(null);
 
+  const router = useRouter();
+
   const onDelete = async (solveId: number) => {
     try {
       await deleteSolve(solveId);
       removeSolve(solveId);
+
+      router.refresh();
     } catch (error) {
       console.error('Failed to delete solve', error);
     }
