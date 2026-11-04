@@ -120,6 +120,7 @@ export function SolveDetails({
               <ScramblePreview
                 puzzle={puzzle ?? null}
                 scramble={solve.scramble}
+                size="sm"
               />
             </div>
 

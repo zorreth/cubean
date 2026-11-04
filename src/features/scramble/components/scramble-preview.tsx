@@ -10,12 +10,14 @@ import { mapPuzzleID } from '../scramble-types';
 interface ScramblePreviewProps {
   puzzle: Puzzle | null;
   scramble: string | null;
+  size?: 'md' | 'sm';
   className?: string;
 }
 
 export function ScramblePreview({
   puzzle,
   scramble,
+  size = 'md',
   className,
 }: ScramblePreviewProps) {
   const scramblePreview = useRef<HTMLDivElement | null>(null);
@@ -32,8 +34,16 @@ export function ScramblePreview({
       visualization: '2D',
     });
 
-    twistyPlayer.style.width = 'clamp(14rem, 40vw, 20rem)';
-    twistyPlayer.style.height = 'clamp(14rem, 40vw, 20rem)';
+    switch (size) {
+      case 'md':
+        twistyPlayer.style.width = 'clamp(14rem, 40vw, 18rem)';
+        twistyPlayer.style.height = 'clamp(14rem, 40vw, 18rem)';
+        break;
+      case 'sm':
+        twistyPlayer.style.width = 'clamp(8rem, 40vw, 14rem)';
+        twistyPlayer.style.height = 'clamp(8rem, 40vw, 14rem)';
+        break;
+    }
 
     player.current = twistyPlayer;
     scramblePreview.current?.appendChild(twistyPlayer);
@@ -42,7 +52,7 @@ export function ScramblePreview({
       twistyPlayer.remove();
       player.current = null;
     };
-  }, []);
+  }, [size]);
 
   useEffect(() => {
     if (!player.current || !puzzleId || !scramble) return;
