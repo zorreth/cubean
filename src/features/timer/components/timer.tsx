@@ -1,9 +1,7 @@
 'use client';
 
-import {
-  formatSolveTime,
-  getPenaltyAdjustedTime,
-} from '@/features/solves/utils';
+import { formatSolveTime } from '@/features/solves/utils/format-time';
+import { getPenaltyAdjustedTime } from '@/features/solves/utils/penalties';
 import { useSettingsStore } from '@/features/settings/store';
 import { useSolvesStore } from '@/features/solves/store';
 import { cn } from '@/lib/cn';

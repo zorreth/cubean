@@ -6,7 +6,8 @@
   "Sidebar": {
     "timer": "Timer",
     "stats": "Statistics",
-    "settings": "Settings"
+    "settings": "Settings",
+    "streak": "Streak: {streak, plural, one {# day} other {# days}}"
   },
   "Auth": {
     "signUpPrompt": {

@@ -1,5 +1,5 @@
 import type { Solve } from '@/db/schema';
-import { getPenaltyAdjustedTime } from '@/features/solves/utils';
+import { getPenaltyAdjustedTime } from '@/features/solves/utils/penalties';
 
 export function getTimes(solves: Solve[]): number[] {
   return solves.flatMap((solve) => {

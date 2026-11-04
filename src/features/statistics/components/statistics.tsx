@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { compareSolvesByCreation } from '@/features/solves/utils';
+import { compareSolvesByCreation } from '@/features/solves/utils/comparison';
 
 import { ActivityHeatmap } from './activity-heatmap';
 import { PuzzleSelect } from './puzzle-select';

@@ -1,6 +1,11 @@
 'use client';
 
-import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import {
+  useFormatter,
+  useLocale,
+  useTimeZone,
+  useTranslations,
+} from 'next-intl';
 import { enUS, ru } from 'date-fns/locale';
 
 import {
@@ -17,6 +22,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import type { Solve } from '@/db/schema';
+import { getDateKey } from '@/features/solves/utils/get-date-key';
 
 import {
   CalendarHeatmap,
@@ -26,37 +32,38 @@ import {
   CalendarHeatmapLegend,
 } from './calendar-heatmap';
 
-function dateKey(date: Date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
 export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
   const t = useTranslations('Stats.activityHeatmap');
   const format = useFormatter();
   const locale = useLocale();
+  const timeZone = useTimeZone() ?? 'UTC';
 
   const dateFnsLocale = locale === 'ru' ? ru : enUS;
 
+  // Count solves by the user's calendar date.
   const counts = new Map<string, number>();
 
   for (const solve of solves) {
-    const key = dateKey(new Date(solve.createdAt));
+    const key = getDateKey(new Date(solve.createdAt), timeZone);
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  // Generate calendar dates from the beginning of the year until today.
+  const todayKey = getDateKey(new Date(), timeZone);
+  const year = Number(todayKey.slice(0, 4));
 
   const data = [];
-  const date = new Date(today.getFullYear(), 0, 1);
+  const date = new Date(Date.UTC(year, 0, 1));
 
-  while (date <= today) {
-    const key = dateKey(date);
-    data.push({ date: key, value: counts.get(key) ?? 0 });
-    date.setDate(date.getDate() + 1);
+  while (date.toISOString().slice(0, 10) <= todayKey) {
+    const key = date.toISOString().slice(0, 10);
+
+    data.push({
+      date: key,
+      value: counts.get(key) ?? 0,
+    });
+
+    date.setUTCDate(date.getUTCDate() + 1);
   }
 
   return (
@@ -83,12 +90,12 @@ export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
             >
               <CalendarHeatmapBody hideYearLabels>
                 {({ activity, dayIndex, weekIndex }) => {
-                  const [year, month, day] = activity.date
-                    .split('-')
-                    .map(Number);
-                  const date = new Date(year, month - 1, day);
+                  // This is a calendar date, not an actual timestamp.
+                  const date = new Date(`${activity.date}T00:00:00.000Z`);
+
                   const formattedDate = format.dateTime(date, {
                     dateStyle: 'medium',
+                    timeZone: 'UTC',
                   });
 
                   return (
@@ -115,6 +122,7 @@ export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
                   );
                 }}
               </CalendarHeatmapBody>
+
               <CalendarHeatmapFooter>
                 <CalendarHeatmapLegend
                   labels={{

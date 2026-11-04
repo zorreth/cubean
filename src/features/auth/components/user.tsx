@@ -9,21 +9,34 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar';
+import { Skeleton } from '@/components/ui/skeleton';
+import type { UserStreak } from '@/features/solves/utils/get-streak';
+import { cn } from '@/lib/cn';
 
 import { authClient } from '../auth-client';
 import { SignInButton } from './signin-button';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Flame } from 'lucide-react';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
+import { useTranslations } from 'next-intl';
 
 export function User({
   enabledProviders,
+  streak,
 }: {
   enabledProviders: Record<string, boolean>;
+  streak: UserStreak | null;
 }) {
   const pathname = usePathname();
   const { setOpenMobile } = useSidebar();
   const { data: session, isPending } = authClient.useSession();
 
   const isAuthorized = session !== null && !session.user.isAnonymous;
+
+  const t = useTranslations('Sidebar');
 
   if (isPending) {
     return (
@@ -53,15 +66,40 @@ export function User({
         onClick={() => setOpenMobile(false)}
         aria-label="Open profile"
       >
-        <div className="flex gap-3 items-center min-w-0">
-          <Avatar>
-            <AvatarImage src={session.user.image ?? undefined} />
-            <AvatarFallback>
-              {session.user.name.at(0)?.toUpperCase()}
-            </AvatarFallback>
-          </Avatar>
+        <div className="flex items-center flex-1">
+          <div className="flex flex-1 gap-3 items-center min-w-0">
+            <Avatar>
+              <AvatarImage src={session.user.image ?? undefined} />
+              <AvatarFallback>
+                {session.user.name.at(0)?.toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
 
-          <span className="font-semibold truncate">{session.user.name}</span>
+            <span className="font-semibold truncate">{session.user.name}</span>
+          </div>
+
+          {streak && (
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <div
+                    className={cn(
+                      'flex gap-1 items-center px-2',
+                      streak.solvedToday && 'text-orange-400',
+                    )}
+                  >
+                    <Flame fill="currentColor" />
+                    <span className="font-bold font-mono text-sm">
+                      {streak.currentStreak}
+                    </span>
+                  </div>
+                }
+              />
+              <TooltipContent side="right" sideOffset={8}>
+                <p>{t('streak', { streak: streak.currentStreak })}</p>
+              </TooltipContent>
+            </Tooltip>
+          )}
         </div>
       </SidebarMenuButton>
     </SidebarMenuItem>

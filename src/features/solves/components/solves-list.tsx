@@ -9,7 +9,8 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/cn';
 
 import { deleteSolve, updatePenalty } from '../actions';
-import { formatSolveTime, getPenaltyAdjustedTime, Penalty } from '../utils';
+import { getPenaltyAdjustedTime, Penalty } from '../utils/penalties';
+import { formatSolveTime } from '../utils/format-time';
 import { useSolvesStore } from '../store';
 import { SolveDetails } from './solve-details';
 

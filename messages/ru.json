@@ -6,7 +6,8 @@
   "Sidebar": {
     "timer": "Таймер",
     "stats": "Статистика",
-    "settings": "Настройки"
+    "settings": "Настройки",
+    "streak": "Серия: {streak, plural, one {# день} few {# дня} many {# дней} other {# дня}}"
   },
   "Auth": {
     "signUpPrompt": {

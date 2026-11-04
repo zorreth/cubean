@@ -19,7 +19,7 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import type { Solve } from '@/db/schema';
-import { getPenaltyAdjustedTime } from '@/features/solves/utils';
+import { getPenaltyAdjustedTime } from '@/features/solves/utils/penalties';
 
 const chartConfig = {
   count: {

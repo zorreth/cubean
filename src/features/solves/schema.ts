@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { penalties } from './utils';
+import { penalties } from './utils/penalties';
 
 export const createSolveSchema = z.object({
   time: z.number().int().positive(),

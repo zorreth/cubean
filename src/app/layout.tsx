@@ -10,6 +10,7 @@ import { ThemeProvider } from '@/providers/theme-provider';
 import { cn } from '@/lib/cn';
 
 import './globals.css';
+import { TooltipProvider } from '@/components/ui/tooltip';
 
 const openSans = Open_Sans({
   subsets: ['latin', 'cyrillic'],
@@ -45,15 +46,17 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-            <HolyLoader color="#4db26f" showSpinner={false} />
+            <TooltipProvider>
+              <HolyLoader color="#4db26f" showSpinner={false} />
 
-            <SidebarProvider>
-              <AppSidebar />
+              <SidebarProvider>
+                <AppSidebar />
 
-              <SidebarInset>{children}</SidebarInset>
+                <SidebarInset>{children}</SidebarInset>
 
-              <SidebarTrigger />
-            </SidebarProvider>
+                <SidebarTrigger />
+              </SidebarProvider>
+            </TooltipProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

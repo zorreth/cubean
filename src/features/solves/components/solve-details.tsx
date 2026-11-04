@@ -15,11 +15,9 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { ScramblePreview } from '@/features/scramble/components/scramble-preview';
 
-import {
-  compareSolvesByCreation,
-  formatSolveTime,
-  getPenaltyAdjustedTime,
-} from '../utils';
+import { formatSolveTime } from '../utils/format-time';
+import { compareSolvesByCreation } from '../utils/comparison';
+import { getPenaltyAdjustedTime } from '../utils/penalties';
 
 interface SolveDetailsProps {
   solves: Solve[];

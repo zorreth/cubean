@@ -11,7 +11,7 @@ import type { ScrambleType } from '@/features/scramble/scramble-types';
 
 import { createSolve } from './actions';
 import { useSolvesStore } from './store';
-import type { Penalty } from './utils';
+import type { Penalty } from './utils/penalties';
 
 export function useSaveSolve() {
   const [isSaving, setIsSaving] = useState(false);

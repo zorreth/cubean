@@ -4,7 +4,10 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import type { Solve } from '@/db/schema';
 import { Locale } from '@/i18n/request';
-import { formatRelativeTime, formatSolveTime } from '@/features/solves/utils';
+import {
+  formatRelativeTime,
+  formatSolveTime,
+} from '@/features/solves/utils/format-time';
 
 import {
   getAverageOf,
