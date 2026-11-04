@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { enUS, ru } from 'date-fns/locale';
 
 import {
   Card,
@@ -35,6 +36,9 @@ function dateKey(date: Date) {
 export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
   const t = useTranslations('Stats.activityHeatmap');
   const format = useFormatter();
+  const locale = useLocale();
+
+  const dateFnsLocale = locale === 'ru' ? ru : enUS;
 
   const counts = new Map<string, number>();
 
@@ -65,7 +69,18 @@ export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
       <CardContent className="min-w-0">
         <div className="flex justify-center w-full min-w-0 overflow-x-auto">
           <TooltipProvider delay={0}>
-            <CalendarHeatmap data={data} weekStart={1} blockSize={12}>
+            <CalendarHeatmap
+              data={data}
+              weekStart={1}
+              blockSize={12}
+              locale={dateFnsLocale}
+              labels={{
+                cellLabel: t.raw('labels.cellLabel'),
+                heatmapLabel: t.raw('labels.heatmapLabel'),
+                legendLabel: t('labels.legendLabel'),
+                legendLevelLabel: t.raw('labels.legendLevelLabel'),
+              }}
+            >
               <CalendarHeatmapBody hideYearLabels>
                 {({ activity, dayIndex, weekIndex }) => {
                   const [year, month, day] = activity.date
@@ -101,7 +116,12 @@ export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
                 }}
               </CalendarHeatmapBody>
               <CalendarHeatmapFooter>
-                <CalendarHeatmapLegend />
+                <CalendarHeatmapLegend
+                  labels={{
+                    less: t('labels.less'),
+                    more: t('labels.more'),
+                  }}
+                />
               </CalendarHeatmapFooter>
             </CalendarHeatmap>
           </TooltipProvider>

@@ -113,7 +113,15 @@
     "activityHeatmap": {
       "title": "Ежедневная активность",
       "description": "Каждый квадрат показывает, сколько сборок было выполнено за этот день.",
-      "tooltipSolves": "{count, plural, one {# сборка} few {# сборки} many {# сборок} other {# сборки}}"
+      "tooltipSolves": "{count, plural, one {# сборка} few {# сборки} many {# сборок} other {# сборки}}",
+      "labels": {
+        "cellLabel": "{{date}}: {{value}} сборок",
+        "heatmapLabel": "Тепловая карта активности за {{year}} год",
+        "legendLabel": "Легенда интенсивности активности",
+        "legendLevelLabel": "{{level}} сборок",
+        "less": "Меньше",
+        "more": "Больше"
+      }
     }
   },
   "Solve": {

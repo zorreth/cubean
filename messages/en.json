@@ -113,7 +113,15 @@
     "activityHeatmap": {
       "title": "Daily solve activity (across all solves)",
       "description": "Each square shows how many solves were completed that day.",
-      "tooltipSolves": "{count, plural, one {# solve} other {# solves}}"
+      "tooltipSolves": "{count, plural, one {# solve} other {# solves}}",
+      "labels": {
+        "cellLabel": "{{date}}: {{value}} solves",
+        "heatmapLabel": "Activity heatmap for {{year}}",
+        "legendLabel": "Activity intensity legend",
+        "legendLevelLabel": "{{level}} solves",
+        "less": "Less",
+        "more": "More"
+      }
     }
   },
   "Solve": {
