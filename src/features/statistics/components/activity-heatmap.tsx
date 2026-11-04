@@ -62,46 +62,50 @@ export function ActivityHeatmap({ solves }: { solves: Solve[] }) {
         <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
 
-      <CardContent className="mx-auto">
-        <TooltipProvider delay={0}>
-          <CalendarHeatmap data={data} weekStart={1} blockSize={12}>
-            <CalendarHeatmapBody hideYearLabels>
-              {({ activity, dayIndex, weekIndex }) => {
-                const [year, month, day] = activity.date.split('-').map(Number);
-                const date = new Date(year, month - 1, day);
-                const formattedDate = format.dateTime(date, {
-                  dateStyle: 'medium',
-                });
+      <CardContent className="min-w-0">
+        <div className="flex justify-center w-full min-w-0 overflow-x-auto">
+          <TooltipProvider delay={0}>
+            <CalendarHeatmap data={data} weekStart={1} blockSize={12}>
+              <CalendarHeatmapBody hideYearLabels>
+                {({ activity, dayIndex, weekIndex }) => {
+                  const [year, month, day] = activity.date
+                    .split('-')
+                    .map(Number);
+                  const date = new Date(year, month - 1, day);
+                  const formattedDate = format.dateTime(date, {
+                    dateStyle: 'medium',
+                  });
 
-                return (
-                  <Tooltip>
-                    <TooltipTrigger
-                      render={
-                        <CalendarHeatmapBlock
-                          activity={activity}
-                          dayIndex={dayIndex}
-                          weekIndex={weekIndex}
-                        />
-                      }
-                    />
+                  return (
+                    <Tooltip>
+                      <TooltipTrigger
+                        render={
+                          <CalendarHeatmapBlock
+                            activity={activity}
+                            dayIndex={dayIndex}
+                            weekIndex={weekIndex}
+                          />
+                        }
+                      />
 
-                    <TooltipContent
-                      side="top"
-                      className="flex flex-col justify-center gap-0 pointer-events-none text-xs"
-                      sideOffset={6}
-                    >
-                      <p>{formattedDate}</p>
-                      <p>{t('tooltipSolves', { count: activity.value })}</p>
-                    </TooltipContent>
-                  </Tooltip>
-                );
-              }}
-            </CalendarHeatmapBody>
-            <CalendarHeatmapFooter>
-              <CalendarHeatmapLegend />
-            </CalendarHeatmapFooter>
-          </CalendarHeatmap>
-        </TooltipProvider>
+                      <TooltipContent
+                        side="top"
+                        className="flex flex-col justify-center gap-0 pointer-events-none text-xs"
+                        sideOffset={6}
+                      >
+                        <p>{formattedDate}</p>
+                        <p>{t('tooltipSolves', { count: activity.value })}</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  );
+                }}
+              </CalendarHeatmapBody>
+              <CalendarHeatmapFooter>
+                <CalendarHeatmapLegend />
+              </CalendarHeatmapFooter>
+            </CalendarHeatmap>
+          </TooltipProvider>
+        </div>
       </CardContent>
     </Card>
   );

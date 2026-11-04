@@ -4,7 +4,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
+import {
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from '@/components/ui/sidebar';
 
 import { authClient } from '../auth-client';
 import { SignInButton } from './signin-button';
@@ -16,6 +20,7 @@ export function User({
   enabledProviders: Record<string, boolean>;
 }) {
   const pathname = usePathname();
+  const { setOpenMobile } = useSidebar();
   const { data: session, isPending } = authClient.useSession();
 
   const isAuthorized = session !== null && !session.user.isAnonymous;
@@ -45,6 +50,7 @@ export function User({
         size="lg"
         render={<Link href={`/profile/${username}`} />}
         isActive={pathname === `/profile/${username}`}
+        onClick={() => setOpenMobile(false)}
         aria-label="Open profile"
       >
         <div className="flex gap-3 items-center min-w-0">

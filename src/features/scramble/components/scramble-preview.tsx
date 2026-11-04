@@ -10,14 +10,12 @@ import { mapPuzzleID } from '../scramble-types';
 interface ScramblePreviewProps {
   puzzle: Puzzle | null;
   scramble: string | null;
-  maxHeight?: string;
   className?: string;
 }
 
 export function ScramblePreview({
   puzzle,
   scramble,
-  maxHeight,
   className,
 }: ScramblePreviewProps) {
   const scramblePreview = useRef<HTMLDivElement | null>(null);
@@ -34,9 +32,8 @@ export function ScramblePreview({
       visualization: '2D',
     });
 
-    if (maxHeight) {
-      twistyPlayer.style.maxHeight = maxHeight;
-    }
+    twistyPlayer.style.width = 'clamp(14rem, 40vw, 20rem)';
+    twistyPlayer.style.height = 'clamp(14rem, 40vw, 20rem)';
 
     player.current = twistyPlayer;
     scramblePreview.current?.appendChild(twistyPlayer);
@@ -45,7 +42,7 @@ export function ScramblePreview({
       twistyPlayer.remove();
       player.current = null;
     };
-  }, [maxHeight]);
+  }, []);
 
   useEffect(() => {
     if (!player.current || !puzzleId || !scramble) return;
