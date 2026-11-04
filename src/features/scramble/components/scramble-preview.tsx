@@ -18,29 +18,37 @@ export function ScramblePreview({ puzzles }: { puzzles: Puzzle[] }) {
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
   const scramblePreview = useRef<HTMLDivElement | null>(null);
+  const player = useRef<TwistyPlayer | null>(null);
+
+  const puzzleId = selectedPuzzle?.scrambleType
+    ? mapPuzzleID[selectedPuzzle.scrambleType]
+    : null;
 
   useEffect(() => {
-    if (!scramble || !scramblePreview.current) return;
-
-    if (!selectedPuzzle?.scrambleType) {
-      scramblePreview.current.innerHTML = '';
-      return;
-    }
-
-    const player = new TwistyPlayer({
-      puzzle: mapPuzzleID[selectedPuzzle.scrambleType],
-      alg: scramble,
+    const twistyPlayer = new TwistyPlayer({
       background: 'none',
       controlPanel: 'none',
       visualization: '2D',
     });
 
-    player.style.maxWidth = '16rem';
-    player.style.maxHeight = '16rem';
+    twistyPlayer.style.maxWidth = '16rem';
+    twistyPlayer.style.maxHeight = '16rem';
 
-    scramblePreview.current.innerHTML = '';
-    scramblePreview.current.appendChild(player);
-  }, [scramble, selectedPuzzle, scramblePreview]);
+    player.current = twistyPlayer;
+    scramblePreview.current?.appendChild(twistyPlayer);
+
+    return () => {
+      twistyPlayer.remove();
+      player.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!player.current || !puzzleId || !scramble) return;
+
+    player.current.puzzle = puzzleId;
+    player.current.alg = scramble;
+  }, [puzzleId, scramble]);
 
   return (
     <div
