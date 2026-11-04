@@ -35,7 +35,12 @@
       "signingUp": "Создание аккаунта...",
       "error": "Что-то пошло не так. Проверьте введённые данные и попробуйте снова.",
       "noAccount": "Нет аккаунта? <signUp>Зарегистрироваться</signUp>",
-      "haveAccount": "Уже есть аккаунт? <signIn>Войти</signIn>"
+      "haveAccount": "Уже есть аккаунт? <signIn>Войти</signIn>",
+      "errors": {
+        "INVALID_EMAIL_OR_PASSWORD": "Неверная почта или пароль.",
+        "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL": "Аккаунт с такой почтой уже существует. Попробуйте войти.",
+        "GENERIC": "Что-то пошло не так. Попробуйте ещё раз."
+      }
     }
   },
   "Settings": {

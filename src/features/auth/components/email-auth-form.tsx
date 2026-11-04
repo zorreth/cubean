@@ -58,8 +58,18 @@ export function EmailAuthForm() {
             });
 
       if (result.error) {
-        console.error(result.error);
-        setError('root', { message: t('error') });
+        const allowedCodes = new Set([
+          'INVALID_EMAIL_OR_PASSWORD',
+          'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL',
+        ]);
+
+        const { code } = result.error;
+
+        if (code && allowedCodes.has(code)) {
+          setError('root', { message: t(`errors.${code}`) });
+        } else {
+          setError('root', { message: t('errors.GENERIC') });
+        }
       }
     });
   });
