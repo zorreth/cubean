@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { Trophy } from 'lucide-react';
 
 import { cn } from '@/lib/cn';
@@ -7,15 +8,16 @@ import type { Puzzle } from '@/db/schema';
 import { Badge } from '@/components/ui/badge';
 import { ScrambleGenerator } from '@/features/scramble/components/scramble-generator';
 import { ScramblePreview } from '@/features/scramble/components/scramble-preview';
+import { useScrambleStore } from '@/features/scramble/store';
 import { useSelectedPuzzleStore } from '@/features/puzzles/store';
 
 import { TimerState } from './timer-state';
 import { Timer } from './timer';
 import { useTimer } from '../use-timer';
-import { useTranslations } from 'next-intl';
 
 export function TimerArea({ puzzles }: { puzzles: Puzzle[] }) {
   const { selectedPuzzleId } = useSelectedPuzzleStore();
+  const { scramble, isLoading } = useScrambleStore();
 
   const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
 
@@ -59,8 +61,16 @@ export function TimerArea({ puzzles }: { puzzles: Puzzle[] }) {
         )}
       </div>
 
-      <div className="flex flex-col items-center gap-2 mt-auto">
-        <ScramblePreview puzzles={puzzles} />
+      <div className="flex flex-col items-center gap-4 mt-auto">
+        <ScramblePreview
+          puzzle={selectedPuzzle ?? null}
+          scramble={scramble}
+          className={
+            timerState === 'running' || timerState === 'inspection' || isLoading
+              ? 'hidden'
+              : undefined
+          }
+        />
         <TimerState />
       </div>
     </div>

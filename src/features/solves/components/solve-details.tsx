@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
+import { ScramblePreview } from '@/features/scramble/components/scramble-preview';
 
 import {
   compareSolvesByCreation,
@@ -116,6 +117,13 @@ export function SolveDetails({
 
           <div className="grid gap-2">
             <span>{t('scramble')}</span>
+
+            <ScramblePreview
+              puzzle={puzzle ?? null}
+              scramble={solve.scramble}
+              maxHeight="10rem"
+              className="mx-auto"
+            />
 
             <div className="min-w-0 flex-1 rounded-md bg-muted p-3 font-mono text-sm wrap-break-word select-all">
               {solve.scramble ?? t('noScramble')}
