@@ -43,7 +43,7 @@ export function SignInButton({
           </DialogDescription>
         </DialogHeader>
 
-        <EmailAuthForm mode="sign-in" />
+        <EmailAuthForm />
 
         <Separator />
 

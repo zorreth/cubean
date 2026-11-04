@@ -24,6 +24,17 @@ import { authClient } from '../auth-client';
 
 type Mode = 'sign-in' | 'sign-up';
 
+const errorCodes = [
+  'INVALID_EMAIL_OR_PASSWORD',
+  'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL',
+] as const;
+
+type AuthErrorCode = (typeof errorCodes)[number];
+
+function isKnownErrorCode(code: string | undefined): code is AuthErrorCode {
+  return errorCodes.includes(code as AuthErrorCode);
+}
+
 export function EmailAuthForm() {
   const [mode, setMode] = useState<Mode>('sign-in');
   const t = useTranslations('Auth.emailAuth');
@@ -58,18 +69,9 @@ export function EmailAuthForm() {
             });
 
       if (result.error) {
-        const allowedCodes = new Set([
-          'INVALID_EMAIL_OR_PASSWORD',
-          'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL',
-        ]);
-
         const { code } = result.error;
-
-        if (code && allowedCodes.has(code)) {
-          setError('root', { message: t(`errors.${code}`) });
-        } else {
-          setError('root', { message: t('errors.GENERIC') });
-        }
+        const messageKey = isKnownErrorCode(code) ? code : 'GENERIC';
+        setError('root', { message: t(`errors.${messageKey}`) });
       }
     });
   });
