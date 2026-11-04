@@ -39,6 +39,9 @@ ENV NODE_ENV=production
 # Uncomment the following line in case you want to disable telemetry during the build.
 ENV NEXT_TELEMETRY_DISABLED=1
 
+ENV BETTER_AUTH_SECRET=build-time-secret-change-me-at-runtime
+ENV BETTER_AUTH_URL=http://localhost:3000
+
 # Build Next.js application
 RUN bun run build
 
