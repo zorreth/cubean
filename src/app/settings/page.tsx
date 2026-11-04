@@ -29,7 +29,7 @@ export default async function Page() {
   const isAuthorized = session && !session.user.isAnonymous;
 
   return (
-    <main className="flex flex-col flex-1 px-6 py-8">
+    <main className="container mx-auto max-w-2xl px-4 py-8 flex flex-col flex-1">
       <h1 className="font-bold text-2xl mb-2">{t('title')}</h1>
 
       <p className="text-muted-foreground text-sm mb-6">{t('description')}</p>
@@ -48,7 +48,7 @@ export default async function Page() {
         {isAuthorized && (
           <section>
             <h2 className="font-bold text-xl mb-2">{t('account.title')}</h2>
-            <div className="flex gap-2">
+            <div className="grid gap-2">
               <SignOutButton />
               <DeleteAccountButton />
             </div>

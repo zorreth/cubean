@@ -13,7 +13,7 @@ export function TimerSettings() {
   const t = useTranslations('Settings.timer');
 
   return (
-    <div className="grid gap-2 max-w-100">
+    <div className="grid gap-2">
       <div className="flex justify-between items-center">
         <Label htmlFor="inspection-timer">{t('inspection')}</Label>
         <Switch

@@ -4,52 +4,62 @@ import { useEffect, useRef } from 'react';
 import { TwistyPlayer } from 'cubing/twisty';
 
 import type { Puzzle } from '@/db/schema';
-import { useSelectedPuzzleStore } from '@/features/puzzles/store';
-import { useTimerStateStore } from '@/features/timer/store';
 
-import { useScrambleStore } from '../store';
 import { mapPuzzleID } from '../scramble-types';
 
-export function ScramblePreview({ puzzles }: { puzzles: Puzzle[] }) {
-  const { scramble, isLoading } = useScrambleStore();
-  const timerState = useTimerStateStore((s) => s.timerState);
+interface ScramblePreviewProps {
+  puzzle: Puzzle | null;
+  scramble: string | null;
+  size?: 'md' | 'sm';
+  className?: string;
+}
 
-  const selectedPuzzleId = useSelectedPuzzleStore((s) => s.selectedPuzzleId);
-  const selectedPuzzle = puzzles.find((p) => p.id === selectedPuzzleId);
-
+export function ScramblePreview({
+  puzzle,
+  scramble,
+  size = 'md',
+  className,
+}: ScramblePreviewProps) {
   const scramblePreview = useRef<HTMLDivElement | null>(null);
+  const player = useRef<TwistyPlayer | null>(null);
+
+  const puzzleId = puzzle?.scrambleType
+    ? mapPuzzleID[puzzle.scrambleType]
+    : null;
 
   useEffect(() => {
-    if (!scramble || !scramblePreview.current) return;
-
-    if (!selectedPuzzle?.scrambleType) {
-      scramblePreview.current.innerHTML = '';
-      return;
-    }
-
-    const player = new TwistyPlayer({
-      puzzle: mapPuzzleID[selectedPuzzle.scrambleType],
-      alg: scramble,
+    const twistyPlayer = new TwistyPlayer({
       background: 'none',
       controlPanel: 'none',
       visualization: '2D',
     });
 
-    player.style.maxWidth = '16rem';
-    player.style.maxHeight = '16rem';
+    switch (size) {
+      case 'md':
+        twistyPlayer.style.width = 'clamp(14rem, 40vw, 18rem)';
+        twistyPlayer.style.height = 'clamp(14rem, 40vw, 18rem)';
+        break;
+      case 'sm':
+        twistyPlayer.style.width = 'clamp(8rem, 40vw, 14rem)';
+        twistyPlayer.style.height = 'clamp(8rem, 40vw, 14rem)';
+        break;
+    }
 
-    scramblePreview.current.innerHTML = '';
-    scramblePreview.current.appendChild(player);
-  }, [scramble, selectedPuzzle, scramblePreview]);
+    player.current = twistyPlayer;
+    scramblePreview.current?.appendChild(twistyPlayer);
 
-  return (
-    <div
-      ref={scramblePreview}
-      className={
-        timerState === 'running' || timerState === 'inspection' || isLoading
-          ? 'hidden'
-          : undefined
-      }
-    ></div>
-  );
+    return () => {
+      twistyPlayer.remove();
+      player.current = null;
+    };
+  }, [size]);
+
+  useEffect(() => {
+    if (!player.current || !puzzleId || !scramble) return;
+
+    player.current.puzzle = puzzleId;
+    player.current.alg = scramble;
+  }, [puzzleId, scramble]);
+
+  return <div ref={scramblePreview} className={className} />;
 }

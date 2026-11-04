@@ -12,14 +12,16 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from '../ui/sidebar';
 
 export function NavButtons() {
-  const t = useTranslations('Sidebar');
   const pathname = usePathname();
+  const { setOpenMobile } = useSidebar();
+
+  const t = useTranslations('Sidebar');
 
   const { data: session } = authClient.useSession();
-
   const isAuthorized = session !== null && !session.user.isAnonymous;
 
   return (
@@ -30,6 +32,7 @@ export function NavButtons() {
             size="lg"
             render={<Link href="/" />}
             isActive={pathname === '/'}
+            onClick={() => setOpenMobile(false)}
           >
             <Timer />
             <span>{t('timer')}</span>
@@ -42,6 +45,7 @@ export function NavButtons() {
               size="lg"
               render={<Link href="/stats" />}
               isActive={pathname === '/stats'}
+              onClick={() => setOpenMobile(false)}
             >
               <ChartNoAxesColumn />
               <span>{t('stats')}</span>
@@ -54,6 +58,7 @@ export function NavButtons() {
             size="lg"
             render={<Link href="/settings" />}
             isActive={pathname === '/settings'}
+            onClick={() => setOpenMobile(false)}
           >
             <Settings />
             <span>{t('settings')}</span>

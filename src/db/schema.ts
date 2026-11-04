@@ -11,7 +11,7 @@ import {
 } from 'drizzle-orm/pg-core';
 
 import { scrambleTypes } from '@/features/scramble/scramble-types';
-import { penalties } from '@/features/solves/utils';
+import { penalties } from '@/features/solves/utils/penalties';
 import { puzzleTypes } from '@/features/puzzles/schema';
 
 const timestamps = {
@@ -101,19 +101,25 @@ export const puzzle = pgTable('puzzle', {
 
 export const penaltyEnum = pgEnum('penalty', penalties);
 
-export const solve = pgTable('solve', {
-  id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
-  time: integer('time').notNull(),
-  scramble: text('scramble'),
-  penalty: penaltyEnum('penalty'),
-  userId: text('user_id')
-    .notNull()
-    .references(() => user.id, { onDelete: 'cascade' }),
-  puzzleId: integer('puzzle_id')
-    .notNull()
-    .references(() => puzzle.id, { onDelete: 'cascade' }),
-  ...timestamps,
-});
+export const solve = pgTable(
+  'solve',
+  {
+    id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
+    time: integer('time').notNull(),
+    scramble: text('scramble'),
+    penalty: penaltyEnum('penalty'),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    puzzleId: integer('puzzle_id')
+      .notNull()
+      .references(() => puzzle.id, { onDelete: 'cascade' }),
+    ...timestamps,
+  },
+  (table) => [
+    index('solve_userId_createdAt_idx').on(table.userId, table.createdAt),
+  ],
+);
 
 export const favoritePuzzle = pgTable(
   'favorite_puzzle',

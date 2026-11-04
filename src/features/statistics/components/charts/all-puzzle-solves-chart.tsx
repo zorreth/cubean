@@ -18,11 +18,9 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import {
-  compareSolvesByCreation,
-  formatSolveTime,
-  getPenaltyAdjustedTime,
-} from '@/features/solves/utils';
+import { compareSolvesByCreation } from '@/features/solves/utils/comparison';
+import { getPenaltyAdjustedTime } from '@/features/solves/utils/penalties';
+import { formatSolveTime } from '@/features/solves/utils/format-time';
 import type { Puzzle, Solve } from '@/db/schema';
 
 interface SolvesChartProps {

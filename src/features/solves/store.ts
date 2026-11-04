@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import type { Solve } from '@/db/schema';
 
 import { getPuzzleSolves } from './actions';
-import type { Penalty } from './utils';
+import type { Penalty } from './utils/penalties';
 
 interface SolvesStore {
   solves: Solve[];

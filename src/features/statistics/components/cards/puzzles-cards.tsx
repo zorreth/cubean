@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import type { Puzzle, Solve } from '@/db/schema';
 import type { Locale } from '@/i18n/request';
-import { formatRelativeTime } from '@/features/solves/utils';
+import { formatRelativeTime } from '@/features/solves/utils/format-time';
 
 import { DashboardCard, DashboardCards } from './dashboard-cards';
 

@@ -13,12 +13,11 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
+import { ScramblePreview } from '@/features/scramble/components/scramble-preview';
 
-import {
-  compareSolvesByCreation,
-  formatSolveTime,
-  getPenaltyAdjustedTime,
-} from '../utils';
+import { formatSolveTime } from '../utils/format-time';
+import { compareSolvesByCreation } from '../utils/comparison';
+import { getPenaltyAdjustedTime } from '../utils/penalties';
 
 interface SolveDetailsProps {
   solves: Solve[];
@@ -117,7 +116,15 @@ export function SolveDetails({
           <div className="grid gap-2">
             <span>{t('scramble')}</span>
 
-            <div className="min-w-0 flex-1 rounded-md bg-muted p-3 font-mono text-sm wrap-break-word select-all">
+            <div className="p-2 flex justify-center bg-muted rounded-md border">
+              <ScramblePreview
+                puzzle={puzzle ?? null}
+                scramble={solve.scramble}
+                size="sm"
+              />
+            </div>
+
+            <div className="min-w-0 flex-1 rounded-md bg-muted border p-3 font-mono text-sm wrap-break-word select-all">
               {solve.scramble ?? t('noScramble')}
             </div>
 

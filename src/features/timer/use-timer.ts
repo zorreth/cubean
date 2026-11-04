@@ -9,7 +9,7 @@ import type { ScrambleType } from '@/features/scramble/scramble-types';
 import { useSelectedPuzzleStore } from '@/features/puzzles/store';
 import { authClient } from '@/features/auth/auth-client';
 import { useSettingsStore } from '@/features/settings/store';
-import type { Penalty } from '@/features/solves/utils';
+import type { Penalty } from '@/features/solves/utils/penalties';
 
 import { useTimerStateStore } from './store';
 

@@ -1,5 +1,4 @@
-import type { Solve } from '@/db/schema';
-import { Locale } from '@/i18n/request';
+type SupportedLocale = 'en' | 'ru';
 
 const units = {
   en: [
@@ -20,23 +19,6 @@ const units = {
   ],
 } as const;
 
-export const penalties = ['plus_two', 'dnf'] as const;
-export type Penalty = (typeof penalties)[number] | null;
-
-export function getPenaltyAdjustedTime(
-  solve: Pick<Solve, 'time' | 'penalty'>,
-): number | null {
-  if (solve.penalty === 'dnf') return null;
-  return solve.time + (solve.penalty === 'plus_two' ? 2000 : 0);
-}
-
-export function compareSolvesByCreation(
-  a: Pick<Solve, 'createdAt' | 'id'>,
-  b: Pick<Solve, 'createdAt' | 'id'>,
-): number {
-  return a.createdAt.getTime() - b.createdAt.getTime() || a.id - b.id;
-}
-
 export function formatSolveTime(time: number): string {
   const roundedMs = Math.ceil(time / 10) * 10;
 
@@ -55,7 +37,10 @@ export function formatSolveTime(time: number): string {
   return `${minutesSeconds}.${formattedCentiseconds}`;
 }
 
-export function formatRelativeTime(ms: number, locale: Locale): string {
+export function formatRelativeTime(
+  ms: number,
+  locale: SupportedLocale,
+): string {
   const unit = units[locale].find((unit) => ms >= unit.value);
 
   if (!unit) return locale === 'ru' ? '0 с' : '0s';

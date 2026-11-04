@@ -6,7 +6,8 @@
   "Sidebar": {
     "timer": "Timer",
     "stats": "Statistics",
-    "settings": "Settings"
+    "settings": "Settings",
+    "streak": "Streak: {streak, plural, one {# day} other {# days}}"
   },
   "Auth": {
     "signUpPrompt": {
@@ -113,7 +114,15 @@
     "activityHeatmap": {
       "title": "Daily solve activity (across all solves)",
       "description": "Each square shows how many solves were completed that day.",
-      "tooltipSolves": "{count, plural, one {# solve} other {# solves}}"
+      "tooltipSolves": "{count, plural, one {# solve} other {# solves}}",
+      "labels": {
+        "cellLabel": "{{date}}: {{value}} solves",
+        "heatmapLabel": "Activity heatmap for {{year}}",
+        "legendLabel": "Activity intensity legend",
+        "legendLevelLabel": "{{level}} solves",
+        "less": "Less",
+        "more": "More"
+      }
     }
   },
   "Solve": {
@@ -140,7 +149,7 @@
   },
   "Timer": {
     "newScramble": "New scramble",
-    "newBest": "Bew best!",
+    "newBest": "New best!",
     "state": {
       "idle": "hold SPACE / tap & hold to start",
       "inspection": "inspection...",
@@ -172,8 +181,8 @@
       "error": "Failed to copy!"
     },
     "disabledState": {
-      "title": "Public profile",
-      "description": "Share your cubing journey! A public profile allows other users to view your statistics, solves, and profile information.",
+      "title": "Share your cubing journey!",
+      "description": "A public profile allows other users to view your statistics, solves, and profile information.",
       "enableButton": "Turn on public profile",
       "privacy": "Privacy Policy"
     }

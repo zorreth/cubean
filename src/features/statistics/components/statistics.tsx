@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { compareSolvesByCreation } from '@/features/solves/utils';
+import { compareSolvesByCreation } from '@/features/solves/utils/comparison';
 
 import { ActivityHeatmap } from './activity-heatmap';
 import { PuzzleSelect } from './puzzle-select';
@@ -100,7 +100,7 @@ export function Statistics({
           <>
             <PuzzlesCards puzzles={puzzles} solves={visibleSolves} />
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-y-4 xl:gap-x-4 xl:grid-cols-3">
               <SolvesPerPuzzleChart solves={visibleSolves} puzzles={puzzles} />
               <ActivityHeatmap solves={solves} />
             </div>
@@ -114,13 +114,14 @@ export function Statistics({
         ) : (
           <>
             <StatsCards solves={visibleSolves} />
+
             <SolvesChart
               solves={selectedSolves}
               puzzles={puzzles}
               sliceEnd={rangeSize}
             />
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-y-4 xl:gap-x-4 xl:grid-cols-3">
               <TimeDistributionChart solves={visibleSolves} />
               <ActivityHeatmap solves={selectedSolves} />
             </div>

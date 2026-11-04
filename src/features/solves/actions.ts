@@ -8,7 +8,7 @@ import { type Solve, solve } from '@/db/schema';
 import { auth } from '@/features/auth/auth';
 
 import { type CreateSolveInputs, createSolveSchema } from './schema';
-import type { Penalty } from './utils';
+import type { Penalty } from './utils/penalties';
 
 export async function createSolve(data: CreateSolveInputs): Promise<Solve> {
   const session = await auth.api.getSession({ headers: await headers() });

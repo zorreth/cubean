@@ -1,0 +1,1 @@
+CREATE INDEX "solve_userId_createdAt_idx" ON "solve" ("user_id","created_at");

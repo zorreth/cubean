@@ -9,7 +9,7 @@ export function AppearanceSettings() {
   const t = useTranslations('Settings.appearance');
 
   return (
-    <div className="grid gap-2 max-w-100">
+    <div className="grid gap-2">
       <div className="flex justify-between items-center">
         <Label>{t('theme.title')}</Label>
         <ThemeSelector />

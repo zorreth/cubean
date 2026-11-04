@@ -1,8 +1,13 @@
-import Link from 'next/link';
+import { eq, sql } from 'drizzle-orm';
+import { headers } from 'next/headers';
+import { getTimeZone } from 'next-intl/server';
 
-import { getEnabledProviders } from '@/features/auth/auth';
+import { auth, getEnabledProviders } from '@/features/auth/auth';
 import { User } from '@/features/auth/components/user';
 import { SignUpCTA } from '@/features/auth/components/signup-cta';
+import { getStreak, type UserStreak } from '@/features/solves/utils/get-streak';
+import { db } from '@/db';
+import { solve } from '@/db/schema';
 
 import {
   Sidebar,
@@ -15,16 +20,40 @@ import { Logo } from './logo';
 
 export async function AppSidebar() {
   const enabledProviders = getEnabledProviders();
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  let streak: UserStreak | null = null;
+
+  if (session && !session.user.isAnonymous) {
+    const timeZone = await getTimeZone();
+
+    const activityDays = await db
+      .selectDistinct({
+        day: sql<string>`
+          to_char(
+            (
+              ${solve.createdAt} AT TIME ZONE 'UTC'
+              AT TIME ZONE ${timeZone}
+            )::date,
+            'YYYY-MM-DD'
+          )
+        `,
+      })
+      .from(solve)
+      .where(eq(solve.userId, session.user.id));
+
+    streak = getStreak(
+      activityDays.map(({ day }) => day),
+      timeZone,
+    );
+  }
 
   return (
     <Sidebar>
       <SidebarHeader className="p-0">
-        <Link
-          href="/"
-          className="flex justify-center py-4 hover:bg-accent focus:bg-accent focus:outline-none"
-        >
-          <Logo />
-        </Link>
+        <Logo />
       </SidebarHeader>
 
       <SidebarContent>
@@ -33,7 +62,7 @@ export async function AppSidebar() {
 
       <SidebarFooter>
         <SignUpCTA />
-        <User enabledProviders={enabledProviders} />
+        <User enabledProviders={enabledProviders} streak={streak} />
       </SidebarFooter>
     </Sidebar>
   );

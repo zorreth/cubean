@@ -20,7 +20,7 @@ import { PuzzleSelect } from '@/features/puzzles/components/puzzle-select';
 import { PuzzleActions } from '@/features/puzzles/components/puzzle-actions';
 
 import { useSolvesStore } from '../store';
-import { formatSolveTime } from '../utils';
+import { formatSolveTime } from '../utils/format-time';
 import { SolvesList } from './solves-list';
 
 interface SolvesSidebarContentProps {
