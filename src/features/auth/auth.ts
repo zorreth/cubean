@@ -1,5 +1,6 @@
-import { betterAuth, SocialProviders } from 'better-auth';
-import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { betterAuth } from 'better-auth/minimal';
+import type { SocialProviders } from 'better-auth';
+import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
 import { anonymous } from 'better-auth/plugins';
 import { and, eq, gt, isNotNull } from 'drizzle-orm';
 import { createAuthMiddleware } from 'better-auth/api';

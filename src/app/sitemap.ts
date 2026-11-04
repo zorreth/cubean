@@ -1,10 +1,12 @@
 import type { MetadataRoute } from 'next';
+import { and, eq } from 'drizzle-orm';
 
 import { db } from '@/db';
 import { user } from '@/db/schema';
-import { and, eq } from 'drizzle-orm';
 
 const BASE_URL = 'https://cubean.net';
+
+export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const profiles = await db
