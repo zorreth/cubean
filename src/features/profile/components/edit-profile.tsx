@@ -73,12 +73,17 @@ export function EditProfile({
     defaultValues: profile,
   });
 
+  const t = useTranslations('Profile.edit');
+
   const onSubmit = handleSubmit(async (data) => {
     try {
       const result = await updateProfile(data);
 
       if (!result.ok) {
-        setError(result.field, { type: 'server', message: result.message });
+        setError(result.field, {
+          type: 'server',
+          message: t(`errors.${result.code}`),
+        });
         return;
       }
 
@@ -88,10 +93,12 @@ export function EditProfile({
       refetch();
     } catch (error) {
       console.error(error);
+      setError('root', {
+        type: 'server',
+        message: t('errors.GENERIC'),
+      });
     }
   });
-
-  const t = useTranslations('Profile.edit');
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -195,6 +202,10 @@ export function EditProfile({
                 {t('disablePublicProfile')}
               </Button>
             </FieldGroup>
+
+            {errors.root && (
+              <FieldError className="text-center" errors={[errors.root]} />
+            )}
           </FieldSet>
 
           <SheetFooter>

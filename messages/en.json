@@ -186,7 +186,11 @@
       "noPuzzles": "No puzzles found.",
       "disablePublicProfile": "Disable public profile",
       "save": "Save changes",
-      "close": "Close"
+      "close": "Close",
+      "errors": {
+        "USERNAME_TAKEN": "This username is already taken.",
+        "GENERIC": "Something went wrong. Please try again."
+      }
     },
     "share": {
       "share": "Share",
