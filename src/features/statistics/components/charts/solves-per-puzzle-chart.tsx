@@ -34,10 +34,11 @@ export function SolvesPerPuzzleChart({
   puzzles,
 }: SolvesPerPuzzleChartProps) {
   const t = useTranslations('Stats.solvesPerPuzzleChart');
+  const puzzleT = useTranslations('Puzzle.names');
 
   const data = puzzles
     .map((puzzle) => ({
-      name: puzzle.name,
+      name: puzzle.puzzleType ? puzzleT(puzzle.puzzleType) : puzzle.name,
       count: solves.filter((solve) => solve.puzzleId === puzzle.id).length,
       fill: puzzle.color,
     }))
