@@ -8,8 +8,6 @@ export const puzzleSchema = z.object({
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'This is not a color'),
 });
 
-export type PuzzleInputs = z.infer<typeof puzzleSchema>;
-
 export const puzzleTypes = [
   '3x3x3',
   '2x2x2',

@@ -24,8 +24,21 @@
       "github": "Sign In with GitHub",
       "vk": "Sign in with VK",
       "footer": "By creating an account, you confirm that you have read and acknowledged our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
+    },
+    "emailAuth": {
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "signIn": "Sign in",
+      "signUp": "Sign up",
+      "signingIn": "Signing in...",
+      "signingUp": "Creating account...",
+      "error": "Something went wrong. Please check your credentials and try again.",
+      "noAccount": "Don't have an account? <signUp>Sign up</signUp>",
+      "haveAccount": "Already have an account? <signIn>Sign in</signIn>"
     }
   },
+
   "Settings": {
     "title": "Settings",
     "description": "Customize your Cubean experience.",

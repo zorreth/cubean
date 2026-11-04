@@ -7,6 +7,8 @@ import { createAuthMiddleware } from 'better-auth/api';
 import { db } from '@/db';
 import * as schema from '@/db/schema';
 
+import { sendEmail } from './lib/email';
+
 const {
   DISCORD_CLIENT_ID,
   DISCORD_CLIENT_SECRET,
@@ -102,6 +104,45 @@ export const auth = betterAuth({
           ),
         );
     }),
+  },
+  emailVerification: {
+    sendOnSignUp: true,
+    sendVerificationEmail: async ({ user, url }) => {
+      try {
+        await sendEmail({
+          to: user.email,
+          subject: 'Cubean account verification',
+          html: `
+            <h1>Hey ${user.name}!</h1>
+            <p>Click the link below to verify your email:</p>
+            <a href="${url}">Verify</a>
+          `,
+        });
+      } catch (error) {
+        console.error('Failed to send password reset email:', error);
+      }
+    },
+  },
+  emailAndPassword: {
+    enabled: true,
+    minPasswordLength: 8,
+    maxPasswordLength: 128,
+    revokeSessionsOnPasswordReset: true,
+    sendResetPassword: async ({ user, url }) => {
+      try {
+        await sendEmail({
+          to: user.email,
+          subject: 'Reset your Cubean password',
+          html: `
+            <h1>Reset your password</h1>
+            <p>Click the link below to reset your password:</p>
+            <a href="${url}">Reset password</a>
+          `,
+        });
+      } catch (error) {
+        console.error('Failed to send password reset email:', error);
+      }
+    },
   },
   socialProviders,
 });
