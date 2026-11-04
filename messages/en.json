@@ -268,5 +268,9 @@
         "sq1": "Square-1"
       }
     }
+  },
+  "NotFound": {
+    "description": "We couldn't find that page.",
+    "back": "Back to timer"
   }
 }
