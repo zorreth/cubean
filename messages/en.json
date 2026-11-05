@@ -195,6 +195,19 @@
       "errors": {
         "USERNAME_TAKEN": "This username is already taken.",
         "GENERIC": "Something went wrong. Please try again."
+      },
+      "validation": {
+        "name": {
+          "required": "Please enter your name",
+          "max": "Name must not exceed {max} characters"
+        },
+        "username": {
+          "min": "Username must contain at least {min} characters",
+          "max": "Username must not exceed {max} characters"
+        },
+        "bio": {
+          "max": "Bio must not exceed {max} characters"
+        }
       }
     },
     "share": {
@@ -266,6 +279,15 @@
         "pyram": "Pyraminx",
         "skewb": "Skewb",
         "sq1": "Square-1"
+      },
+      "validation": {
+        "name": {
+          "required": "Please enter puzzle name",
+          "max": "Puzzle name must not exceed {max} characters"
+        },
+        "color": {
+          "invalid": "This is not a color"
+        }
       }
     }
   },

@@ -1,12 +1,19 @@
 import { z } from 'zod';
+import type { useTranslations } from 'next-intl';
 
 import { scrambleTypes } from '@/features/scramble/scramble-types';
 
-export const puzzleSchema = z.object({
-  name: z.string().min(1, 'Name is required').max(100, 'Name is too long'),
-  scrambleType: z.enum(['none', ...scrambleTypes]).nullable(),
-  color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'This is not a color'),
-});
+type Translator = ReturnType<typeof useTranslations<'Puzzle.form.validation'>>;
+
+export const createPuzzleSchema = (t: Translator) =>
+  z.object({
+    scrambleType: z.enum(['none', ...scrambleTypes]).nullable(),
+    name: z
+      .string()
+      .min(1, t('name.required'))
+      .max(100, t('name.max', { max: 100 })),
+    color: z.string().regex(/^#[0-9a-fA-F]{6}$/, t('color.invalid')),
+  });
 
 export const puzzleTypes = [
   '3x3x3',

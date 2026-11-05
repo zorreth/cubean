@@ -2,12 +2,13 @@
 
 import { headers } from 'next/headers';
 import { and, eq } from 'drizzle-orm';
+import { getTranslations } from 'next-intl/server';
 
 import { db } from '@/db';
 import { favoritePuzzle, puzzle, type Puzzle } from '@/db/schema';
 
 import { auth } from '../auth/auth';
-import { puzzleSchema } from './schema';
+import { createPuzzleSchema } from './schema';
 
 export async function createPuzzle(data: unknown): Promise<Puzzle> {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -16,7 +17,10 @@ export async function createPuzzle(data: unknown): Promise<Puzzle> {
     throw new Error('Unauthorized');
   }
 
-  const inputs = puzzleSchema.parse(data);
+  const t = await getTranslations('Puzzle.form.validation');
+  const schema = createPuzzleSchema(t);
+
+  const inputs = schema.parse(data);
 
   const [newPuzzle] = await db
     .insert(puzzle)
@@ -41,7 +45,10 @@ export async function updatePuzzle(puzzleId: number, data: unknown) {
     throw new Error('Unauthorized');
   }
 
-  const inputs = puzzleSchema.parse(data);
+  const t = await getTranslations('Puzzle.form.validation');
+  const schema = createPuzzleSchema(t);
+
+  const inputs = schema.parse(data);
 
   const [updatedPuzzle] = await db
     .update(puzzle)

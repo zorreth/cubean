@@ -1,13 +1,14 @@
 'use server';
 
 import { and, eq, inArray, isNull, or } from 'drizzle-orm';
+import { getTranslations } from 'next-intl/server';
 import { headers } from 'next/headers';
 
 import { db } from '@/db';
 import { profilePuzzle, puzzle, user } from '@/db/schema';
 import { auth } from '@/features/auth/auth';
 
-import { profileSchema } from './schema';
+import { createProfileSchema } from './schema';
 
 type UpdateProfileResult =
   | { ok: true; user: { id: string; username: string | null } }
@@ -35,7 +36,10 @@ export async function updateProfile(
     throw new Error('Unauthorized');
   }
 
-  const inputs = profileSchema.parse(data);
+  const t = await getTranslations('Profile.edit.validation');
+  const schema = createProfileSchema(t);
+
+  const inputs = schema.parse(data);
   const puzzleIds = inputs.puzzles.map(Number);
 
   if (puzzleIds.some((id) => !Number.isSafeInteger(id) || id <= 0)) {

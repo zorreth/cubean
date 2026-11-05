@@ -43,7 +43,7 @@ import { authClient } from '@/features/auth/auth-client';
 import type { Puzzle } from '@/db/schema';
 
 import { updateProfile, updateProfilePrivacy } from '../actions';
-import { type ProfileInputs, profileSchema } from '../schema';
+import { type ProfileInputs, createProfileSchema } from '../schema';
 
 export function EditProfile({
   profile,
@@ -53,14 +53,16 @@ export function EditProfile({
   puzzles: Puzzle[];
 }) {
   const [open, setOpen] = useState(false);
+
   const { refetch } = authClient.useSession();
 
   const router = useRouter();
-  const puzzleNames = new Map(
-    puzzles.map((puzzle) => [String(puzzle.id), puzzle.name]),
-  );
-
   const anchor = useComboboxAnchor();
+
+  const t = useTranslations('Profile.edit');
+  const validationT = useTranslations('Profile.edit.validation');
+
+  const schema = createProfileSchema(validationT);
 
   const {
     handleSubmit,
@@ -69,11 +71,9 @@ export function EditProfile({
     control,
     formState: { errors },
   } = useForm<ProfileInputs>({
-    resolver: zodResolver(profileSchema),
+    resolver: zodResolver(schema),
     defaultValues: profile,
   });
-
-  const t = useTranslations('Profile.edit');
 
   const onSubmit = handleSubmit(async (data) => {
     try {
@@ -100,6 +100,10 @@ export function EditProfile({
     }
   });
 
+  const puzzleNames = new Map(
+    puzzles.map((puzzle) => [String(puzzle.id), puzzle.name]),
+  );
+
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
@@ -118,7 +122,13 @@ export function EditProfile({
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="name">{t('nameLabel')}</FieldLabel>
-                <Input id="name" autoComplete="off" {...register('name')} />
+                <Input
+                  id="name"
+                  placeholder={t('nameLabel')}
+                  aria-invalid={Boolean(errors.name)}
+                  autoComplete="off"
+                  {...register('name')}
+                />
                 {errors.name && <FieldError errors={[errors.name]} />}
               </Field>
 
@@ -126,6 +136,8 @@ export function EditProfile({
                 <FieldLabel htmlFor="username">{t('usernameLabel')}</FieldLabel>
                 <Input
                   id="username"
+                  placeholder={t('usernameLabel')}
+                  aria-invalid={Boolean(errors.username)}
                   autoComplete="off"
                   {...register('username')}
                 />
@@ -135,7 +147,13 @@ export function EditProfile({
 
               <Field>
                 <FieldLabel htmlFor="bio">{t('bioLabel')}</FieldLabel>
-                <Input id="bio" autoComplete="off" {...register('bio')} />
+                <Input
+                  id="bio"
+                  placeholder={t('bioLabel')}
+                  aria-invalid={Boolean(errors.bio)}
+                  autoComplete="off"
+                  {...register('bio')}
+                />
                 {errors.bio && <FieldError errors={[errors.bio]} />}
               </Field>
 

@@ -27,8 +27,8 @@ import { scrambleTypes } from '@/features/scramble/scramble-types';
 import type { Puzzle } from '@/db/schema';
 
 import { createPuzzle, updatePuzzle } from '../actions';
-import { puzzleSchema } from '../schema';
 import { useSelectedPuzzleStore } from '../store';
+import { createPuzzleSchema } from '../schema';
 
 interface PuzzleFormProps {
   puzzle?: Puzzle;
@@ -36,22 +36,26 @@ interface PuzzleFormProps {
 }
 
 export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
+  const t = useTranslations('Puzzle.form');
+  const validationT = useTranslations('Puzzle.form.validation');
+
+  const schema = createPuzzleSchema(validationT);
+
   const {
     register,
     control,
     handleSubmit,
     setValue,
+    clearErrors,
     formState: { errors },
   } = useForm({
-    resolver: zodResolver(puzzleSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       name: puzzle?.name ?? '',
       scrambleType: puzzle?.scrambleType ?? 'none',
       color: puzzle?.color ?? '#ffffff',
     },
   });
-
-  const t = useTranslations('Puzzle.form');
 
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -97,12 +101,14 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
               <Field>
                 <FieldLabel>{t('scrambleType')}</FieldLabel>
                 <Select
+                  aria-invalid={Boolean(fieldState.error)}
                   items={scrambleGenerators}
                   value={field.value}
                   onValueChange={(value) => {
                     field.onChange(value);
                     if (value && value !== 'none') {
                       setValue('name', t(`scrambleTypes.${value}`));
+                      clearErrors('name');
                     }
                   }}
                 >
@@ -129,6 +135,7 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
             <Input
               id="name"
               placeholder={t('namePlaceholder')}
+              aria-invalid={Boolean(errors.name)}
               autoComplete="off"
               {...register('name')}
             />
@@ -143,6 +150,7 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
               render={({ field, fieldState }) => (
                 <>
                   <Input
+                    aria-invalid={Boolean(errors.color)}
                     id="color"
                     type="color"
                     name={field.name}
