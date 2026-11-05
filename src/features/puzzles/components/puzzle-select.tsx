@@ -41,19 +41,20 @@ export function PuzzleSelect({
     () => false,
   );
 
+  const { data: session } = authClient.useSession();
+
   useEffect(() => {
     const puzzleIds = new Set(puzzles.map((puzzle) => puzzle.id));
 
     if (
       hasHydrated &&
       puzzles.length > 0 &&
-      (selectedPuzzleId === null || !puzzleIds.has(selectedPuzzleId))
+      (selectedPuzzleId === null ||
+        (!session && !puzzleIds.has(selectedPuzzleId)))
     ) {
       selectPuzzle(puzzles[0].id);
     }
-  }, [hasHydrated, selectedPuzzleId, puzzles, selectPuzzle]);
-
-  const { data: session } = authClient.useSession();
+  }, [hasHydrated, selectedPuzzleId, session, puzzles, selectPuzzle]);
 
   const t = useTranslations('Puzzle');
 
