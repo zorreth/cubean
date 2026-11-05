@@ -1,5 +1,5 @@
 import { headers } from 'next/headers';
-import { eq, or, isNull } from 'drizzle-orm';
+import { eq, or, isNull, desc } from 'drizzle-orm';
 
 import { db } from '@/db';
 import { favoritePuzzle, puzzle } from '@/db/schema';
@@ -18,7 +18,8 @@ export default async function Page() {
         session
           ? or(isNull(puzzle.userId), eq(puzzle.userId, session.user.id))
           : isNull(puzzle.userId),
-      ),
+      )
+      .orderBy(desc(puzzle.id)),
 
     session
       ? db
