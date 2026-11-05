@@ -6,7 +6,7 @@
     "dev": "bun --bun next dev",
     "build": "bun --bun next build",
     "start": "bun --bun next start",
-    "migrate": "bun ./src/db/migrate.ts",
+    "migrate": "bun run ./scripts/migrate.ts",
     "lint": "eslint",
     "eloqnt:lint": "eloqnt lint",
     "typecheck": "tsc --noEmit",

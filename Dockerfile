@@ -45,19 +45,6 @@ ENV BETTER_AUTH_URL=http://localhost:3000
 # Build Next.js application
 RUN bun run build
 
-# Run migrations
-
-FROM oven/bun:1 AS migrator
-
-WORKDIR /app
-
-COPY --from=dependencies /app/node_modules ./node_modules
-COPY . .
-
-ENV NODE_ENV=production
-
-CMD ["bun", "run", "migrate"]
-
 # ============================================
 # Stage 3: Run Next.js application
 # ============================================
@@ -89,6 +76,14 @@ RUN chown bun:bun .next
 COPY --from=builder --chown=bun:bun /app/.next/standalone ./
 COPY --from=builder --chown=bun:bun /app/.next/static ./.next/static
 
+# Database migrations
+COPY --from=builder --chown=bun:bun /app/node_modules/drizzle-orm ./node_modules/drizzle-orm
+COPY --from=builder --chown=bun:bun /app/scripts ./scripts
+COPY --from=builder --chown=bun:bun /app/drizzle ./drizzle
+
+# Entrypoint
+COPY --from=builder --chown=bun:bun /app/start.sh ./
+
 # If you want to persist the fetch cache generated during the build so that
 # cached responses are available immediately on startup, uncomment this line:
 # COPY --from=builder --chown=bun:bun /app/.next/cache ./.next/cache
@@ -99,5 +94,4 @@ USER bun
 # Expose port 3000 to allow HTTP traffic
 EXPOSE 3000
 
-# Start Next.js standalone server with Bun
-CMD ["bun", "server.js"]
+CMD ["sh", "./start.sh"]
