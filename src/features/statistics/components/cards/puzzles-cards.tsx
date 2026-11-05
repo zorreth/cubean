@@ -16,6 +16,7 @@ export function PuzzlesCards({
   solves: Solve[];
 }) {
   const t = useTranslations('Stats.statsCards');
+  const puzzleT = useTranslations('Puzzle.names');
   const locale = useLocale();
 
   const solveCounts = solves.reduce<Record<string, number>>((counts, solve) => {
@@ -40,7 +41,11 @@ export function PuzzlesCards({
   const cards: DashboardCard[] = [
     {
       label: t('favoritePuzzle'),
-      value: favoritePuzzle?.name ?? '—',
+      value: favoritePuzzle
+        ? favoritePuzzle.puzzleType
+          ? puzzleT(favoritePuzzle.puzzleType)
+          : favoritePuzzle.name
+        : '—',
       subvalue: t('favoritePuzzleSolves', {
         count: solveCounts[favoritePuzzleId] ?? '—',
       }),
