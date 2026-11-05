@@ -14,10 +14,8 @@ import {
   DialogClose,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 
 import { authClient } from '../auth-client';
-import { EmailAuthForm } from './email-auth-form';
 
 export function SignInButton({
   enabledProviders,
@@ -43,15 +41,11 @@ export function SignInButton({
           </DialogDescription>
         </DialogHeader>
 
-        <EmailAuthForm />
-
-        <Separator />
-
         <div className="flex flex-col gap-2 mb-2">
           {enabledProviders.discord && (
             <Button
               size="lg"
-              className="gap-3 text-white bg-[#5865F2] hover:bg-[#5865F2]"
+              className="gap-3 h-12 text-base text-white bg-[#5865F2] hover:bg-[#5865F2]"
               onClick={() => authClient.signIn.social({ provider: 'discord' })}
             >
               <DiscordIcon />
@@ -62,7 +56,7 @@ export function SignInButton({
           {enabledProviders.google && (
             <Button
               size="lg"
-              className="gap-3 text-gray-800 bg-white hover:bg-white"
+              className="gap-3 h-12 text-base text-gray-800 bg-white hover:bg-white"
               onClick={() => authClient.signIn.social({ provider: 'google' })}
             >
               <GoogleIcon />
@@ -73,7 +67,7 @@ export function SignInButton({
           {enabledProviders.github && (
             <Button
               size="lg"
-              className="gap-3 text-white bg-black hover:bg-black"
+              className="gap-3 h-12 text-base text-white bg-black hover:bg-black"
               onClick={() => authClient.signIn.social({ provider: 'github' })}
             >
               <GitHubIcon />
@@ -84,7 +78,7 @@ export function SignInButton({
           {enabledProviders.vk && (
             <Button
               size="lg"
-              className="gap-3 text-white bg-[#0077FF] hover:bg-[#0077FF]"
+              className="gap-3 h-12 text-base text-white bg-[#0077FF] hover:bg-[#0077FF]"
               onClick={() => authClient.signIn.social({ provider: 'vk' })}
             >
               <VkIcon />

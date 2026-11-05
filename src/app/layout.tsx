@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { JetBrains_Mono, Open_Sans } from 'next/font/google';
+import { GoogleAnalytics } from '@next/third-parties/google';
 import HolyLoader from 'holy-loader';
 
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { SidebarTrigger } from '@/components/layout/sidebar-trigger';
 import { ThemeProvider } from '@/providers/theme-provider';
 import { cn } from '@/lib/cn';
 
 import './globals.css';
-import { TooltipProvider } from '@/components/ui/tooltip';
 
 const openSans = Open_Sans({
   subsets: ['latin', 'cyrillic'],
@@ -44,6 +45,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        <GoogleAnalytics gaId="G-HSCNVLTCT3" />
+
         <NextIntlClientProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
             <TooltipProvider>
