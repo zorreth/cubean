@@ -42,7 +42,13 @@ export function PuzzleSelect({
   );
 
   useEffect(() => {
-    if (hasHydrated && selectedPuzzleId === null && puzzles.length > 0) {
+    const puzzleIds = new Set(puzzles.map((puzzle) => puzzle.id));
+
+    if (
+      hasHydrated &&
+      puzzles.length > 0 &&
+      (selectedPuzzleId === null || !puzzleIds.has(selectedPuzzleId))
+    ) {
       selectPuzzle(puzzles[0].id);
     }
   }, [hasHydrated, selectedPuzzleId, puzzles, selectPuzzle]);
