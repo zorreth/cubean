@@ -1,6 +1,5 @@
 'use client';
 
-import { useTransition } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
@@ -47,7 +46,7 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
     handleSubmit,
     setValue,
     clearErrors,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -58,28 +57,25 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
   });
 
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
   const selectPuzzle = useSelectedPuzzleStore((s) => s.selectPuzzle);
 
   const onSubmit = handleSubmit(async (data) => {
-    startTransition(async () => {
-      const puzzleData = {
-        name: data.name,
-        scrambleType: data.scrambleType !== 'none' ? data.scrambleType : null,
-        color: data.color,
-      };
+    const puzzleData = {
+      name: data.name,
+      scrambleType: data.scrambleType !== 'none' ? data.scrambleType : null,
+      color: data.color,
+    };
 
-      if (puzzle) {
-        await updatePuzzle(puzzle.id, puzzleData);
-      } else {
-        const newPuzzle = await createPuzzle(puzzleData);
+    if (puzzle) {
+      await updatePuzzle(puzzle.id, puzzleData);
+    } else {
+      const newPuzzle = await createPuzzle(puzzleData);
 
-        selectPuzzle(newPuzzle.id);
-      }
+      selectPuzzle(newPuzzle.id);
+    }
 
-      router.refresh();
-      onSuccess?.();
-    });
+    router.refresh();
+    onSuccess?.();
   });
 
   const scrambleGenerators = [
@@ -166,8 +162,8 @@ export function PuzzleForm({ puzzle, onSuccess }: PuzzleFormProps) {
           </Field>
 
           <Field>
-            <Button type="submit" disabled={isPending}>
-              {isPending
+            <Button type="submit" disabled={isSubmitting}>
+              {isSubmitting
                 ? puzzle
                   ? t('updating')
                   : t('creating')

@@ -1,5 +1,6 @@
 'use client';
 
+import { useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Trash } from 'lucide-react';
@@ -22,7 +23,21 @@ import { authClient } from '../auth-client';
 export function DeleteAccountButton() {
   const router = useRouter();
 
+  const [isPending, startTransition] = useTransition();
+
   const t = useTranslations('Settings.account.deleteAccount');
+
+  const onClick = () => {
+    startTransition(async () => {
+      try {
+        await requestAccountDeletion();
+        await authClient.signOut();
+        router.push('/');
+      } catch (error) {
+        console.error('Failed to request account deletion', error);
+      }
+    });
+  };
 
   return (
     <Dialog>
@@ -40,20 +55,9 @@ export function DeleteAccountButton() {
           <DialogClose render={<Button variant="outline" />}>
             {t('dialog.cancel')}
           </DialogClose>
-          <DialogClose
-            render={
-              <Button
-                variant="destructive"
-                onClick={async () => {
-                  await requestAccountDeletion();
-                  await authClient.signOut();
-                  router.push('/');
-                }}
-              />
-            }
-          >
+          <Button variant="destructive" onClick={onClick} disabled={isPending}>
             {t('dialog.submit')}
-          </DialogClose>
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
