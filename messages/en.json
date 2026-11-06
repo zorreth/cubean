@@ -299,8 +299,8 @@
   },
   "Changelog": {
     "button": "What's new in Cubean v{version}",
-    "title": "Changelog for Cubean v{version}",
-    "description": "– Added dialog for long scrambles\n– Added streak into profile\n– Added changelog popup\n– Bugfixes"
+    "title": "What's new in Cubean v{version}?",
+    "description": "– Added an expanded view for long scrambles\n– Added streaks to user profiles\n– Added a changelog popup\n– Bug fixes"
   },
   "Streak": {
     "tooltip": "Streak: {streak, plural, one {# day} other {# days}}"
