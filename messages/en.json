@@ -61,7 +61,8 @@
         "dark": "Dark",
         "light": "Light"
       },
-      "language": "Language"
+      "language": "Language",
+      "changelog": "Show new Cubean's version changelog"
     },
     "account": {
       "title": "Account",
@@ -294,5 +295,10 @@
   "NotFound": {
     "description": "We couldn't find that page.",
     "back": "Back to timer"
+  },
+  "Changelog": {
+    "button": "What's new in Cubean v{version}",
+    "title": "Changelog for Cubean v{version}",
+    "description": "– Added changelog popup\n– Bugfixes"
   }
 }

@@ -6,6 +6,7 @@ import { auth, getEnabledProviders } from '@/features/auth/auth';
 import { User } from '@/features/auth/components/user';
 import { SignUpCTA } from '@/features/auth/components/signup-cta';
 import { getStreak, type UserStreak } from '@/features/solves/utils/get-streak';
+import { Changelog } from '@/features/changelog';
 import { db } from '@/db';
 import { solve } from '@/db/schema';
 
@@ -62,6 +63,7 @@ export async function AppSidebar() {
 
       <SidebarFooter>
         <SignUpCTA />
+        <Changelog />
         <User enabledProviders={enabledProviders} streak={streak} />
       </SidebarFooter>
     </Sidebar>
