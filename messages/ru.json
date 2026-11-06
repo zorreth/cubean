@@ -6,8 +6,7 @@
   "Sidebar": {
     "timer": "Таймер",
     "stats": "Статистика",
-    "settings": "Настройки",
-    "streak": "Серия: {streak, plural, one {# день} few {# дня} many {# дней} other {# дня}}"
+    "settings": "Настройки"
   },
   "Auth": {
     "signUpPrompt": {
@@ -300,6 +299,9 @@
   "Changelog": {
     "button": "Что нового в Cubean v{version}",
     "title": "Список изменений Cubean v{version}",
-    "description": "– Добавлено окно со списком изменений\n– Исправлены баги"
+    "description": "– Добавлен просмотр длинных скрамблов\n– Информация о текущей серии добавлена в профиль\n– Добавлено окно со списком изменений\n– Исправлены баги"
+  },
+  "Streak": {
+    "tooltip": "Серия: {streak, plural, one {# день} few {# дня} many {# дней} other {# дня}}"
   }
 }

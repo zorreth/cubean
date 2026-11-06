@@ -1,4 +1,4 @@
-import { getDateKey } from './get-date-key';
+import { getDateKey } from '@/features/solves/utils/get-date-key';
 
 export type UserStreak = {
   currentStreak: number;

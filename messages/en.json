@@ -6,8 +6,7 @@
   "Sidebar": {
     "timer": "Timer",
     "stats": "Statistics",
-    "settings": "Settings",
-    "streak": "Streak: {streak, plural, one {# day} other {# days}}"
+    "settings": "Settings"
   },
   "Auth": {
     "signUpPrompt": {
@@ -301,6 +300,9 @@
   "Changelog": {
     "button": "What's new in Cubean v{version}",
     "title": "Changelog for Cubean v{version}",
-    "description": "– Added changelog popup\n– Bugfixes"
+    "description": "– Added dialog for long scrambles\n– Added streak into profile\n– Added changelog popup\n– Bugfixes"
+  },
+  "Streak": {
+    "tooltip": "Streak: {streak, plural, one {# day} other {# days}}"
   }
 }
