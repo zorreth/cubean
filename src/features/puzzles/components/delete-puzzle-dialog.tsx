@@ -1,5 +1,6 @@
 'use client';
 
+import { useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 
@@ -34,15 +35,24 @@ export function DeletePuzzleDialog({
   const t = useTranslations('Puzzle.delete');
   const puzzleT = useTranslations('Puzzle.names');
 
-  const name = puzzle.puzzleType ? puzzleT(puzzle.puzzleType) : puzzle.name;
+  const [isPending, startTransition] = useTransition();
 
   const selectPuzzle = useSelectedPuzzleStore((s) => s.selectPuzzle);
 
-  const onDelete = async () => {
-    await deletePuzzle(puzzle.id);
+  const name = puzzle.puzzleType ? puzzleT(puzzle.puzzleType) : puzzle.name;
 
-    router.refresh();
-    selectPuzzle(null);
+  const onDelete = () => {
+    startTransition(async () => {
+      try {
+        await deletePuzzle(puzzle.id);
+
+        selectPuzzle(null);
+        router.refresh();
+        onOpenChange(false);
+      } catch (error) {
+        console.error('Failed to delete puzzle', error);
+      }
+    });
   };
 
   return (
@@ -65,11 +75,9 @@ export function DeletePuzzleDialog({
           <DialogClose render={<Button variant="outline" />}>
             {t('cancel')}
           </DialogClose>
-          <DialogClose
-            render={<Button variant="destructive" onClick={onDelete} />}
-          >
+          <Button variant="destructive" onClick={onDelete} disabled={isPending}>
             {t('delete')}
-          </DialogClose>
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

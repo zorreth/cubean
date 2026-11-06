@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
@@ -54,6 +54,8 @@ export function EditProfile({
 }) {
   const [open, setOpen] = useState(false);
 
+  const [isDisablingProfile, startDisableProfileTransition] = useTransition();
+
   const { refetch } = authClient.useSession();
 
   const router = useRouter();
@@ -69,7 +71,7 @@ export function EditProfile({
     register,
     setError,
     control,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<ProfileInputs>({
     resolver: zodResolver(schema),
     defaultValues: profile,
@@ -92,7 +94,7 @@ export function EditProfile({
       router.refresh();
       refetch();
     } catch (error) {
-      console.error(error);
+      console.error('Failed to update profile', error);
       setError('root', {
         type: 'server',
         message: t('errors.GENERIC'),
@@ -103,6 +105,13 @@ export function EditProfile({
   const puzzleNames = new Map(
     puzzles.map((puzzle) => [String(puzzle.id), puzzle.name]),
   );
+
+  const onDisableProfileClick = () => {
+    startDisableProfileTransition(async () => {
+      await updateProfilePrivacy(false);
+      router.refresh();
+    });
+  };
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -211,11 +220,10 @@ export function EditProfile({
 
             <FieldGroup>
               <Button
+                type="button"
                 variant="destructive"
-                onClick={async () => {
-                  await updateProfilePrivacy(false);
-                  router.refresh();
-                }}
+                onClick={onDisableProfileClick}
+                disabled={isDisablingProfile}
               >
                 {t('disablePublicProfile')}
               </Button>
@@ -227,7 +235,9 @@ export function EditProfile({
           </FieldSet>
 
           <SheetFooter>
-            <Button type="submit">{t('save')}</Button>
+            <Button type="submit" disabled={isSubmitting}>
+              {t('save')}
+            </Button>
             <SheetClose
               render={<Button variant="outline">{t('close')}</Button>}
             />

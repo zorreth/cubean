@@ -14,7 +14,7 @@ import { cn } from '@/lib/cn';
 import { useScrambleStore } from '../store';
 
 export function ScrambleGenerator({ puzzles }: { puzzles: Puzzle[] }) {
-  const { scramble, updateScramble, isLoading } = useScrambleStore();
+  const { scramble, isLoading, updateScramble } = useScrambleStore();
 
   const timerState = useTimerStateStore((s) => s.timerState);
 
@@ -25,7 +25,7 @@ export function ScrambleGenerator({ puzzles }: { puzzles: Puzzle[] }) {
 
   useEffect(() => {
     updateScramble(selectedPuzzle?.scrambleType ?? null).catch((error) =>
-      console.log('Failed to generate scramble', error),
+      console.error('Failed to generate scramble', error),
     );
   }, [selectedPuzzle?.scrambleType, updateScramble]);
 
@@ -52,6 +52,7 @@ export function ScrambleGenerator({ puzzles }: { puzzles: Puzzle[] }) {
         variant="ghost"
         onClick={() => updateScramble(selectedPuzzle.scrambleType)}
         onPointerDown={(e) => e.stopPropagation()}
+        disabled={isLoading}
       >
         <Shuffle /> {t('newScramble')}
       </Button>

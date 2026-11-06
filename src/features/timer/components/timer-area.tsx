@@ -61,7 +61,7 @@ export function TimerArea({ puzzles }: { puzzles: Puzzle[] }) {
         )}
       </div>
 
-      <div className="flex flex-col items-center mt-auto">
+      <div className="flex flex-col gap-2 items-center mt-auto">
         <ScramblePreview
           puzzle={selectedPuzzle ?? null}
           scramble={scramble}

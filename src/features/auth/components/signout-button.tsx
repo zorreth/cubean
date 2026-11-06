@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { LogOut } from 'lucide-react';
@@ -21,10 +22,32 @@ import { authClient } from '../auth-client';
 export function SignOutButton() {
   const router = useRouter();
 
+  const [open, setOpen] = useState(false);
+  const [isPending, startTransition] = useTransition();
+
   const t = useTranslations('Settings.account.signOut');
 
+  const onClick = () => {
+    startTransition(async () => {
+      try {
+        await authClient.signOut();
+        router.refresh();
+
+        setOpen(false);
+        router.push('/');
+      } catch (error) {
+        console.error('Failed to log out', error);
+      }
+    });
+  };
+
   return (
-    <Dialog>
+    <Dialog
+      open={open}
+      onOpenChange={(value) => {
+        if (!isPending) setOpen(value);
+      }}
+    >
       <DialogTrigger render={<Button variant="destructive" />}>
         <LogOut /> {t('button')}
       </DialogTrigger>
@@ -36,23 +59,14 @@ export function SignOutButton() {
         </DialogHeader>
 
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>
+          <DialogClose
+            render={<Button variant="outline" disabled={isPending} />}
+          >
             {t('dialog.cancel')}
           </DialogClose>
-          <DialogClose
-            render={
-              <Button
-                variant="destructive"
-                onClick={async () => {
-                  await authClient.signOut();
-                  router.refresh();
-                  router.push('/');
-                }}
-              />
-            }
-          >
+          <Button variant="destructive" onClick={onClick} disabled={isPending}>
             {t('dialog.submit')}
-          </DialogClose>
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
