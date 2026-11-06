@@ -167,7 +167,9 @@
     }
   },
   "Timer": {
+    "scramble": "Scramble",
     "newScramble": "New scramble",
+    "expand": "Expand",
     "newBest": "New best!",
     "state": {
       "idle": "hold SPACE / tap & hold to start",

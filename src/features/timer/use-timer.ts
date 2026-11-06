@@ -23,6 +23,24 @@ const READY_TIME = 600;
 const INSPECTION_LIMIT_MS = 17_000;
 const INSPECTION_PLUS_TWO_MS = 15_000;
 
+function isInteractiveTarget(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) return false;
+
+  return !!target.closest(
+    [
+      'button',
+      'a',
+      'input',
+      'textarea',
+      'select',
+      '[role="dialog"]',
+      '[data-slot="dialog-overlay"]',
+      '[data-slot="dialog-content"]',
+      '[data-slot="select-trigger"]',
+    ].join(','),
+  );
+}
+
 function isTypingTarget(target: EventTarget | null) {
   if (!(target instanceof HTMLElement)) return false;
 
@@ -275,7 +293,7 @@ export function useTimer({
 
   // Pointer handling.
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || isInteractiveTarget(e.target)) return;
 
     e.currentTarget.setPointerCapture(e.pointerId);
 
