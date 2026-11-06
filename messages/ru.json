@@ -60,7 +60,8 @@
         "dark": "Тёмная",
         "light": "Светлая"
       },
-      "language": "Язык"
+      "language": "Язык",
+      "changelog": "Показывать список изменений новой версии Cubean"
     },
     "account": {
       "title": "Аккаунт",
@@ -293,5 +294,10 @@
   "NotFound": {
     "description": "Не удалось найти эту страницу.",
     "back": "Вернуться к таймеру"
+  },
+  "Changelog": {
+    "button": "Что нового в Cubean v{version}",
+    "title": "Список изменений Cubean v{version}",
+    "description": "– Добавлено окно со списком изменений\n– Исправлены баги"
   }
 }
