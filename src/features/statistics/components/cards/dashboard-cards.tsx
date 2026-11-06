@@ -14,7 +14,7 @@ export function DashboardCards({ cards }: { cards: DashboardCard[] }) {
       {cards.map((card) => (
         <div
           key={card.label}
-          className="flex flex-1 flex-col gap-1 p-4 rounded-lg min-w-64 border bg-card"
+          className="flex flex-1 flex-col gap-1 p-4 rounded-lg min-w-64 xl:min-w-0 border bg-card"
         >
           <span className="font-bold text-xs tracking-widest text-muted-foreground truncate">
             {card.label}
