@@ -1,11 +1,8 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Star } from 'lucide-react';
 
 import type { Puzzle } from '@/db/schema';
-import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { authClient } from '@/features/auth/auth-client';
 import {
@@ -14,10 +11,10 @@ import {
   getMeanTime,
   getTimes,
 } from '@/features/statistics/calculations';
-import { toggleFavoritePuzzle } from '@/features/puzzles/actions';
 import { useSelectedPuzzleStore } from '@/features/puzzles/store';
 import { PuzzleSelect } from '@/features/puzzles/components/puzzle-select';
 import { PuzzleActions } from '@/features/puzzles/components/puzzle-actions';
+import { FavoritePuzzle } from '@/features/puzzles/components/favorite-puzzle';
 
 import { useSolvesStore } from '../store';
 import { formatSolveTime } from '../utils/format-time';
@@ -32,8 +29,6 @@ export function SolvesSidebarContent({
   puzzles,
   favoritePuzzleIds,
 }: SolvesSidebarContentProps) {
-  const router = useRouter();
-
   const t = useTranslations('Solve.sidebar');
 
   const { data: session } = authClient.useSession();
@@ -93,24 +88,7 @@ export function SolvesSidebarContent({
 
           {puzzle && session && !session.user.isAnonymous && (
             <>
-              <Button
-                variant="secondary"
-                size="icon"
-                onClick={async () => {
-                  await toggleFavoritePuzzle(puzzle.id);
-                  router.refresh();
-                }}
-                aria-label={
-                  isFavorite ? t('removeFavorites') : t('addFavorites')
-                }
-              >
-                <Star
-                  className={
-                    isFavorite ? 'text-yellow-400 fill-yellow-400' : ''
-                  }
-                />
-              </Button>
-
+              <FavoritePuzzle puzzle={puzzle} isFavorite={isFavorite} />
               <PuzzleActions puzzle={puzzle} />
             </>
           )}
