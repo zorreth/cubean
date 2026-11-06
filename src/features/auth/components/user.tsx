@@ -10,18 +10,11 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import { Skeleton } from '@/components/ui/skeleton';
-import type { UserStreak } from '@/features/solves/utils/get-streak';
-import { cn } from '@/lib/cn';
+import type { UserStreak } from '@/features/streak/get-streak';
+import { Streak } from '@/features/streak/components/streak';
 
 import { authClient } from '../auth-client';
 import { SignInButton } from './signin-button';
-import { Flame } from 'lucide-react';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
-import { useTranslations } from 'next-intl';
 
 export function User({
   enabledProviders,
@@ -35,8 +28,6 @@ export function User({
   const { data: session, isPending } = authClient.useSession();
 
   const isAuthorized = session !== null && !session.user.isAnonymous;
-
-  const t = useTranslations('Sidebar');
 
   if (isPending) {
     return (
@@ -80,28 +71,7 @@ export function User({
             </span>
           </div>
 
-          {streak && (
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <div
-                    className={cn(
-                      'flex gap-1 items-center px-2',
-                      streak.solvedToday && 'text-orange-400',
-                    )}
-                  >
-                    <Flame fill="currentColor" />
-                    <span className="font-bold font-mono text-sm">
-                      {streak.currentStreak}
-                    </span>
-                  </div>
-                }
-              />
-              <TooltipContent side="right" sideOffset={8}>
-                <p>{t('streak', { streak: streak.currentStreak })}</p>
-              </TooltipContent>
-            </Tooltip>
-          )}
+          {streak && <Streak streak={streak} className="cursor-pointer" />}
         </div>
       </SidebarMenuButton>
     </SidebarMenuItem>

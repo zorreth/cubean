@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
-import { getFormatter, getTranslations } from 'next-intl/server';
+import { getFormatter, getTimeZone, getTranslations } from 'next-intl/server';
 import { asc, eq } from 'drizzle-orm';
 
 import { db } from '@/db';
@@ -14,6 +14,9 @@ import { ProfileInputs } from '@/features/profile/schema';
 import { auth } from '@/features/auth/auth';
 import { getUserPuzzles } from '@/features/puzzles/queries';
 import { ProfileDisabledState } from '@/features/profile/components/profile-disabled-state';
+import { getActivityDays } from '@/features/streak/queries';
+import { getStreak } from '@/features/streak/get-streak';
+import { Streak } from '@/features/streak/components/streak';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -70,20 +73,26 @@ export default async function Page({ params }: Props) {
     return isOwner ? <ProfileDisabledState /> : notFound();
   }
 
-  const [profilePuzzles, puzzles, t, format] = await Promise.all([
-    db
-      .select({ puzzle })
-      .from(profilePuzzle)
-      .innerJoin(puzzle, eq(profilePuzzle.puzzleId, puzzle.id))
-      .where(eq(profilePuzzle.userId, user.id))
-      .orderBy(asc(profilePuzzle.position))
-      .then((rows) => rows.map(({ puzzle }) => puzzle)),
+  const [profilePuzzles, puzzles, activityDays, t, format, timeZone] =
+    await Promise.all([
+      db
+        .select({ puzzle })
+        .from(profilePuzzle)
+        .innerJoin(puzzle, eq(profilePuzzle.puzzleId, puzzle.id))
+        .where(eq(profilePuzzle.userId, user.id))
+        .orderBy(asc(profilePuzzle.position))
+        .then((rows) => rows.map(({ puzzle }) => puzzle)),
 
-    isOwner ? getUserPuzzles(session.user.id) : Promise.resolve([]),
+      isOwner ? getUserPuzzles(session.user.id) : Promise.resolve([]),
 
-    getTranslations('Profile'),
-    getFormatter(),
-  ]);
+      getActivityDays(user.id),
+
+      getTranslations('Profile'),
+      getFormatter(),
+      getTimeZone(),
+    ]);
+
+  const streak = getStreak(activityDays, timeZone);
 
   const profile: ProfileInputs = {
     name: user.name,
@@ -102,9 +111,13 @@ export default async function Page({ params }: Props) {
           </Avatar>
 
           <div className="flex-1 min-w-0">
-            <h1 className="font-bold text-3xl leading-snug truncate">
-              {user.name}
-            </h1>
+            <div className="flex items-center gap-1">
+              <h1 className="font-bold text-3xl leading-snug truncate">
+                {user.name}
+              </h1>
+
+              <Streak streak={streak} />
+            </div>
 
             <p className="text-muted-foreground mb-2">
               {user.username && `@${user.username} •`}{' '}

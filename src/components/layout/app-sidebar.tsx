@@ -1,14 +1,12 @@
-import { eq, sql } from 'drizzle-orm';
 import { headers } from 'next/headers';
 import { getTimeZone } from 'next-intl/server';
 
 import { auth, getEnabledProviders } from '@/features/auth/auth';
 import { User } from '@/features/auth/components/user';
 import { SignUpCTA } from '@/features/auth/components/signup-cta';
-import { getStreak, type UserStreak } from '@/features/solves/utils/get-streak';
+import { getActivityDays } from '@/features/streak/queries';
+import { getStreak, type UserStreak } from '@/features/streak/get-streak';
 import { Changelog } from '@/features/changelog';
-import { db } from '@/db';
-import { solve } from '@/db/schema';
 
 import {
   Sidebar,
@@ -28,27 +26,12 @@ export async function AppSidebar() {
   let streak: UserStreak | null = null;
 
   if (session && !session.user.isAnonymous) {
-    const timeZone = await getTimeZone();
+    const [timeZone, activityDays] = await Promise.all([
+      getTimeZone(),
+      getActivityDays(session.user.id),
+    ]);
 
-    const activityDays = await db
-      .selectDistinct({
-        day: sql<string>`
-          to_char(
-            (
-              ${solve.createdAt} AT TIME ZONE 'UTC'
-              AT TIME ZONE ${timeZone}
-            )::date,
-            'YYYY-MM-DD'
-          )
-        `,
-      })
-      .from(solve)
-      .where(eq(solve.userId, session.user.id));
-
-    streak = getStreak(
-      activityDays.map(({ day }) => day),
-      timeZone,
-    );
+    streak = getStreak(activityDays, timeZone);
   }
 
   return (
