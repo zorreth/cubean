@@ -22,8 +22,13 @@ export default getRequestConfig(async () => {
       headers: {
         'accept-language': headersList.get('accept-language') ?? undefined,
       },
-    }).languages();
-    locale = match(languages, locales, defaultLocale);
+    })
+      .languages()
+      .filter((language) => language !== '*');
+
+    locale = languages.length
+      ? match(languages, locales, defaultLocale)
+      : defaultLocale;
   }
 
   return {
