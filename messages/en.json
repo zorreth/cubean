@@ -300,7 +300,7 @@
   "Changelog": {
     "button": "What's new in Cubean v{version}",
     "title": "What's new in Cubean v{version}?",
-    "description": "– Added an expanded view for long scrambles\n– Added streaks to user profiles\n– Added a changelog popup\n– Bug fixes"
+    "description": "– Bug fixes"
   },
   "Streak": {
     "tooltip": "Streak: {streak, plural, one {# day} other {# days}}"
