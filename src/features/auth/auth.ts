@@ -105,6 +105,11 @@ export const auth = betterAuth({
     }),
   },
   socialProviders,
+  advanced: {
+    ipAddress: {
+      ipAddressHeaders: ['cf-connecting-ip'],
+    },
+  },
 });
 
 export function getEnabledProviders(): Record<string, boolean> {
