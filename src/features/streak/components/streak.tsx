@@ -18,6 +18,10 @@ interface StreakProps {
 export function Streak({ streak, className }: StreakProps) {
   const t = useTranslations('Streak');
 
+  if (!streak.currentStreak) {
+    return null;
+  }
+
   return (
     <Tooltip>
       <TooltipTrigger
