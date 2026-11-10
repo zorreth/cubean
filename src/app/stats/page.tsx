@@ -19,37 +19,20 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const measure = async <T,>(name: string, fn: () => Promise<T>) => {
-  const start = performance.now();
-
-  try {
-    const result = await fn();
-
-    console.log(`[Stats] ${name}: ${Math.round(performance.now() - start)}ms`);
-
-    return result;
-  } catch (error) {
-    console.error(`[Stats] ${name} failed:`, error);
-    throw error;
-  }
-};
-
 export default async function Page() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session || session.user.isAnonymous) notFound();
 
   const [puzzles, solves, t] = await Promise.all([
-    measure('getUserPuzzles', () => getUserPuzzles(session.user.id)),
+    getUserPuzzles(session.user.id),
 
-    measure('getUserSolves', () =>
-      db
-        .select()
-        .from(solve)
-        .where(eq(solve.userId, session.user.id))
-        .orderBy(desc(solve.createdAt), desc(solve.id)),
-    ),
+    db
+      .select()
+      .from(solve)
+      .where(eq(solve.userId, session.user.id))
+      .orderBy(desc(solve.createdAt), desc(solve.id)),
 
-    measure('translations', () => getTranslations('Stats')),
+    getTranslations('Stats'),
   ]);
 
   return (
