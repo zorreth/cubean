@@ -8,6 +8,9 @@ import { SignOutButton } from '@/features/auth/components/signout-button';
 import { TimerSettings } from '@/features/settings/components/timer-settings';
 import { AppearanceSettings } from '@/features/settings/components/appearance-settings';
 import { DeleteAccountButton } from '@/features/auth/components/delete-account-button';
+import { db } from '@/db';
+import { count, sql } from 'drizzle-orm';
+import { user } from '@/db/schema';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Settings');
@@ -26,7 +29,24 @@ export default async function Page() {
     getTranslations('Common'),
   ]);
 
-  const isAuthorized = session && !session.user.isAnonymous;
+  const isAuthorized = session !== null && !session.user.isAnonymous;
+  const isAdmin = session !== null && session.user.isAdmin;
+
+  let stats = {
+    totalUsers: 0,
+    anonymousUsers: 0,
+  };
+
+  if (isAdmin) {
+    const [users] = await db
+      .select({
+        totalUsers: count(),
+        anonymousUsers: sql<number>`count(*) FILTER (WHERE ${user.isAnonymous})`,
+      })
+      .from(user);
+
+    stats = users;
+  }
 
   return (
     <main className="container mx-auto max-w-2xl px-4 py-8 flex flex-col flex-1">
@@ -51,6 +71,16 @@ export default async function Page() {
             <div className="grid gap-2">
               <SignOutButton />
               <DeleteAccountButton />
+            </div>
+          </section>
+        )}
+
+        {isAdmin && (
+          <section>
+            <h2 className="font-bold text-xl mb-2">Admin</h2>
+            <div className="grid gap-2">
+              <p>Total users: {stats.totalUsers}</p>
+              <p>Guests: {stats.anonymousUsers}</p>
             </div>
           </section>
         )}

@@ -81,6 +81,11 @@ export const auth = betterAuth({
         required: false,
         input: false,
       },
+      isAdmin: {
+        type: 'boolean',
+        required: true,
+        input: false,
+      },
     },
   },
   hooks: {
