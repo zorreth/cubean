@@ -210,7 +210,9 @@
         "bio": {
           "max": "Bio must not exceed {max} characters"
         }
-      }
+      },
+      "avatar": "Edit avatar",
+      "uploading": "Uploading..."
     },
     "share": {
       "share": "Share",
@@ -298,9 +300,8 @@
     "back": "Back to timer"
   },
   "Changelog": {
-    "button": "What's new in Cubean v{version}",
-    "title": "What's new in Cubean v{version}?",
-    "description": "– Bug fixes"
+    "title": "What's new in Cubean v{version}",
+    "description": "– Added custom avatars support"
   },
   "Streak": {
     "tooltip": "Streak: {streak, plural, one {# day} other {# days}}"

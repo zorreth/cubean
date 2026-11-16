@@ -209,7 +209,9 @@
         "bio": {
           "max": "Описание не должно превышать {max} символов"
         }
-      }
+      },
+      "avatar": "Изменить аватар",
+      "uploading": "Загрузка..."
     },
     "share": {
       "share": "Поделиться",
@@ -297,9 +299,8 @@
     "back": "Вернуться к таймеру"
   },
   "Changelog": {
-    "button": "Что нового в Cubean v{version}",
-    "title": "Что нового в Cubean v{version}?",
-    "description": "– Исправлены ошибки"
+    "title": "Что нового в Cubean v{version}",
+    "description": "– Добавлена поддержка кастомных аватаров"
   },
   "Streak": {
     "tooltip": "Стрик: {streak, plural, one {# день} few {# дня} many {# дней} other {# дня}}"

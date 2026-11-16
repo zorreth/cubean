@@ -10,23 +10,43 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U cubean -d cubean" ]
+      test: ['CMD-SHELL', 'pg_isready -U cubean -d cubean']
       interval: 5s
       timeout: 5s
       retries: 10
+
+  storage:
+    image: dxflrs/garage:v2.5.0
+    restart: unless-stopped
+    environment:
+      # replace with your own
+      GARAGE_DEFAULT_ACCESS_KEY: GK1269ad5afa6e8ba7d5aa853199550929
+      GARAGE_DEFAULT_SECRET_KEY: 2ec5c8a3f70928dd23f1cfaf4e5d59dc72a588d3fcac4bc9cfef60befce89f8f
+
+      GARAGE_DEFAULT_BUCKET: cubean
+    ports:
+      - '127.0.0.1:3900:3900'
+      - '127.0.0.1:3902:3902'
+    volumes:
+      - ./garage.toml:/etc/garage.toml:ro
+      - garage-meta:/var/lib/garage/meta
+      - garage-data:/var/lib/garage/data
+    command: /garage server --single-node --default-bucket
 
   app:
     build: .
     restart: unless-stopped
     environment:
       NODE_ENV: production
-      PORT: "3000"
+      PORT: '3000'
     env_file: .env.docker
     depends_on:
       db:
         condition: service_healthy
     ports:
-      - "127.0.0.1:3000:3000"
+      - '127.0.0.1:3000:3000'
 
 volumes:
   pgdata:
+  garage-meta:
+  garage-data:
