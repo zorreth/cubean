@@ -42,7 +42,7 @@ export function ChangelogDialog() {
             size="sm"
             className="text-xs text-muted-foreground"
           >
-            {t('button', { version })}
+            {t('title', { version })}
           </Button>
         }
       />
