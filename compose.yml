@@ -21,8 +21,6 @@ services:
     environment:
       # replace with your own
       GARAGE_DEFAULT_ACCESS_KEY: GK1269ad5afa6e8ba7d5aa853199550929
-
-      # replace with your own
       GARAGE_DEFAULT_SECRET_KEY: 2ec5c8a3f70928dd23f1cfaf4e5d59dc72a588d3fcac4bc9cfef60befce89f8f
 
       GARAGE_DEFAULT_BUCKET: cubean
