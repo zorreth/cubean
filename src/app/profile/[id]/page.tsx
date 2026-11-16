@@ -6,7 +6,6 @@ import { asc, eq } from 'drizzle-orm';
 
 import { db } from '@/db';
 import { profilePuzzle, puzzle } from '@/db/schema';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ShareButton } from '@/features/profile/components/share-button';
 import { EditProfile } from '@/features/profile/components/edit-profile';
 import { ProfileStats } from '@/features/profile/components/profile-stats';
@@ -17,6 +16,7 @@ import { ProfileDisabledState } from '@/features/profile/components/profile-disa
 import { getActivityDays } from '@/features/streak/queries';
 import { getStreak } from '@/features/streak/get-streak';
 import { Streak } from '@/features/streak/components/streak';
+import { UserAvatar } from '@/features/profile/components/user-avatar';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -105,10 +105,7 @@ export default async function Page({ params }: Props) {
     <main className="px-6 py-8">
       <div className="flex flex-col md:flex-row gap-4 items-center p-4 md:p-8 bg-card rounded-2xl border mb-4">
         <div className="flex w-full md:flex-1 min-w-0 items-center gap-6">
-          <Avatar size="xl" className="shrink-0">
-            <AvatarImage src={user.image ?? undefined} />
-            <AvatarFallback>{user.name.at(0)?.toUpperCase()}</AvatarFallback>
-          </Avatar>
+          <UserAvatar user={user} />
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1">

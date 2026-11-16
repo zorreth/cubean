@@ -15,4 +15,6 @@ rpc_secret = "996025657b843deaf1210a7ba54f1396a68013d321e8eacf120700805a6e2c53"
 [s3_api]
 s3_region = "garage"
 api_bind_addr = "0.0.0.0:3900"
-public_endpoint = "https://s3.cubean.net"
+
+[s3_web]
+bind_addr = "0.0.0.0:3902"

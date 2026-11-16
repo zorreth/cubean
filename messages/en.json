@@ -210,7 +210,9 @@
         "bio": {
           "max": "Bio must not exceed {max} characters"
         }
-      }
+      },
+      "avatar": "Edit avatar",
+      "uploading": "Uploading..."
     },
     "share": {
       "share": "Share",
