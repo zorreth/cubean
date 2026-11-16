@@ -16,12 +16,13 @@
     "format": "prettier -w ./**/*.{tsx,ts,css}"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1169.0",
     "@base-ui/react": "^1.9.0",
-    "@better-auth/drizzle-adapter": "1.7.24",
+    "@better-auth/drizzle-adapter": "1.7.25",
     "@formatjs/intl-localematcher": "^0.10.1",
     "@hookform/resolvers": "^7.0.6",
     "@next/third-parties": "^16.4.6",
-    "better-auth": "^1.7.24",
+    "better-auth": "^1.7.25",
     "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
