@@ -4,6 +4,7 @@ import { JetBrains_Mono, Open_Sans } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import HolyLoader from 'holy-loader';
 
+import { Toaster } from '@/components/ui/toast';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -62,6 +63,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             </TooltipProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
+
+        <Toaster />
       </body>
     </html>
   );
