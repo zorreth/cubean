@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { toast } from '@/components/ui/toast';
 import {
   Tooltip,
   TooltipContent,
@@ -16,7 +17,7 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 export function UserAvatar({ user }: { user: User }) {
-  const t = useTranslations('Profile.edit');
+  const t = useTranslations('Profile.edit.avatar');
   const router = useRouter();
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -26,19 +27,14 @@ export function UserAvatar({ user }: { user: User }) {
     if (!uploading) inputRef.current?.click();
   };
 
-  const onFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const input = event.currentTarget;
-    const file = input.files?.[0];
-
-    if (!file) return;
-
+  const uploadAvatar = async (file: File) => {
     try {
       if (!ALLOWED_TYPES.includes(file.type)) {
-        throw new Error('Unsupported image format');
+        throw new Error(t('errors.unsupportedFormat'));
       }
 
       if (file.size > MAX_FILE_SIZE) {
-        throw new Error('Image must be smaller than 5 MB');
+        throw new Error(t('errors.bigFileSize'));
       }
 
       setUploading(true);
@@ -52,16 +48,27 @@ export function UserAvatar({ user }: { user: User }) {
       });
 
       if (!uploadResponse.ok) {
-        throw new Error('Failed to upload image');
+        throw new Error(t('errors.invalidResponse'));
       }
 
       router.refresh();
-    } catch (error) {
-      console.error('Avatar upload failed:', error);
     } finally {
       setUploading(false);
-      input.value = '';
+      if (inputRef.current) inputRef.current.value = '';
     }
+  };
+
+  const onFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+
+    if (!file) return;
+
+    toast.promise(uploadAvatar(file), {
+      loading: t('uploading'),
+      success: t('success'),
+      error: (error: Error) => t('error', { error: error.message }),
+    });
   };
 
   return (
@@ -81,6 +88,7 @@ export function UserAvatar({ user }: { user: User }) {
               size="xl"
               role="button"
               tabIndex={uploading ? -1 : 0}
+              aria-label={t('change')}
               aria-disabled={uploading}
               className="shrink-0 transition-opacity hover:opacity-80 cursor-pointer"
               onClick={onClick}
@@ -97,7 +105,7 @@ export function UserAvatar({ user }: { user: User }) {
           }
         />
         <TooltipContent side="bottom" sideOffset={8}>
-          <p>{t(uploading ? 'uploading' : 'avatar')}</p>
+          <p>{t('change')}</p>
         </TooltipContent>
       </Tooltip>
     </>

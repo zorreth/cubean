@@ -211,8 +211,17 @@
           "max": "Bio must not exceed {max} characters"
         }
       },
-      "avatar": "Edit avatar",
-      "uploading": "Uploading..."
+      "avatar": {
+        "change": "Change avatar",
+        "uploading": "Uploading avatar...",
+        "success": "Avatar updated!",
+        "error": "Failed to upload avatar: {error}",
+        "errors": {
+          "unsupportedFormat": "unsupported image format",
+          "bigFileSize": "image must be smaller than 5 MB",
+          "invalidResponse": "invalid server response"
+        }
+      }
     },
     "share": {
       "share": "Share",
