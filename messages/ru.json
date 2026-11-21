@@ -309,7 +309,7 @@
   },
   "Changelog": {
     "title": "Что нового в Cubean v{version}",
-    "description": "– Добавлена поддержка кастомных аватаров"
+    "description": "– Исправление ошибок"
   },
   "Streak": {
     "tooltip": "Стрик: {streak, plural, one {# день} few {# дня} many {# дней} other {# дня}}"

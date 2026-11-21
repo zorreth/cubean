@@ -310,7 +310,7 @@
   },
   "Changelog": {
     "title": "What's new in Cubean v{version}",
-    "description": "– Added custom avatars support"
+    "description": "– Bug fixes"
   },
   "Streak": {
     "tooltip": "Streak: {streak, plural, one {# day} other {# days}}"
