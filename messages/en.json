@@ -310,7 +310,7 @@
   },
   "Changelog": {
     "title": "What's new in Cubean v{version}",
-    "description": "– Added avatar update toast messages\n– Bug fixes"
+    "description": "– Bug fixes"
   },
   "Streak": {
     "tooltip": "Streak: {streak, plural, one {# day} other {# days}}"
