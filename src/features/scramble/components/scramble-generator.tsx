@@ -4,13 +4,9 @@ import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { ChevronsUpDown, Shuffle } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
-import { useSelectedPuzzleStore } from '@/features/puzzles/store';
-import { useTimerStateStore } from '@/features/timer/store';
-import type { Puzzle } from '@/db/schema';
 import { cn } from '@/lib/cn';
-
-import { useScrambleStore } from '../store';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
   Dialog,
   DialogContent,
@@ -18,7 +14,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Skeleton } from '@/components/ui/skeleton';
+import { useSelectedPuzzleStore } from '@/features/puzzles/store';
+import { useTimerStateStore } from '@/features/timer/store';
+import type { Puzzle } from '@/db/schema';
+
+import { useScrambleStore } from '../store';
+import { ScramblePreview } from './scramble-preview';
 
 const LENGTH_THRESHOLD = 80;
 
@@ -89,8 +90,17 @@ export function ScrambleGenerator({ puzzles }: { puzzles: Puzzle[] }) {
                 <DialogTitle>{t('scramble')}</DialogTitle>
               </DialogHeader>
 
-              <div className="min-w-0 flex-1 rounded-md bg-muted border p-3 font-mono text-sm wrap-break-word select-all">
-                {scramble}
+              <div className="grid gap-2">
+                <div className="p-2 flex justify-center bg-muted rounded-md border">
+                  <ScramblePreview
+                    puzzle={selectedPuzzle ?? null}
+                    scramble={scramble}
+                  />
+                </div>
+
+                <div className="min-w-0 flex-1 rounded-md bg-muted border p-3 font-mono text-sm wrap-break-word select-all">
+                  {scramble}
+                </div>
               </div>
             </DialogContent>
           </Dialog>
