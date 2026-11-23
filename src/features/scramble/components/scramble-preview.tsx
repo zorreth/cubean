@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { TwistyPlayer } from 'cubing/twisty';
 
+import { cn } from '@/lib/cn';
 import type { Puzzle } from '@/db/schema';
 
 import { mapPuzzleID } from '../scramble-types';
@@ -10,14 +11,12 @@ import { mapPuzzleID } from '../scramble-types';
 interface ScramblePreviewProps {
   puzzle: Puzzle | null;
   scramble: string | null;
-  size?: 'md' | 'sm';
   className?: string;
 }
 
 export function ScramblePreview({
   puzzle,
   scramble,
-  size = 'md',
   className,
 }: ScramblePreviewProps) {
   const scramblePreview = useRef<HTMLDivElement | null>(null);
@@ -34,16 +33,8 @@ export function ScramblePreview({
       visualization: '2D',
     });
 
-    switch (size) {
-      case 'md':
-        twistyPlayer.style.width = 'clamp(14rem, 40vw, 18rem)';
-        twistyPlayer.style.height = 'clamp(14rem, 40vw, 18rem)';
-        break;
-      case 'sm':
-        twistyPlayer.style.width = 'clamp(8rem, 40vw, 14rem)';
-        twistyPlayer.style.height = 'clamp(8rem, 40vw, 14rem)';
-        break;
-    }
+    twistyPlayer.style.width = '100%';
+    twistyPlayer.style.aspectRatio = '1';
 
     player.current = twistyPlayer;
     scramblePreview.current?.appendChild(twistyPlayer);
@@ -52,7 +43,7 @@ export function ScramblePreview({
       twistyPlayer.remove();
       player.current = null;
     };
-  }, [size]);
+  }, []);
 
   useEffect(() => {
     if (!player.current || !puzzleId || !scramble) return;
@@ -61,5 +52,5 @@ export function ScramblePreview({
     player.current.alg = scramble;
   }, [puzzleId, scramble]);
 
-  return <div ref={scramblePreview} className={className} />;
+  return <div ref={scramblePreview} className={cn('w-full', className)} />;
 }

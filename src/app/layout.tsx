@@ -32,6 +32,9 @@ export const metadata: Metadata = {
   description:
     'Cubean is a speedcubing timer, progress tracker, and social network for speedcubers. Sync solves, get a public profile, and see your speedcubing analytics on Cubean.',
   metadataBase: new URL('https://cubean.net'),
+  openGraph: {
+    siteName: 'Cubean',
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

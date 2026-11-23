@@ -65,7 +65,6 @@ export function TimerArea({ puzzles }: { puzzles: Puzzle[] }) {
         <ScramblePreview
           puzzle={selectedPuzzle ?? null}
           scramble={scramble}
-          size="md"
           className={
             timerState === 'running' || timerState === 'inspection' || isLoading
               ? 'hidden'
