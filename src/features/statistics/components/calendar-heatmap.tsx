@@ -255,21 +255,21 @@ const groupByYearAndMonth = (
             : subWeeks(nextDay(firstDate, weekStart), 1);
 
         const paddedActivities: Array<ActivityWithLevel | undefined> = [
-          ...new Array(
-            differenceInCalendarDays(firstDate, firstCalendarDate),
-          ).fill(undefined),
+          ...Array.from<ActivityWithLevel | undefined>({
+            length: differenceInCalendarDays(firstDate, firstCalendarDate),
+          }),
           ...monthActivities,
         ];
 
         const numberOfWeeks = Math.ceil(paddedActivities.length / 7);
-        const monthWeeks: Week[] = new Array(numberOfWeeks)
+        const monthWeeks: Week[] = Array.from({ length: numberOfWeeks })
           .fill(undefined)
           .map((_, weekIndex) =>
             paddedActivities.slice(weekIndex * 7, weekIndex * 7 + 7),
           );
 
         if (hasEmptyColumn && rowWeeks.length > 0) {
-          rowWeeks.push(new Array(7).fill(undefined) as Week);
+          rowWeeks.push(Array.from({ length: 7 }).fill(undefined) as Week);
         }
 
         rowWeeks.push(...monthWeeks);
@@ -320,12 +320,14 @@ const groupContinuous = (
   const leadingPad = differenceInCalendarDays(firstDate, firstCalendarDate);
 
   const padded: Array<ActivityWithLevel | undefined> = [
-    ...new Array(leadingPad).fill(undefined),
+    ...Array.from<ActivityWithLevel | undefined>({ length: leadingPad }).fill(
+      undefined,
+    ),
     ...normalizedActivities,
   ];
 
   const numberOfWeeks = Math.ceil(padded.length / 7);
-  const allWeeks: Week[] = new Array(numberOfWeeks)
+  const allWeeks: Week[] = Array.from({ length: numberOfWeeks })
     .fill(undefined)
     .map((_, i) => padded.slice(i * 7, i * 7 + 7));
 

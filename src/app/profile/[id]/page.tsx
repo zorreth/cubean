@@ -50,10 +50,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const { id } = await params;
+  const [{ id }, headersList] = await Promise.all([params, headers()]);
 
   const [session, user] = await Promise.all([
-    auth.api.getSession({ headers: await headers() }),
+    auth.api.getSession({ headers: headersList }),
 
     db.query.user.findFirst({
       where: {
