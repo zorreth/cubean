@@ -6,7 +6,8 @@
   "Sidebar": {
     "timer": "Таймер",
     "stats": "Статистика",
-    "settings": "Настройки"
+    "settings": "Настройки",
+    "helpImprove": "Помогите улучшить Cubean"
   },
   "Auth": {
     "signUpPrompt": {
@@ -309,7 +310,7 @@
   },
   "Changelog": {
     "title": "Что нового в Cubean v{version}",
-    "description": "– Улучшения безопасности"
+    "description": "– Cubean стал проектом с открытым <oss>исходным кодом</oss>!\n– Помогите улучшить Cubean, заполнив <form>короткую форму</form>."
   },
   "Streak": {
     "tooltip": "Стрик: {streak, plural, one {# день} few {# дня} many {# дней} other {# дня}}"

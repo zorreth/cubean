@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { headers } from 'next/headers';
-import { getTimeZone } from 'next-intl/server';
+import { getTimeZone, getTranslations } from 'next-intl/server';
 
 import { auth, getEnabledProviders } from '@/features/auth/auth';
 import { User } from '@/features/auth/components/user';
@@ -22,9 +22,13 @@ import { Logo } from './logo';
 
 export async function AppSidebar() {
   const enabledProviders = getEnabledProviders();
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+
+  const headersList = await headers();
+
+  const [session, t] = await Promise.all([
+    auth.api.getSession({ headers: headersList }),
+    getTranslations('Sidebar'),
+  ]);
 
   let streak: UserStreak | null = null;
 
@@ -56,7 +60,7 @@ export async function AppSidebar() {
               'text-xs text-muted-foreground',
             )}
           >
-            Help to improve Cubean
+            {t('helpImprove')}
           </Link>
 
           <Changelog />
