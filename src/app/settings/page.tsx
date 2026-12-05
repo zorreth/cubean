@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
+import { count, sql } from 'drizzle-orm';
 import Link from 'next/link';
 
 import { auth } from '@/features/auth/auth';
@@ -9,7 +10,6 @@ import { TimerSettings } from '@/features/settings/components/timer-settings';
 import { AppearanceSettings } from '@/features/settings/components/appearance-settings';
 import { DeleteAccountButton } from '@/features/auth/components/delete-account-button';
 import { db } from '@/db';
-import { count, sql } from 'drizzle-orm';
 import { user } from '@/db/schema';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,8 +22,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
+  const headersList = await headers();
+
   const [session, t, commonT] = await Promise.all([
-    auth.api.getSession({ headers: await headers() }),
+    auth.api.getSession({ headers: headersList }),
 
     getTranslations('Settings'),
     getTranslations('Common'),
@@ -88,12 +90,15 @@ export default async function Page() {
 
       <div className="flex flex-col items-center gap-1 text-sm text-center">
         <span className="font-bold text-foreground">&copy; 2026 Cubean</span>
-        <Link href="/terms" className="hover:underline text-muted-foreground">
-          {commonT('terms')}
-        </Link>
-        <Link href="/privacy" className="hover:underline text-muted-foreground">
-          {commonT('privacy')}
-        </Link>
+        <div className="flex gap-2 text-muted-foreground">
+          <Link href="/terms" className="hover:underline">
+            {commonT('terms')}
+          </Link>
+          &bull;
+          <Link href="/privacy" className="hover:underline">
+            {commonT('privacy')}
+          </Link>
+        </div>
       </div>
     </main>
   );

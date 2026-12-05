@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { headers } from 'next/headers';
 import { getTimeZone } from 'next-intl/server';
 
@@ -7,6 +8,7 @@ import { SignUpCTA } from '@/features/auth/components/signup-cta';
 import { getActivityDays } from '@/features/streak/queries';
 import { getStreak, type UserStreak } from '@/features/streak/get-streak';
 import { Changelog } from '@/features/changelog';
+import { cn } from '@/lib/cn';
 
 import {
   Sidebar,
@@ -14,6 +16,7 @@ import {
   SidebarFooter,
   SidebarHeader,
 } from '../ui/sidebar';
+import { buttonVariants } from '../ui/button';
 import { NavButtons } from './nav-buttons';
 import { Logo } from './logo';
 
@@ -45,8 +48,21 @@ export async function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter>
+        <div className="grid">
+          <Link
+            href="https://forms.gle/D9ModtQPHNuym7Su8"
+            className={cn(
+              buttonVariants({ variant: 'link', size: 'sm' }),
+              'text-xs text-muted-foreground',
+            )}
+          >
+            Help to improve Cubean
+          </Link>
+
+          <Changelog />
+        </div>
+
         <SignUpCTA />
-        <Changelog />
         <User enabledProviders={enabledProviders} streak={streak} />
       </SidebarFooter>
     </Sidebar>
