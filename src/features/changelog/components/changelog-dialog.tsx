@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { useSettingsStore } from '@/features/settings/store';
+import Link from 'next/link';
 
 export function ChangelogDialog() {
   const t = useTranslations('Changelog');
@@ -51,7 +52,26 @@ export function ChangelogDialog() {
           <DialogTitle>{t('title', { version })}</DialogTitle>
         </DialogHeader>
 
-        <p className="whitespace-pre-line">{t('description')}</p>
+        <p className="whitespace-pre-line">
+          {t.rich('description', {
+            oss: (chunks) => (
+              <Link
+                href="https://github.com/zorreth/cubean"
+                className="font-semibold hover:underline"
+              >
+                {chunks}
+              </Link>
+            ),
+            form: (chunks) => (
+              <Link
+                href="https://forms.gle/D9ModtQPHNuym7Su8"
+                className="font-semibold hover:underline"
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
       </DialogContent>
     </Dialog>
   );
