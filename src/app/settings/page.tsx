@@ -90,11 +90,10 @@ export default async function Page() {
 
       <div className="flex flex-col items-center gap-1 text-sm text-center">
         <span className="font-bold text-foreground">&copy; 2026 Cubean</span>
-        <div className="flex gap-2 text-muted-foreground">
+        <div className="flex flex-col md:flex-row md:gap-2 text-muted-foreground">
           <Link href="/terms" className="hover:underline">
             {commonT('terms')}
           </Link>
-          &bull;
           <Link href="/privacy" className="hover:underline">
             {commonT('privacy')}
           </Link>
